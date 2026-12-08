@@ -1,0 +1,9 @@
+lastUpgrade=20000
+proj.pluginVersion=2.0.0
+proj.AppId=141856224797
+and.BundleId=com.JoshTimAllen.NetballUltimate
+proj.classDir=Assets
+proj.ConstantsClassName=GPGSIds
+and.ResourceData=%3c%3fxml+version%3d%221.0%22+encoding%3d%22utf-8%22%3f%3e%0d%0a%3c%21--Google+Play+game+services+IDs.+Save+this+file+as+res%2fvalues%2fgames-ids.xml+in+your+project.--%3e%0d%0a%3cresources%3e%0d%0a++%3c%21--app_id--%3e%0d%0a++%3cstring+name%3d%22app_id%22+translatable%3d%22false%22%3e141856224797%3c%2fstring%3e%0d%0a++%3c%21--package_name--%3e%0d%0a++%3cstring+name%3d%22package_name%22+translatable%3d%22false%22%3ecom.JoshTimAllen.NetballUltimate%3c%2fstring%3e%0d%0a++%3c%21--achievement+Centre+Pass--%3e%0d%0a++%3cstring+name%3d%22achievement_centre_pass%22+translatable%3d%22false%22%3eCgkIneyoupAEEAIQAQ%3c%2fstring%3e%0d%0a%3c%2fresources%3e
+and.ClientId=141856224797-eedmhajtrq3lk3ce4tr9791pc49d8a4s.apps.googleusercontent.com
+android.SetupDone=true

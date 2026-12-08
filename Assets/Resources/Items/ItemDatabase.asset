@@ -1,0 +1,5134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70988f47e23ac66418e2c377c73f8c7a, type: 3}
+  m_Name: ItemDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::ItemDatabase
+  entries:
+  - def:
+      id: 1
+      name: NEW ITEM
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 0
+      r: 1
+      g: 1
+      b: 1
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1000
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 0
+      season: -1
+      colourOf: 0
+      apsElement: -1
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 0}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 100
+      name: BOTSWANA BASIC KIT 01
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 2
+      r: 0.481
+      g: 0.688
+      b: 0.776
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 2
+      coins: 0
+      gems: 0
+      iapProductId: botbasickit01
+      usd: 4.99
+      inShop: 0
+      shopOrder: 0
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 2a99c3e84202d9e4f92fbd881b84ae92, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Botswana Basic Kit 01 Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        hideParts:
+        - Stomach
+        - Chest
+        mats:
+        - {fileID: 2100000, guid: ad1946c3c066872071e344f06409ff6e, type: 2}
+        - {fileID: 2100000, guid: ad1946c3c066872071e344f06409ff6e, type: 2}
+      second:
+        name: Botswana Basic Kit 01 Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 0aed75854db62bfe0b6596f8df05a1e1, type: 2}
+        - {fileID: 2100000, guid: 0aed75854db62bfe0b6596f8df05a1e1, type: 2}
+    female:
+      main:
+        name: Botswana Basic Kit 01 Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: e33cf858d0b342dd65b416b235ea3f2c, type: 2}
+        - {fileID: 2100000, guid: e33cf858d0b342dd65b416b235ea3f2c, type: 2}
+      second:
+        name: Botswana Basic Kit 01 Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: cd4543cbb7030d2990e318d28a40f2c0, type: 2}
+        - {fileID: 2100000, guid: cd4543cbb7030d2990e318d28a40f2c0, type: 2}
+  - def:
+      id: 101
+      name: FLASH KIT 01
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 2
+      r: 0.275
+      g: 0.117
+      b: 0.149
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 2
+      coins: 0
+      gems: 0
+      iapProductId: flashkit01
+      usd: 4.99
+      inShop: 0
+      shopOrder: 1
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 26dc158d220c1f244bcf3ba98e16f29b, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Flash Kit 01 Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        hideParts:
+        - Stomach
+        - Chest
+        mats:
+        - {fileID: 2100000, guid: a099932d7997d3337015ddca72a36570, type: 2}
+        - {fileID: 2100000, guid: a099932d7997d3337015ddca72a36570, type: 2}
+      second:
+        name: Flash Kit 01 Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 924546d03406912b5b0d479f366a9695, type: 2}
+    female:
+      main:
+        name: Flash Kit 01 Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 9429703a8e749998540db99fd58b9ace, type: 2}
+        - {fileID: 2100000, guid: 9429703a8e749998540db99fd58b9ace, type: 2}
+      second:
+        name: Flash Kit 01 Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 7c11ce8eecb3c456b55c04d1c00dcdeb, type: 2}
+  - def:
+      id: 103
+      name: JAMAICA BASIC KIT 01
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 2
+      r: 0.29
+      g: 0.255
+      b: 0.096
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 2
+      coins: 0
+      gems: 0
+      iapProductId: jambasickit01
+      usd: 4.99
+      inShop: 0
+      shopOrder: 3
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: d7d678c53311b974fb50539154a4ddee, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Jamaica Basic Kit 01 Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        hideParts:
+        - Stomach
+        - Chest
+        mats:
+        - {fileID: 2100000, guid: 09f6d0e9569c90effebc41caf0e31828, type: 2}
+        - {fileID: 2100000, guid: 09f6d0e9569c90effebc41caf0e31828, type: 2}
+      second:
+        name: Jamaica Basic Kit 01 Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 7265744515449303197, guid: 4fb129cf242318047b39b6caa0583883, type: 3}
+        - {fileID: 7265744515449303197, guid: 4fb129cf242318047b39b6caa0583883, type: 3}
+        - {fileID: 7265744515449303197, guid: 4fb129cf242318047b39b6caa0583883, type: 3}
+        - {fileID: 7265744515449303197, guid: 4fb129cf242318047b39b6caa0583883, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 09f6d0e9569c90effebc41caf0e31828, type: 2}
+        - {fileID: 2100000, guid: 09f6d0e9569c90effebc41caf0e31828, type: 2}
+    female:
+      main:
+        name: Jamaica Basic Kit 01 Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 8196571d3f88510cde4f5f2de3e6a4be, type: 2}
+        - {fileID: 2100000, guid: 8196571d3f88510cde4f5f2de3e6a4be, type: 2}
+      second:
+        name: Jamaica Basic Kit 01 Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 8196571d3f88510cde4f5f2de3e6a4be, type: 2}
+        - {fileID: 2100000, guid: 8196571d3f88510cde4f5f2de3e6a4be, type: 2}
+  - def:
+      id: 104
+      name: USA BASIC KIT 01
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 2
+      r: 0.106
+      g: 0.085
+      b: 0.217
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 2
+      coins: 0
+      gems: 0
+      iapProductId: usabasickit01
+      usd: 4.99
+      inShop: 0
+      shopOrder: 4
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 224f7f7fa831b164dab2bd28daf509b6, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Usa Basic Kit 01 Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+        hideParts:
+        - Stomach
+        - Chest
+        mats:
+        - {fileID: 2100000, guid: 7c983e6a91d69661a9a00b88d6f236ce, type: 2}
+        - {fileID: 2100000, guid: 7c983e6a91d69661a9a00b88d6f236ce, type: 2}
+      second:
+        name: Usa Basic Kit 01 Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: b22bd202736570f6852cd1dec5ce6fb3, type: 2}
+    female:
+      main:
+        name: Usa Basic Kit 01 Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        - {fileID: -5596483155506583563, guid: 0b59abaf2961cbf49b08935fd124314e, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 3334d26af99019a6648a249c1eff89c8, type: 2}
+        - {fileID: 2100000, guid: 3334d26af99019a6648a249c1eff89c8, type: 2}
+      second:
+        name: Usa Basic Kit 01 Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 3254683f61ee06b7e16564d2a45085f8, type: 2}
+  - def:
+      id: 105
+      name: AUSTRALIA KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.053
+      g: 0.477
+      b: 0.406
+      teamKit: 0
+      basicKit: 1
+      country: AUSTRALIA
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 100
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 6460090415961922604, guid: ba47e66af9356be4f8efd287bc57ee6e, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Australia Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: d95d48524e064e748a5081d1f60c821e, type: 2}
+      second:
+        name: Australia Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 516f19d57f484e96acf26ce1ef2e3ee8, type: 2}
+    female:
+      main:
+        name: Australia Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: f179cbb54dd54a3fa874ad8a208ef6b9, type: 2}
+      second:
+        name: Australia Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 2f28f8efa7074cfa8ef7f26f629a17da, type: 2}
+  - def:
+      id: 106
+      name: BAHAMAS KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.046
+      g: 0.246
+      b: 0.25
+      teamKit: 0
+      basicKit: 1
+      country: BAHAMAS
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 101
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: -2446285194140060024, guid: fee2fd4b7328b6149be59c85d1b6c837, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Bahamas Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: a0cdbbf71b31456e8aabc44148cbf1b9, type: 2}
+      second:
+        name: Bahamas Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 1d3c0509540a402387105e565878dc0f, type: 2}
+    female:
+      main:
+        name: Bahamas Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 7d86f5210da24507b5752475e478ac76, type: 2}
+      second:
+        name: Bahamas Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: d68dcb8ceb574aa99829ecf79bbbad3e, type: 2}
+  - def:
+      id: 107
+      name: BARBADOS KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.189
+      g: 0.272
+      b: 0.428
+      teamKit: 0
+      basicKit: 1
+      country: BARBADOS
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 102
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 8982626413702595610, guid: 724a45354bb3ff540b9ead248464e80f, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Barbados Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 5a58a741632c4463a10d5aaa9828904e, type: 2}
+      second:
+        name: Barbados Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: b4b6be8ecad64810bd4cb3b2c95a15ea, type: 2}
+    female:
+      main:
+        name: Barbados Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: c281947c994e4cebb6a0f9f71e4da23a, type: 2}
+      second:
+        name: Barbados Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 223957c33b9e46e482439aabcae22f4a, type: 2}
+  - def:
+      id: 108
+      name: BOTSWANA KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.589
+      g: 0.845
+      b: 0.91
+      teamKit: 0
+      basicKit: 1
+      country: BOTSWANA
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 103
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: -4111228882293134515, guid: 0ee6607ca64718e4b8a2a768a8f696fe, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Botswana Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: b1ce5abb7cde41139d707f64b21d2380, type: 2}
+      second:
+        name: Botswana Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 0daf74bd3e3e40b58c52869b4ef4abe8, type: 2}
+    female:
+      main:
+        name: Botswana Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 2d4265d7c7164864baa9d79040177399, type: 2}
+      second:
+        name: Botswana Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 3df803c98a164fee997df3ba257c46c8, type: 2}
+  - def:
+      id: 109
+      name: CANADA KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.13
+      g: 0.124
+      b: 0.124
+      teamKit: 0
+      basicKit: 1
+      country: CANADA
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 104
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 4622708640774792406, guid: 15e9e6524633f374face0f2c40adad51, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Canada Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: edbb649f7b2744aaaf06ada04e67211c, type: 2}
+      second:
+        name: Canada Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 8b662f06700246c089d403df639eda34, type: 2}
+    female:
+      main:
+        name: Canada Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: abef0e4bb46943ca9041635b1da3bfbe, type: 2}
+      second:
+        name: Canada Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: cff3dfec1171447193b0b7b7a103f301, type: 2}
+  - def:
+      id: 110
+      name: CHINA KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.452
+      g: 0.005
+      b: 0.069
+      teamKit: 0
+      basicKit: 1
+      country: CHINA
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 105
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 6497990605793951882, guid: dbc99244a61d0e34e8ef62a88f3cc9bf, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: China Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 34bdc88747014951800ecffb514b5690, type: 2}
+      second:
+        name: China Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: d27ed397e6d543378e5ac55c96c9fe2e, type: 2}
+    female:
+      main:
+        name: China Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 8340745375c5417d90e83fe3b6281f42, type: 2}
+      second:
+        name: China Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 98c8e2aa23ce4a3d9da8c640497e6767, type: 2}
+  - def:
+      id: 111
+      name: "C\xD4TE D'IVOIRE KIT"
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.44
+      g: 0.504
+      b: 0.217
+      teamKit: 0
+      basicKit: 1
+      country: "C\xD4TE D'IVOIRE"
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 106
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 7199705072138568028, guid: c776c1b6438692140a3ba209878c0aad, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: "C\xF4te D'Ivoire Kit Shirt"
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: d9cce0aed7f244c9b67bb2fc21e7a7e1, type: 2}
+      second:
+        name: "C\xF4te D'Ivoire Kit Shorts"
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: baf4b380224047be9714aded3943e19a, type: 2}
+    female:
+      main:
+        name: "C\xF4te D'Ivoire Kit Shirt"
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: c61bc0d4c0b543f5be61a52a3ad4217d, type: 2}
+      second:
+        name: "C\xF4te D'Ivoire Kit Shorts"
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: b05f75789a7c47ca87fa4a7c275be172, type: 2}
+  - def:
+      id: 112
+      name: ETHIOPIA KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.251
+      g: 0.698
+      b: 0.323
+      teamKit: 0
+      basicKit: 1
+      country: ETHIOPIA
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 107
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 8950671513123133910, guid: e0b610906a1da9342a744bd08c160368, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Ethiopia Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 71f26d3a606f4c178e3e6ea2975354e7, type: 2}
+      second:
+        name: Ethiopia Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 660ec4033eee48a68419d460e5833354, type: 2}
+    female:
+      main:
+        name: Ethiopia Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 5838f21f01a741d09f0e84a02a70e66b, type: 2}
+      second:
+        name: Ethiopia Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 61fdb4de28ee4a2bab990ff621e1e6db, type: 2}
+  - def:
+      id: 113
+      name: FRANCE KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.178
+      g: 0.245
+      b: 0.68
+      teamKit: 0
+      basicKit: 1
+      country: FRANCE
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 108
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 1376466379556473284, guid: e353f28eb842bc84b8b544256cd1a7a7, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: France Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 26b94a38847f49879fafba5710510b9d, type: 2}
+      second:
+        name: France Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: f1bbf81260904bc7a442f67115d461ad, type: 2}
+    female:
+      main:
+        name: France Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 9a5537f82cdc407f8cd688a30c9ef5be, type: 2}
+      second:
+        name: France Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: a05cb82a17bf4fe59d0fa69727c87955, type: 2}
+  - def:
+      id: 114
+      name: GERMANY KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.97
+      g: 0.796
+      b: 0.58
+      teamKit: 0
+      basicKit: 1
+      country: GERMANY
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 109
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 2059781735730985187, guid: 56e72a272fbc2f549bbf4f68102b9a1d, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Germany Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 278f06630f8a4b5896081b31acc33d2d, type: 2}
+      second:
+        name: Germany Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 2e05067999834fc9a91aceeb00e0160d, type: 2}
+    female:
+      main:
+        name: Germany Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: ecab80d0d14d41d2885ab51ad1bac190, type: 2}
+      second:
+        name: Germany Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 800696dad1d641b68f57b8046f4f1923, type: 2}
+  - def:
+      id: 115
+      name: ENGLAND KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.293
+      g: 0.266
+      b: 0.564
+      teamKit: 0
+      basicKit: 1
+      country: ENGLAND
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 110
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: -2920359113916870920, guid: 8dc76421ea284b242aa64889c54f7f26, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: England Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: e0df3a48780e43688238366a08fdff64, type: 2}
+      second:
+        name: England Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: b321ddc43ea84557955235b2e389af63, type: 2}
+    female:
+      main:
+        name: England Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 4fd60ef778f0437ebe99bc578a982880, type: 2}
+      second:
+        name: England Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: a4a92fef9ecf461ca1eb0b0a9e5eaeb7, type: 2}
+  - def:
+      id: 116
+      name: IRELAND KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.187
+      g: 0.753
+      b: 0.425
+      teamKit: 0
+      basicKit: 1
+      country: IRELAND
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 111
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: -627346825840282070, guid: 58935284918ba7c4e8474bdae3e8e02c, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Ireland Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 8703f56a05674d12a7ce28e2b9613d86, type: 2}
+      second:
+        name: Ireland Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 66ba8e8c56904d818bb1ec971c96d425, type: 2}
+    female:
+      main:
+        name: Ireland Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 86b05aea8d444a2d9e67672f3549981a, type: 2}
+      second:
+        name: Ireland Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: ccace7efcaf544378f1e77f114d533ca, type: 2}
+  - def:
+      id: 117
+      name: ITALY KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.254
+      g: 0.417
+      b: 0.794
+      teamKit: 0
+      basicKit: 1
+      country: ITALY
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 112
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: -2707027179712975927, guid: 64c1a23e2172ec64689379da084b0037, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Italy Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 88e9e7a8af4542789d3c65b62b355165, type: 2}
+      second:
+        name: Italy Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 95ede541106944d1bd37ff9ff6f7c262, type: 2}
+    female:
+      main:
+        name: Italy Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: c5134ab171ad48cda8866aedaeb5cfc7, type: 2}
+      second:
+        name: Italy Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 0dc9df37bca146b8b7b7154a9e08691e, type: 2}
+  - def:
+      id: 118
+      name: JAPAN KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.703
+      g: 0.29
+      b: 0.33
+      teamKit: 0
+      basicKit: 1
+      country: JAPAN
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 113
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 7563334469246092647, guid: efaccd5f590d01a44bd6abad208a6fe0, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Japan Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 653d34df657346cb89e85965dbf5e17e, type: 2}
+      second:
+        name: Japan Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: cb476cce86634cb6b1028f560b880da5, type: 2}
+    female:
+      main:
+        name: Japan Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 521d7dd5c04b4e8b85b68196cb656d92, type: 2}
+      second:
+        name: Japan Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 208c6e6500be4d2eab0fa6f2319a44fa, type: 2}
+  - def:
+      id: 119
+      name: KENYA KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.928
+      g: 0.193
+      b: 0.225
+      teamKit: 0
+      basicKit: 1
+      country: KENYA
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 114
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 8581962043109515772, guid: bdac62cbac198f04fa770cf69a108226, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Kenya Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 8121bb18946a467a8c79dc83e34bdbea, type: 2}
+      second:
+        name: Kenya Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 994b21edbde047ff90d9c7a59e477d33, type: 2}
+    female:
+      main:
+        name: Kenya Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 58361fb5d04a4333b938d79933e1f7ca, type: 2}
+      second:
+        name: Kenya Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 1e1e6fa32a2e4840894d9cec90e94ce1, type: 2}
+  - def:
+      id: 120
+      name: NETHERLANDS KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.925
+      g: 0.45
+      b: 0.149
+      teamKit: 0
+      basicKit: 1
+      country: NETHERLANDS
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 115
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: -5271099278654713531, guid: 99293d5b80b9266409c1f6051a2c1058, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Netherlands Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 3cd12868497d4838ac7098f3a23de53d, type: 2}
+      second:
+        name: Netherlands Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 3abc5d744ad54b64b7a4e18c4e9a50be, type: 2}
+    female:
+      main:
+        name: Netherlands Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 05d651b70ce0460fbd8148413fe9cc4f, type: 2}
+      second:
+        name: Netherlands Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 925d600589294221ba53c094c8bbb4c8, type: 2}
+  - def:
+      id: 121
+      name: NIGERIA KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.198
+      g: 0.76
+      b: 0.366
+      teamKit: 0
+      basicKit: 1
+      country: NIGERIA
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 116
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 1351945031203258288, guid: c6ec4e2d8a9441440b22a7f606b80cf9, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Nigeria Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 04d9caeafbed4e07a3b6f042d77c3bcc, type: 2}
+      second:
+        name: Nigeria Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 6c65c2c38c204af8a192538cfa2ba550, type: 2}
+    female:
+      main:
+        name: Nigeria Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: bc1a07666c9c423c8b85dbc949cc87c4, type: 2}
+      second:
+        name: Nigeria Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 1dfb8f3ae3fb4bf897a81583d5696003, type: 2}
+  - def:
+      id: 122
+      name: NORWAY KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.269
+      g: 0.213
+      b: 0.67
+      teamKit: 0
+      basicKit: 1
+      country: NORWAY
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 117
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: -2301900891250477048, guid: 5c5e47d697d2d5b4dae701149a51e885, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Norway Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 3298f96991d94a5fa7c5836aca15cdb8, type: 2}
+      second:
+        name: Norway Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: ea2cd10d50f04849b7a87519ca54e25b, type: 2}
+    female:
+      main:
+        name: Norway Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 501f74fdfef248f3bdbc268dfa1f76db, type: 2}
+      second:
+        name: Norway Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: e2da4f0b737342458a361b9dc22a6f01, type: 2}
+  - def:
+      id: 123
+      name: POLAND KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.962
+      g: 0.764
+      b: 0.764
+      teamKit: 0
+      basicKit: 1
+      country: POLAND
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 118
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 2061219240541987770, guid: dc05a90f179374e4caad9bc7ab1df08b, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Poland Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 3029f450dc7344c2af590c4a29083971, type: 2}
+      second:
+        name: Poland Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 723283fa3bf64e43b58149e615a86d1a, type: 2}
+    female:
+      main:
+        name: Poland Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: f0863418b9cc4bb484782feca05612ca, type: 2}
+      second:
+        name: Poland Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: a999a5ee9ff3459b9c91406a35d1755a, type: 2}
+  - def:
+      id: 124
+      name: SOUTH AFRICA KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.171
+      g: 0.499
+      b: 0.191
+      teamKit: 0
+      basicKit: 1
+      country: SOUTH AFRICA
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 119
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: -3264369169389008339, guid: a4a94cd658b5dcb43bb3fd6bbaf0c4d9, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: South Africa Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: d4191dff26e64a6db83b7dea171b0c8c, type: 2}
+      second:
+        name: South Africa Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: dc98275552944a6d81b5233621e5b159, type: 2}
+    female:
+      main:
+        name: South Africa Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 1f004780de404e458b0412395b9e3519, type: 2}
+      second:
+        name: South Africa Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: b0a7c55a994049edbcc4bf29510b87c7, type: 2}
+  - def:
+      id: 125
+      name: ST LUCIA KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.436
+      g: 0.863
+      b: 0.891
+      teamKit: 0
+      basicKit: 1
+      country: ST LUCIA
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 120
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 4815371488780361518, guid: ad0ad49d9a6598146bfda077fb3e2c98, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: St Lucia Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 46365befaff341adb4b4bba40aae87fe, type: 2}
+      second:
+        name: St Lucia Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 018f953c2fc6420986815bead5ef1d49, type: 2}
+    female:
+      main:
+        name: St Lucia Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: c823989fa5904512b6a8c3eae90fb493, type: 2}
+      second:
+        name: St Lucia Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 48c7778d8f8846678524e2a1b14a3bbf, type: 2}
+  - def:
+      id: 126
+      name: SWEDEN KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.96
+      g: 0.799
+      b: 0.245
+      teamKit: 0
+      basicKit: 1
+      country: SWEDEN
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 121
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: -7411422854022071387, guid: dc4a30b4b6bcebb4a8dfcffa0b8a21f7, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Sweden Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 4a40b37986ad47b89669b2dfb2bf6fce, type: 2}
+      second:
+        name: Sweden Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 5f0e03ae18c04bf7a810cf64d4f9a707, type: 2}
+    female:
+      main:
+        name: Sweden Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: bcced84330ab43f590772581b1de4699, type: 2}
+      second:
+        name: Sweden Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: ae7642441d8f46c08612c93e82216521, type: 2}
+  - def:
+      id: 127
+      name: SWITZERLAND KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.795
+      g: 0.306
+      b: 0.306
+      teamKit: 0
+      basicKit: 1
+      country: SWITZERLAND
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 122
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 8807150855795847855, guid: 70c288206c6530c429d39a4cd6c16fe7, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Switzerland Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 70c71f7502b94296a745b525d88f4a71, type: 2}
+      second:
+        name: Switzerland Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 5cf2a630732c4fcc8fa593dfbd6b7612, type: 2}
+    female:
+      main:
+        name: Switzerland Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 309127db314d46178a1890eda3d26e67, type: 2}
+      second:
+        name: Switzerland Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: d34825d31ef945e59d5cf36ef57d85d1, type: 2}
+  - def:
+      id: 128
+      name: TRINIDAD AND TOBAGO KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.384
+      g: 0.101
+      b: 0.11
+      teamKit: 0
+      basicKit: 1
+      country: TRINIDAD AND TOBAGO
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 123
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 9122294262205109509, guid: f6f353550b68a694faf7a5662a822807, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Trinidad And Tobago Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: b04d1040ede3425bbbc744523111ed61, type: 2}
+      second:
+        name: Trinidad And Tobago Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 6557707bd2894006a3bb827552e2093b, type: 2}
+    female:
+      main:
+        name: Trinidad And Tobago Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 7d521dc263a44b42b72efd47723d3283, type: 2}
+      second:
+        name: Trinidad And Tobago Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: dabc6823e5174490b0872447caed1895, type: 2}
+  - def:
+      id: 129
+      name: USA KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.828
+      g: 0.104
+      b: 0.261
+      teamKit: 0
+      basicKit: 1
+      country: USA
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 124
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 3283437849015589349, guid: 169525bd14ea4c64991b34ee4c2b930f, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Usa Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: c400c21dbb00407894b5bafdcfc0f194, type: 2}
+      second:
+        name: Usa Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: f46168f6b18246a8b7e7b688397ed3b6, type: 2}
+    female:
+      main:
+        name: Usa Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 04cb986c24614204aa90a08f02dbcd12, type: 2}
+      second:
+        name: Usa Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 343adcb3a6b141288903c8598ce0b96f, type: 2}
+  - def:
+      id: 130
+      name: JAMAICA KIT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.207
+      g: 0.22
+      b: 0.063
+      teamKit: 0
+      basicKit: 1
+      country: JAMAICA
+      priceType: 3
+      coins: 0
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 200
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 8500096622099558511, guid: e4d89fd8a0212ce49b13df8180f1ff3e, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Jamaica Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 918f4b60ab934c82942ad87a8136c9cd, type: 2}
+      second:
+        name: Jamaica Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 3fd948ebfe05411e82bb1f7e929307b6, type: 2}
+    female:
+      main:
+        name: Jamaica Kit Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 209cabb1b00b48a981c67561af45aee6, type: 2}
+      second:
+        name: Jamaica Kit Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: acfedddb186745cd9045556c26aa7f60, type: 2}
+  - def:
+      id: 131
+      name: CLASSIC OVERALL
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 0
+      r: 0.433
+      g: 0.433
+      b: 0.433
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 4000
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 210
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 97a0934f24d051849926f909367b1772, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Classic Overall Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 944bd0ea1e0ffea6692948510e18955f, type: 2}
+      second:
+        name: Classic Overall Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 588a3c4c415a0b30f9e28dcf42aff924, type: 2}
+    female:
+      main:
+        name: Classic Overall Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 11fabbd61fb69e0fe930acbaf62161d5, type: 2}
+      second:
+        name: Classic Overall Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 1f68633a7f4837f419d10136ecb5a5e1, type: 3}
+        - {fileID: -940588723200730522, guid: 1f68633a7f4837f419d10136ecb5a5e1, type: 3}
+        - {fileID: -940588723200730522, guid: 1f68633a7f4837f419d10136ecb5a5e1, type: 3}
+        - {fileID: -940588723200730522, guid: 1f68633a7f4837f419d10136ecb5a5e1, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: 8548163a41e1cc7c156dfb5dcce97ef9, type: 2}
+  - def:
+      id: 132
+      name: RAINBOW OVERALL
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.47
+      g: 0.516
+      b: 0.417
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 5000
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 211
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 6768cbc4797b0244d8dfdbe1baded73d, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Rainbow Overall Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 88635983d725dc2662f8346de185b0c9, type: 2}
+      second:
+        name: Rainbow Overall Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: f66fa987bbd4baf0340ce3c07b1ba203, type: 2}
+    female:
+      main:
+        name: Rainbow Overall Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 22fdee285ccaa2fc5f0f06be8cd0995f, type: 2}
+      second:
+        name: Rainbow Overall Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: c8e6debe15594073c81433d1f4e8917d, type: 2}
+  - def:
+      id: 133
+      name: FULL BODY RED
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 1
+      r: 0.773
+      g: 0.111
+      b: 0.095
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 6000
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 212
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: 3
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 5e8d610dec94e304f9f1a5385cf692d3, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Full Body Red Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -126249817361211023, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+        - {fileID: -126249817361211023, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+        - {fileID: -126249817361211023, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+        - {fileID: -126249817361211023, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+        hideParts:
+        - Chest
+        - Arms
+        - Shoulders
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 83017a1185dabfc1b4571ec5094a69be, type: 2}
+        - {fileID: 2100000, guid: 83017a1185dabfc1b4571ec5094a69be, type: 2}
+      second:
+        name: Full Body Red Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 2496251411955621097, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+        - {fileID: 2496251411955621097, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+        - {fileID: 2496251411955621097, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+        - {fileID: 2496251411955621097, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+        hideParts:
+        - Legs
+        - Shin_Upper
+        - Hip
+        - Shin_Lower
+        - ShinLower
+        - ShinUpper
+        mats:
+        - {fileID: 2100000, guid: 25b2cf307b5bf69aafe6d3f57fa4ead7, type: 2}
+        - {fileID: 2100000, guid: 25b2cf307b5bf69aafe6d3f57fa4ead7, type: 2}
+    female:
+      main:
+        name: Full Body Red Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -126249817361211023, guid: 479b6d3680a34e94d970a6f4b3f0aa3d, type: 3}
+        - {fileID: -126249817361211023, guid: 479b6d3680a34e94d970a6f4b3f0aa3d, type: 3}
+        - {fileID: -126249817361211023, guid: 479b6d3680a34e94d970a6f4b3f0aa3d, type: 3}
+        - {fileID: -126249817361211023, guid: 479b6d3680a34e94d970a6f4b3f0aa3d, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        - Arms
+        - Shoulders
+        mats:
+        - {fileID: 2100000, guid: cdff6cc9bd3192a09b15c186ea630e5b, type: 2}
+      second:
+        name: Full Body Red Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 2496251411955621097, guid: 479b6d3680a34e94d970a6f4b3f0aa3d, type: 3}
+        - {fileID: 2496251411955621097, guid: 479b6d3680a34e94d970a6f4b3f0aa3d, type: 3}
+        - {fileID: 2496251411955621097, guid: 479b6d3680a34e94d970a6f4b3f0aa3d, type: 3}
+        - {fileID: 2496251411955621097, guid: 479b6d3680a34e94d970a6f4b3f0aa3d, type: 3}
+        hideParts:
+        - Legs
+        - Shin_Upper
+        - Hip
+        - Shin_Lower
+        - ShinLower
+        - ShinUpper
+        mats:
+        - {fileID: 2100000, guid: 22238fc578431075e25cf043ab6c8fea, type: 2}
+  - def:
+      id: 134
+      name: PURPLE STRIPE SHIRT
+      description: 
+      kind: 0
+      gender: 0
+      rarity: 0
+      r: 0.121
+      g: 0.038
+      b: 0.163
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 2500
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 220
+      season: -1
+      colourOf: 0
+      apsElement: 2
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 41211d3b9fc0bee41859900320d8bafe, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Purple Stripe Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+        - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+        - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+        - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+        hideParts:
+        - Stomach
+        - Chest
+        mats:
+        - {fileID: 2100000, guid: 6fc03762c7be85c759451d21bb5e693c, type: 2}
+        - {fileID: 2100000, guid: 6fc03762c7be85c759451d21bb5e693c, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Purple Stripe Shirt
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -5596483155506583563, guid: 1f68633a7f4837f419d10136ecb5a5e1, type: 3}
+        - {fileID: -5596483155506583563, guid: 1f68633a7f4837f419d10136ecb5a5e1, type: 3}
+        - {fileID: -5596483155506583563, guid: 1f68633a7f4837f419d10136ecb5a5e1, type: 3}
+        - {fileID: -5596483155506583563, guid: 1f68633a7f4837f419d10136ecb5a5e1, type: 3}
+        hideParts:
+        - Chest
+        - Stomach
+        mats:
+        - {fileID: 2100000, guid: 6d261d094940f9e17aa25c3e4e59bde1, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 135
+      name: PURPLE STRIPE SHORTS
+      description: 
+      kind: 9
+      gender: 0
+      rarity: 0
+      r: 0.177
+      g: 0.155
+      b: 0.188
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 2500
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 221
+      season: -1
+      colourOf: 0
+      apsElement: 3
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: d709007487fa5824ebd4e5b4d1c87e39, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Purple Stripe Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+        - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+        - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+        - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: deba5240cb9d1d89c00ab024eb985176, type: 2}
+        - {fileID: 2100000, guid: deba5240cb9d1d89c00ab024eb985176, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Purple Stripe Shorts
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -940588723200730522, guid: 1f68633a7f4837f419d10136ecb5a5e1, type: 3}
+        - {fileID: -940588723200730522, guid: 1f68633a7f4837f419d10136ecb5a5e1, type: 3}
+        - {fileID: -940588723200730522, guid: 1f68633a7f4837f419d10136ecb5a5e1, type: 3}
+        - {fileID: -940588723200730522, guid: 1f68633a7f4837f419d10136ecb5a5e1, type: 3}
+        hideParts:
+        - Hip
+        mats:
+        - {fileID: 2100000, guid: b57680a2dbb7404c39cce264d76e23ba, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 136
+      name: BLUE COURT SHOES
+      description: Court shoes with a flat grip sole for quick netball footwork.
+      kind: 3
+      gender: 0
+      rarity: 0
+      r: 0.425
+      g: 0.458
+      b: 0.827
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1500
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 1
+      shopOrder: 300
+      season: -1
+      colourOf: 154
+      apsElement: 4
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 23b4e0eb98c645ac89b75772bf82c6b2, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Blue Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 28c7dabead924397db25ccd8dc9d148f, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Blue Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 28c7dabead924397db25ccd8dc9d148f, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 137
+      name: GREEN COURT SHOES
+      description: Court shoes with a flat grip sole for quick netball footwork.
+      kind: 3
+      gender: 0
+      rarity: 0
+      r: 0.413
+      g: 0.78
+      b: 0.523
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1500
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 1
+      shopOrder: 301
+      season: -1
+      colourOf: 154
+      apsElement: 4
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 92a4a3bf68cb470cbcec84343e57cb8e, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Green Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 46771a11c571ea8511e797a3a87deacb, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Green Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 46771a11c571ea8511e797a3a87deacb, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 138
+      name: ORANGE COURT SHOES
+      description: Court shoes with a flat grip sole for quick netball footwork.
+      kind: 3
+      gender: 0
+      rarity: 0
+      r: 0.974
+      g: 0.588
+      b: 0.328
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1500
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 1
+      shopOrder: 302
+      season: -1
+      colourOf: 154
+      apsElement: 4
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 3fd8260fd7064ac597e355b5a8e59b91, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Orange Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 5f92ca887068113facb52c150374b1b7, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Orange Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 5f92ca887068113facb52c150374b1b7, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 139
+      name: PINK COURT SHOES
+      description: Court shoes with a flat grip sole for quick netball footwork.
+      kind: 3
+      gender: 0
+      rarity: 0
+      r: 0.985
+      g: 0.733
+      b: 0.816
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1500
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 1
+      shopOrder: 303
+      season: -1
+      colourOf: 154
+      apsElement: 4
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: e884e308fab6497c8844a0c58bdf3aff, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Pink Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 5fae5245c8e382dfccb10fdeaee4b609, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Pink Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 5fae5245c8e382dfccb10fdeaee4b609, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 140
+      name: PURPLE COURT SHOES
+      description: Court shoes with a flat grip sole for quick netball footwork.
+      kind: 3
+      gender: 0
+      rarity: 0
+      r: 0.699
+      g: 0.452
+      b: 0.7
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1500
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 1
+      shopOrder: 304
+      season: -1
+      colourOf: 154
+      apsElement: 4
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 1e2ce01bee394e0d94b80c625dbdf5ab, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Purple Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 8a65504d5173bfba0b3389922d60bb08, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Purple Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 8a65504d5173bfba0b3389922d60bb08, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 141
+      name: RED COURT SHOES
+      description: Court shoes with a flat grip sole for quick netball footwork.
+      kind: 3
+      gender: 0
+      rarity: 0
+      r: 0.913
+      g: 0.322
+      b: 0.349
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1500
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 1
+      shopOrder: 305
+      season: -1
+      colourOf: 154
+      apsElement: 4
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 67af2140d26447bcb151601dcd4877b5, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Red Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: a46885012bb7cb6a7bc47b7c69a5c89c, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Red Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: a46885012bb7cb6a7bc47b7c69a5c89c, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 142
+      name: YELLOW COURT SHOES
+      description: Court shoes with a flat grip sole for quick netball footwork.
+      kind: 3
+      gender: 0
+      rarity: 0
+      r: 0.889
+      g: 0.743
+      b: 0.251
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1500
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 1
+      shopOrder: 306
+      season: -1
+      colourOf: 154
+      apsElement: 4
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 6cb3996f2b9f40df945eafba26ef90df, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Yellow Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 859c4081db8d9d43e70cc561a8021c75, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Yellow Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 859c4081db8d9d43e70cc561a8021c75, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 143
+      name: JAMAICA COURT SHOES
+      description: 
+      kind: 3
+      gender: 0
+      rarity: 0
+      r: 0.264
+      g: 0.315
+      b: 0.14
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1500
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 307
+      season: -1
+      colourOf: 0
+      apsElement: 4
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 7e2779caec4d4978b77dd89b7b9dd08e, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Jamaica Kit Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 5de3a7b7ba700338d43afc27d461cb86, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Jamaica Kit Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 5de3a7b7ba700338d43afc27d461cb86, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 144
+      name: SUN GLASSES
+      description: 
+      kind: 7
+      gender: 0
+      rarity: 0
+      r: 0.04
+      g: 0.04
+      b: 0.05
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1200
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 1
+      shopOrder: 400
+      season: -1
+      colourOf: 0
+      apsElement: 5
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: f36dd915f4603034180357b656b8d3ee, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Accessory Type 13
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 4300018, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        - {fileID: 4300038, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        - {fileID: 4300058, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        - {fileID: 4300078, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 41a3ff7fc92446b78707d99558c34a33, type: 2}
+        - {fileID: 2100000, guid: 5ba3d5dbd0ba469fba185b734a0b9947, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Accessory Type 13
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 5145234155101887737, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        - {fileID: -903347058516204836, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        - {fileID: 1536457936052178642, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        - {fileID: -5289824480460942876, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 41a3ff7fc92446b78707d99558c34a33, type: 2}
+        - {fileID: 2100000, guid: 5ba3d5dbd0ba469fba185b734a0b9947, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 145
+      name: HEADBAND
+      description: 
+      kind: 2
+      gender: 0
+      rarity: 0
+      r: 1
+      g: 1
+      b: 1
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 800
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 1
+      shopOrder: 401
+      season: -1
+      colourOf: 0
+      apsElement: 5
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: dbadb58af08bdad4fa6127a1284f892b, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Accessory Type 7
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 4300000, guid: 5a2acdb515e490546bdbeb400f20f70f, type: 2}
+        - {fileID: 4300000, guid: 5a2acdb515e490546bdbeb400f20f70f, type: 2}
+        - {fileID: 4300000, guid: 5a2acdb515e490546bdbeb400f20f70f, type: 2}
+        - {fileID: 4300000, guid: 5a2acdb515e490546bdbeb400f20f70f, type: 2}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 75d6302e6102435297dbba5c9b57f3c0, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Accessory Type 7
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 4300000, guid: 1fb3700c998c6294aa3abb5a2c044cc0, type: 2}
+        - {fileID: 4300000, guid: 1fb3700c998c6294aa3abb5a2c044cc0, type: 2}
+        - {fileID: 4300000, guid: 1fb3700c998c6294aa3abb5a2c044cc0, type: 2}
+        - {fileID: 4300000, guid: 1fb3700c998c6294aa3abb5a2c044cc0, type: 2}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 75d6302e6102435297dbba5c9b57f3c0, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 146
+      name: GLOVES
+      description: 
+      kind: 5
+      gender: 0
+      rarity: 0
+      r: 1
+      g: 1
+      b: 1
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 800
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 402
+      season: -1
+      colourOf: 0
+      apsElement: -1
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: afaca88f52dfdca44829b8b2157b148b, type: 3}
+    model: {fileID: 4037960163461500170, guid: 0164d976ac0166c438dcd021e8800ffa, type: 3}
+    attachBone: 
+    tintModel: 0
+    male:
+      main:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 147
+      name: ARM SLEEVES
+      description: 
+      kind: 5
+      gender: 0
+      rarity: 0
+      r: 1
+      g: 1
+      b: 1
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 800
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 1
+      shopOrder: 403
+      season: -1
+      colourOf: 0
+      apsElement: -1
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 2dd6ea632c496534c878ecbe94cef19b, type: 3}
+    model: {fileID: 1535542828527625413, guid: 01dc5549c8e475c4f92a2dfe940f3a38, type: 3}
+    attachBone: 
+    tintModel: 0
+    male:
+      main:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 148
+      name: LEG SLEEVES
+      description: 
+      kind: 6
+      gender: 0
+      rarity: 0
+      r: 1
+      g: 1
+      b: 1
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 800
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 1
+      shopOrder: 404
+      season: -1
+      colourOf: 0
+      apsElement: -1
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 1de01caeca113b24c82e5b732d490044, type: 3}
+    model: {fileID: 6363905209930964486, guid: c91211514ebd17943a6e7b8bdbefa227, type: 3}
+    attachBone: 
+    tintModel: 0
+    male:
+      main:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 149
+      name: CLASSIC GLASSES
+      description: 
+      kind: 7
+      gender: 0
+      rarity: 0
+      r: 0.04
+      g: 0.04
+      b: 0.05
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 800
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 402
+      season: -1
+      colourOf: 0
+      apsElement: 5
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: -6571389229679643093, guid: b9b411210c84e8f49af815e2b698db91, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Accessory Type 1
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 4300008, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+        - {fileID: 4300016, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+        - {fileID: 4300020, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+        - {fileID: 4300032, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+        - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Accessory Type 1
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 6359347981565608481, guid: d9164a51bc24c0e4d843612fba801aa4, type: 3}
+        - {fileID: -396212758605898660, guid: d9164a51bc24c0e4d843612fba801aa4, type: 3}
+        - {fileID: 6123980009828001924, guid: d9164a51bc24c0e4d843612fba801aa4, type: 3}
+        - {fileID: -8096659163110217812, guid: d9164a51bc24c0e4d843612fba801aa4, type: 3}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+        - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 150
+      name: ROUND GLASSES
+      description: 
+      kind: 7
+      gender: 0
+      rarity: 0
+      r: 0.04
+      g: 0.04
+      b: 0.05
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 900
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 403
+      season: -1
+      colourOf: 0
+      apsElement: 5
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: -9013117296752963025, guid: 6bd9d660b70081341820b9355cf8de72, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Accessory Type 2
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 4300002, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+        - {fileID: 4300016, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+        - {fileID: 4300028, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+        - {fileID: 4300036, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+        - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Accessory Type 2
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -7891305807397428619, guid: 3e3e4d88686e0ce49b2c102f26974cda, type: 3}
+        - {fileID: 8150763471805086929, guid: 3e3e4d88686e0ce49b2c102f26974cda, type: 3}
+        - {fileID: 1515636427380219317, guid: 3e3e4d88686e0ce49b2c102f26974cda, type: 3}
+        - {fileID: 1781380672753029742, guid: 3e3e4d88686e0ce49b2c102f26974cda, type: 3}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+        - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 151
+      name: OCTAGON GLASSES
+      description: 
+      kind: 7
+      gender: 0
+      rarity: 0
+      r: 0.04
+      g: 0.04
+      b: 0.05
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1000
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 404
+      season: -1
+      colourOf: 0
+      apsElement: 5
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 4992795740451895645, guid: 7e2652379ea46bd4a8318388575053a2, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Accessory Type 11
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 4300014, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        - {fileID: 4300034, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        - {fileID: 4300054, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        - {fileID: 4300074, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+        - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Accessory Type 11
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 908493162191476421, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        - {fileID: -9059502221662218704, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        - {fileID: 657492037608734152, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        - {fileID: 1309362043946982256, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+        - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 152
+      name: AMBER GLASSES
+      description: 
+      kind: 7
+      gender: 0
+      rarity: 0
+      r: 0.04
+      g: 0.04
+      b: 0.05
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1000
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 405
+      season: -1
+      colourOf: 0
+      apsElement: 5
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: -7016030812941192896, guid: 3a9b144133b47a74291eada7cddd216f, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Accessory Type 12
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 4300016, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        - {fileID: 4300036, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        - {fileID: 4300056, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        - {fileID: 4300076, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+        - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Accessory Type 12
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 2088730034714564396, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        - {fileID: 3954358048859992371, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        - {fileID: 6981260134376866516, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        - {fileID: -4721514913753040891, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+        - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 153
+      name: SPORTS VISOR
+      description: 
+      kind: 7
+      gender: 0
+      rarity: 0
+      r: 0.04
+      g: 0.04
+      b: 0.05
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1200
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 0
+      shopOrder: 406
+      season: -1
+      colourOf: 0
+      apsElement: 5
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 4377685630636936729, guid: 844fecf8cfab5b847b7c0b16f9aeaf14, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Accessory Type 9
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 4300010, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        - {fileID: 4300030, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        - {fileID: 4300050, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        - {fileID: 4300070, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+        - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Accessory Type 9
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: 6527202100947753431, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        - {fileID: -6665140934384647735, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        - {fileID: 6458735729609950793, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        - {fileID: -8353829059983883427, guid: 2b7e8bee058024c47be603b0ff18d6f4, type: 3}
+        hideParts: []
+        mats:
+        - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+        - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  - def:
+      id: 154
+      name: COURT SHOES
+      description: Court shoes with a flat grip sole for quick netball footwork. Pick the colour when you buy.
+      kind: 3
+      gender: 0
+      rarity: 0
+      r: 1
+      g: 1
+      b: 1
+      teamKit: 0
+      basicKit: 0
+      country: 
+      priceType: 0
+      coins: 1500
+      gems: 0
+      iapProductId: 
+      usd: 0
+      inShop: 1
+      shopOrder: 300
+      season: -1
+      colourOf: 0
+      apsElement: 4
+      apsElement2: -1
+      apsTint: 0
+      baseBonus:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      bonusPerLevel:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      maxLevel: 0
+      upgradeBaseCost: 500
+      upgradeCostGrowth: 1.5
+    icon: {fileID: 21300000, guid: 267b228e9515461ca3f5994059c55a0f, type: 3}
+    model: {fileID: 0}
+    attachBone: 
+    tintModel: 1
+    male:
+      main:
+        name: Blue Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 28c7dabead924397db25ccd8dc9d148f, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+    female:
+      main:
+        name: Blue Spikes Shoes
+        Icon: {fileID: 0}
+        mesh:
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+        hideParts:
+        - Foot
+        mats:
+        - {fileID: 2100000, guid: 28c7dabead924397db25ccd8dc9d148f, type: 2}
+      second:
+        name: 
+        Icon: {fileID: 0}
+        mesh: []
+        hideParts: []
+        mats: []
+  defaultMale:
+    main:
+      name: Male Basic 1 Top
+      Icon: {fileID: 0}
+      mesh:
+      - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+      - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+      - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+      - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+      hideParts:
+      - Chest
+      - Stomach
+      mats:
+      - {fileID: 2100000, guid: 0a4224d4b213f7485adc3713e8ac53cc, type: 2}
+    second:
+      name: Male Basic 3 Bottom
+      Icon: {fileID: 0}
+      mesh:
+      - {fileID: 7265744515449303197, guid: 4fb129cf242318047b39b6caa0583883, type: 3}
+      - {fileID: 7265744515449303197, guid: 4fb129cf242318047b39b6caa0583883, type: 3}
+      - {fileID: 7265744515449303197, guid: 4fb129cf242318047b39b6caa0583883, type: 3}
+      - {fileID: 7265744515449303197, guid: 4fb129cf242318047b39b6caa0583883, type: 3}
+      hideParts:
+      - Hip
+      mats:
+      - {fileID: 2100000, guid: 09f6d0e9569c90effebc41caf0e31828, type: 2}
+      - {fileID: 2100000, guid: 09f6d0e9569c90effebc41caf0e31828, type: 2}
+  defaultFemale:
+    main:
+      name: Female Basic 1 Top
+      Icon: {fileID: 0}
+      mesh:
+      - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+      - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+      - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+      - {fileID: -5596483155506583563, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+      hideParts:
+      - Stomach
+      - Chest
+      mats:
+      - {fileID: 2100000, guid: fae2d7050e3ea27b117559a37c160685, type: 2}
+      - {fileID: 2100000, guid: fae2d7050e3ea27b117559a37c160685, type: 2}
+    second:
+      name: Female Basic 1 Bottom
+      Icon: {fileID: 0}
+      mesh:
+      - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+      - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+      - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+      - {fileID: -940588723200730522, guid: 34e43118ab1c55e438e48f98f69e3a14, type: 3}
+      hideParts:
+      - Hip
+      mats:
+      - {fileID: 2100000, guid: ffa21422500321df7bcd80d1d2a53490, type: 2}
+      - {fileID: 2100000, guid: ffa21422500321df7bcd80d1d2a53490, type: 2}

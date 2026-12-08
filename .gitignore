@@ -1,0 +1,49 @@
+# Ignore everything in repository root
+/*
+
+# But keep these essential Unity project folders:
+!/.gitignore
+!/Assets/
+!/Packages/
+!/ProjectSettings/
+
+# Optional: if you have build scripts or workflows
+!/.github/
+
+# Keep Codemagic config
+!/codemagic.yaml
+
+# Ignore automatically generated or temporary stuff
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Mm]emoryCaptures/
+.vs/
+.gradle/
+ExportedObj/
+*.csproj
+*.sln
+*.user
+*.userprefs
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+
+# Unity3D generated meta files
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Crashlytics
+crashlytics-build.properties
+Assets/Firebase/Plugins/x86_64/FirebaseCppApp-13_8_0.bundle
+Assets/Firebase/Plugins/x86_64/FirebaseCppApp-13_8_0.so

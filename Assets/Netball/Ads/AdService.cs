@@ -1,0 +1,274 @@
+using System;
+using System.Collections;
+using GoogleMobileAds.Api;
+using UnityEngine;
+
+public enum AdResult { Completed, Skipped, NotReady, Failed, NotAllowed }
+
+// The one place the game asks for an ad, through Google Mobile Ads (the plugin copied from Athletic Games). Screens call
+// CanShow to decide whether to show their ad button, and Show when it is pressed. A reward is given only on
+// AdResult.Completed.
+//
+// Each placement has its own ad unit (AdUnits) and keeps one ad of its own loaded. After each show the next one loads; a failed load retries after 5 s, 10 s, 20 s ... up to 2 minutes.
+//
+// Order at startup (see AdConsent): age check -> privacy consent (Google UMP) -> iOS tracking prompt -> Initialize.
+// An ad is never requested before consent is settled.
+public class AdService : MonoBehaviour {
+    const string KeyDay = "ads_day";
+    const string KeyCountPrefix = "ads_count_";
+    const string KeyLastPrefix = "ads_last_";
+    const string KeyLastInterstitialMatch = "ads_last_interstitial_match";
+
+    public static AdService Instance { get; private set; }
+
+    public bool Initialized { get; private set; }
+    bool starting;
+
+    // Fired when an ad opens and closes, so the game can mute audio and hold the clock
+    public event Action AdOpened;
+    public event Action AdClosed;
+    // Fired when an ad finishes loading, so screens can show their ad buttons
+    public event Action AdsChanged;
+
+    // One loaded ad per placement, each from that placement's own ad unit
+    readonly System.Collections.Generic.Dictionary<AdPlacement, RewardedAd> rewardedAds = new System.Collections.Generic.Dictionary<AdPlacement, RewardedAd>();
+    readonly System.Collections.Generic.Dictionary<AdPlacement, InterstitialAd> interstitialAds = new System.Collections.Generic.Dictionary<AdPlacement, InterstitialAd>();
+    readonly System.Collections.Generic.HashSet<AdPlacement> loading = new System.Collections.Generic.HashSet<AdPlacement>();
+    readonly System.Collections.Generic.Dictionary<AdPlacement, float> retryAfter = new System.Collections.Generic.Dictionary<AdPlacement, float>();
+
+    public static AdService Ensure() {
+        if (Instance != null) return Instance;
+        var go = new GameObject("AdService");
+        DontDestroyOnLoad(go);
+        Instance = go.AddComponent<AdService>();
+        return Instance;
+    }
+
+    // Call once consent is settled (AdConsent.Run's callback)
+    public void Initialize() {
+        if (Initialized || starting) return;
+        if (!AdConsent.CanRequestAds) {
+            Debug.Log("[Ads] Consent doesn't allow ads yet");
+            return;
+        }
+        starting = true;
+        var consent = AdConsent.Current;
+        MobileAds.RaiseAdEventsOnUnityMainThread = true;
+        MobileAds.SetRequestConfiguration(new RequestConfiguration {
+            TagForChildDirectedTreatment = consent.ChildDirected ? TagForChildDirectedTreatment.True : TagForChildDirectedTreatment.Unspecified,
+            TagForUnderAgeOfConsent = consent.UnderAgeOfConsent ? TagForUnderAgeOfConsent.True : TagForUnderAgeOfConsent.Unspecified,
+            MaxAdContentRating = consent.ChildDirected ? MaxAdContentRating.G : MaxAdContentRating.PG,
+        });
+        MobileAds.Initialize(_ => {
+            starting = false;
+            Initialized = true;
+            Debug.Log("[Ads] Initialised" + (AdUnits.Testing ? " (test ads)" : ""));
+            foreach (var info in AdPlacements.All) {
+                if (info.enabled) Load(info.placement);
+            }
+        });
+    }
+
+    AdRequest Request() {
+        var request = new AdRequest();
+        // Non-personalised ads unless every privacy answer allows personalised ones
+        if (!AdConsent.Current.Personalized) request.Extras.Add("npa", "1");
+        return request;
+    }
+
+    // Starts fetching an ad for this placement from its own unit, so it is ready when the button is pressed
+    public void Load(AdPlacement placement) {
+        var info = AdPlacements.Get(placement);
+        if (info == null || !info.enabled || !info.HasUnit || !Initialized || loading.Contains(placement) || IsReady(placement)) return;
+        string unit = info.AdUnit;
+        if (info.format == AdFormat.Rewarded) {
+            Drop(placement);
+            loading.Add(placement);
+            RewardedAd.Load(unit, Request(), (ad, error) => Loaded(placement, error, () => rewardedAds[placement] = ad, ad == null));
+        }
+        else if (info.format == AdFormat.Interstitial) {
+            Drop(placement);
+            loading.Add(placement);
+            InterstitialAd.Load(unit, Request(), (ad, error) => Loaded(placement, error, () => interstitialAds[placement] = ad, ad == null));
+        }
+    }
+
+    void Loaded(AdPlacement placement, LoadAdError error, Action keep, bool empty) {
+        loading.Remove(placement);
+        if (error != null || empty) {
+            float wait = retryAfter.TryGetValue(placement, out float w) ? w : 5f;
+            Debug.Log("[Ads] " + placement + " didn't load: " + error + ". Retrying in " + wait + " s");
+            retryAfter[placement] = Mathf.Min(wait * 2f, 120f);
+            StartCoroutine(Retry(placement, wait));
+            return;
+        }
+        retryAfter[placement] = 5f;
+        keep();
+        AdsChanged?.Invoke();
+    }
+
+    IEnumerator Retry(AdPlacement placement, float seconds) {
+        yield return new WaitForSecondsRealtime(seconds);
+        Load(placement);
+    }
+
+    // Throws away a spent or stale ad for this placement
+    void Drop(AdPlacement placement) {
+        if (rewardedAds.TryGetValue(placement, out RewardedAd r)) { if (r != null) r.Destroy(); rewardedAds.Remove(placement); }
+        if (interstitialAds.TryGetValue(placement, out InterstitialAd i)) { if (i != null) i.Destroy(); interstitialAds.Remove(placement); }
+    }
+
+    // Whether this placement's ad is fetched and ready to play now
+    public bool IsReady(AdPlacement placement) {
+        if (!Initialized) return false;
+        if (rewardedAds.TryGetValue(placement, out RewardedAd r)) return r != null && r.CanShowAd();
+        if (interstitialAds.TryGetValue(placement, out InterstitialAd i)) return i != null && i.CanShowAd();
+        return false;
+    }
+
+    // Whether this placement may show an ad now: switched on, consent done, under its caps, past its cooldown.
+    // Screens hide their ad button when this is false
+    public bool CanShow(AdPlacement placement) {
+        var info = AdPlacements.Get(placement);
+        if (info == null || !info.enabled || !info.HasUnit || !Initialized) return false;
+        if (info.perDay > 0 && CountToday(placement) >= info.perDay) return false;
+        if (info.format == AdFormat.Rewarded && RewardedToday() >= AdPlacements.RewardedPerDay) return false;
+        if (info.cooldownSeconds > 0 && SecondsSinceLast(placement) < info.cooldownSeconds) return false;
+        if (info.format == AdFormat.Interstitial && !InterstitialDue()) return false;
+        return IsReady(placement);
+    }
+
+    // The forced ad: never in a new player's first matches, at most every few matches, and never for a player who paid
+    static bool InterstitialDue() {
+        var session = GameSession.Instance;
+        if (session == null) return false;
+        var economy = session.Economy;
+        if (economy.HasPaid) return false;
+        int matches = economy.State.matches;
+        if (matches < AdPlacements.InterstitialAfterMatches) return false;
+        return matches - PlayerPrefs.GetInt(KeyLastInterstitialMatch, 0) >= AdPlacements.InterstitialEvery;
+    }
+
+    // Plays the ad and reports how it ended. Give the reward only on Completed
+    public void Show(AdPlacement placement, Action<AdResult> done) {
+        if (!CanShow(placement)) {
+            done?.Invoke(IsReady(placement) ? AdResult.NotAllowed : AdResult.NotReady);
+            return;
+        }
+        var info = AdPlacements.Get(placement);
+        if (info.format == AdFormat.Interstitial) ShowInterstitial(placement, done);
+        else ShowRewarded(placement, done);
+    }
+
+    void ShowRewarded(AdPlacement placement, Action<AdResult> done) {
+        var ad = rewardedAds[placement];
+        rewardedAds.Remove(placement);
+        bool earned = false, finished = false;
+        Action<AdResult> end = result => {
+            if (finished) return;
+            finished = true;
+            ad.Destroy();
+            Finish(placement, result, done);
+        };
+        ad.OnAdFullScreenContentClosed += () => end(earned ? AdResult.Completed : AdResult.Skipped);
+        ad.OnAdFullScreenContentFailed += error => {
+            Debug.Log("[Ads] Rewarded failed to show: " + error);
+            end(AdResult.Failed);
+        };
+        AudioListener.pause = true;
+        AdOpened?.Invoke();
+        ad.Show(reward => earned = true);
+    }
+
+    void ShowInterstitial(AdPlacement placement, Action<AdResult> done) {
+        var ad = interstitialAds[placement];
+        interstitialAds.Remove(placement);
+        bool finished = false;
+        Action<AdResult> end = result => {
+            if (finished) return;
+            finished = true;
+            ad.Destroy();
+            if (result == AdResult.Completed && GameSession.Instance != null) {
+                PlayerPrefs.SetInt(KeyLastInterstitialMatch, GameSession.Instance.Economy.State.matches);
+            }
+            Finish(placement, result, done);
+        };
+        ad.OnAdFullScreenContentClosed += () => end(AdResult.Completed);
+        ad.OnAdFullScreenContentFailed += error => {
+            Debug.Log("[Ads] Interstitial failed to show: " + error);
+            end(AdResult.Failed);
+        };
+        AudioListener.pause = true;
+        AdOpened?.Invoke();
+        ad.Show();
+    }
+
+    void Finish(AdPlacement placement, AdResult result, Action<AdResult> done) {
+        if (result == AdResult.Completed) Count(placement);
+        AudioListener.pause = false;
+        AdClosed?.Invoke();
+        Load(placement);
+        AdsChanged?.Invoke();
+        done?.Invoke(result);
+    }
+
+    // The interstitial between matches: shows it if one is due, then carries on either way
+    public void BetweenMatches(Action then) {
+        if (!CanShow(AdPlacement.BetweenMatches)) {
+            then?.Invoke();
+            return;
+        }
+        Show(AdPlacement.BetweenMatches, _ => then?.Invoke());
+    }
+
+    // Lets the player change their privacy choices again (Settings > PRIVACY button). Required by GDPR and Google's UMP
+    public void OpenPrivacyOptions() {
+        AdConsent.ShowPrivacyOptions();
+    }
+
+    // The iOS tracking prompt's answer, sent by Assets/Plugins/iOS/AdTracking.mm through UnitySendMessage
+    void OnTrackingAnswer(string status) {
+        AdTracking.Answered(status);
+    }
+
+    void OnDestroy() {
+        foreach (var r in rewardedAds.Values) if (r != null) r.Destroy();
+        foreach (var i in interstitialAds.Values) if (i != null) i.Destroy();
+    }
+
+    // ----- Daily counts, in PlayerPrefs -----
+
+    static string Today() { return DateTime.Now.ToString("yyyy-MM-dd"); }
+
+    static void ResetIfNewDay() {
+        if (PlayerPrefs.GetString(KeyDay, "") == Today()) return;
+        PlayerPrefs.SetString(KeyDay, Today());
+        foreach (var info in AdPlacements.All) PlayerPrefs.DeleteKey(KeyCountPrefix + info.placement);
+    }
+
+    public static int CountToday(AdPlacement placement) {
+        ResetIfNewDay();
+        return PlayerPrefs.GetInt(KeyCountPrefix + placement, 0);
+    }
+
+    static int RewardedToday() {
+        int total = 0;
+        foreach (var info in AdPlacements.All) {
+            if (info.format == AdFormat.Rewarded) total += CountToday(info.placement);
+        }
+        return total;
+    }
+
+    static double SecondsSinceLast(AdPlacement placement) {
+        string last = PlayerPrefs.GetString(KeyLastPrefix + placement, "");
+        if (!DateTime.TryParse(last, null, System.Globalization.DateTimeStyles.RoundtripKind, out DateTime when)) return double.MaxValue;
+        return (DateTime.UtcNow - when).TotalSeconds;
+    }
+
+    static void Count(AdPlacement placement) {
+        ResetIfNewDay();
+        PlayerPrefs.SetInt(KeyCountPrefix + placement, CountToday(placement) + 1);
+        PlayerPrefs.SetString(KeyLastPrefix + placement, DateTime.UtcNow.ToString("o"));
+        PlayerPrefs.Save();
+    }
+}

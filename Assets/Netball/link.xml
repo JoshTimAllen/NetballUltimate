@@ -1,0 +1,8 @@
+<!-- IL2CPP builds (Android): keep the SQLite assemblies whole. sqlite-net maps tables by reflection, and the provider is
+     found at startup by name, so stripping would remove code that only looks unused. -->
+<linker>
+  <assembly fullname="SQLite-net" preserve="all" />
+  <assembly fullname="SQLitePCLRaw.core" preserve="all" />
+  <assembly fullname="SQLitePCLRaw.provider.e_sqlite3" preserve="all" />
+  <assembly fullname="SQLitePCLRaw.batteries_v2" preserve="all" />
+</linker>

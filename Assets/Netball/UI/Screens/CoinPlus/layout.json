@@ -1,0 +1,23 @@
+{
+ "screen": "CoinPlus",
+ "items": [
+  {
+   "id": "e0",
+   "name": "Coins Plus Button",
+   "kind": "button",
+   "parent": null,
+   "x": 716,
+   "y": 30,
+   "w": 46,
+   "h": 46,
+   "pad": 8,
+   "active": true,
+   "prefab": null,
+   "sprite": "CoinPlus_e0.png",
+   "sx": 708,
+   "sy": 22,
+   "sw": 62,
+   "sh": 62
+  }
+ ]
+}

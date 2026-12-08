@@ -1,0 +1,3068 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c0b793a5334f714894f560b724e6945, type: 3}
+  m_Name: MaleSettings
+  m_EditorClassIdentifier: 
+  Name: Basic Male
+  OriginalMesh: {fileID: 100056, guid: 1b8f3f34252d9ee44823ab05504b31a8, type: 3}
+  bodyMaterial: {fileID: 2100000, guid: 72b4350f26c57fe44b39907d978d92c5, type: 2}
+  characterAnimationPresets:
+  - name: Smile
+    blendshapes:
+    - BlendType: 45
+      BlendValue: 100
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 0
+    - BlendType: 38
+      BlendValue: 20
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 0
+    - BlendType: 21
+      BlendValue: -30
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 0
+    UseGlobalBlendCurve: 1
+    GlobalBlendAnimationCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.3897705
+        value: 1.001564
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.24505536
+      - serializedVersion: 3
+        time: 0.7301575
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.12236124
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 0
+    AnimationPlayDuration: 0.5
+    weightPower: 1
+    applyToAllCharacterMeshes: 0
+  - name: Sadness
+    blendshapes:
+    - BlendType: 46
+      BlendValue: 100
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 0
+    - BlendType: 25
+      BlendValue: 20
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 0
+    UseGlobalBlendCurve: 1
+    GlobalBlendAnimationCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.3897705
+        value: 1.001564
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.24505536
+      - serializedVersion: 3
+        time: 0.7301575
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.12236124
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 0
+    AnimationPlayDuration: 0.5
+    weightPower: 1
+    applyToAllCharacterMeshes: 0
+  - name: Surprise
+    blendshapes:
+    - BlendType: 47
+      BlendValue: 100
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 0
+    - BlendType: 38
+      BlendValue: 80
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 0
+    UseGlobalBlendCurve: 1
+    GlobalBlendAnimationCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.3897705
+        value: 1.001564
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.24505536
+      - serializedVersion: 3
+        time: 0.7301575
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.12236124
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 0
+    AnimationPlayDuration: 0.5
+    weightPower: 1
+    applyToAllCharacterMeshes: 0
+  - name: Thoughtful
+    blendshapes:
+    - BlendType: 48
+      BlendValue: 100
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 0
+    UseGlobalBlendCurve: 1
+    GlobalBlendAnimationCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.3897705
+        value: 1.001564
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.24505536
+      - serializedVersion: 3
+        time: 0.7301575
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.12236124
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 0
+    AnimationPlayDuration: 0.5
+    weightPower: 1
+    applyToAllCharacterMeshes: 0
+  - name: Angry
+    blendshapes:
+    - BlendType: 49
+      BlendValue: 100
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 0
+    - BlendType: 25
+      BlendValue: 20
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 0
+    UseGlobalBlendCurve: 1
+    GlobalBlendAnimationCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.3897705
+        value: 1.001564
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.24505536
+      - serializedVersion: 3
+        time: 0.7301575
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.12236124
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 0
+    AnimationPlayDuration: 0.5
+    weightPower: 1
+    applyToAllCharacterMeshes: 0
+  - name: Talk
+    blendshapes:
+    - BlendType: 38
+      BlendValue: 50
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: -0.0019950867
+          value: -0.002357483
+          inSlope: 10.9171
+          outSlope: 10.9171
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.08982027
+          value: 1
+          inSlope: 0.3596191
+          outSlope: 0.3596191
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 1
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.14807391
+          value: 0.16189837
+          inSlope: 0.093546666
+          outSlope: 0.093546666
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.25097975
+          value: 0.71783876
+          inSlope: 1.1454403
+          outSlope: 1.1454403
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.33484244
+          value: 0.26312274
+          inSlope: 0.509655
+          outSlope: 0.509655
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.42289016
+          value: 0.8775991
+          inSlope: 1.164276
+          outSlope: 1.164276
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.535123
+          value: 0.16181843
+          inSlope: 0.08448513
+          outSlope: 0.08448513
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.6259719
+          value: 0.8964634
+          inSlope: 2.1212904
+          outSlope: 2.1212904
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.74986637
+          value: 0.14769095
+          inSlope: -0.08771041
+          outSlope: -0.08771041
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.89133275
+          value: 0.8913075
+          inSlope: -0.06563274
+          outSlope: -0.06563274
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 1
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.95144844
+          value: -0.04815264
+          inSlope: -1.4633862
+          outSlope: -1.4633862
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.72962934
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: 3.570853
+          outSlope: 3.570853
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.761738
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 1
+        m_RotationOrder: 0
+    - BlendType: 25
+      BlendValue: 25
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: -0.0019950867
+          value: -0.002357483
+          inSlope: 3.6939154
+          outSlope: 3.6939154
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.17697462
+          value: 0.6587415
+          inSlope: 0.16872752
+          outSlope: 0.16872752
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.455558
+        - serializedVersion: 3
+          time: 0.59587467
+          value: 0.12428397
+          inSlope: -0.08771041
+          outSlope: -0.08771041
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.8940449
+          value: 0.27443677
+          inSlope: -1.4633862
+          outSlope: -1.4633862
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.72962934
+        - serializedVersion: 3
+          time: 1.0000142
+          value: 0
+          inSlope: 5.637815
+          outSlope: 5.637815
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.20773904
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 1
+        m_RotationOrder: 0
+    - BlendType: 40
+      BlendValue: -50
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: -0.0019950867
+          value: -0.002357483
+          inSlope: 2.3365006
+          outSlope: 2.3365006
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.22808741
+          value: 0.5352304
+          inSlope: 0.16872752
+          outSlope: 0.16872752
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.455558
+        - serializedVersion: 3
+          time: 0.48959324
+          value: -0.34240264
+          inSlope: -0.08771041
+          outSlope: -0.08771041
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.8333149
+          value: 0.4345854
+          inSlope: -1.4633862
+          outSlope: -1.4633862
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.72962934
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: 3.0861225
+          outSlope: 3.0861225
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.38395545
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 1
+        m_RotationOrder: 0
+    - BlendType: 30
+      BlendValue: 25
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: -0.0019950867
+          value: -0.002357483
+          inSlope: 2.8231118
+          outSlope: 2.8231118
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.1936952
+          value: 0.55009806
+          inSlope: 0.16872752
+          outSlope: 0.16872752
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.455558
+        - serializedVersion: 3
+          time: 0.5346564
+          value: 0.3812725
+          inSlope: -0.08771041
+          outSlope: -0.08771041
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.8120716
+          value: 0.33694607
+          inSlope: -1.4633862
+          outSlope: -1.4633862
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.72962934
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: 2.829014
+          outSlope: 2.829014
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.16917932
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 1
+        m_RotationOrder: 0
+    - BlendType: 36
+      BlendValue: 50
+      BlendAnimationCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: -0.0019950867
+          value: -0.002357483
+          inSlope: 2.8231118
+          outSlope: 2.8231118
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.1936952
+          value: 0.55009806
+          inSlope: 0.16872752
+          outSlope: 0.16872752
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.455558
+        - serializedVersion: 3
+          time: 0.46770084
+          value: -0.68170816
+          inSlope: -0.08771041
+          outSlope: -0.08771041
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.8120716
+          value: 0.33694607
+          inSlope: -1.4633862
+          outSlope: -1.4633862
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.72962934
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: 2.889376
+          outSlope: 2.889376
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.3405531
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 1
+        m_RotationOrder: 0
+    UseGlobalBlendCurve: 0
+    GlobalBlendAnimationCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 0
+    AnimationPlayDuration: 0.5
+    weightPower: 1
+    applyToAllCharacterMeshes: 0
+  characterBlendshapeDatas:
+  - blendshapeName: Fat
+    type: 0
+    group: 0
+    value: 0
+  - blendshapeName: Muscles
+    type: 1
+    group: 0
+    value: 0
+  - blendshapeName: Thin
+    type: 3
+    group: 0
+    value: 0
+  - blendshapeName: Neck_Width
+    type: 5
+    group: 1
+    value: 0
+  - blendshapeName: Ear_Size
+    type: 6
+    group: 1
+    value: 0
+  - blendshapeName: Ear_Angle
+    type: 7
+    group: 1
+    value: 0
+  - blendshapeName: Jaw_Width
+    type: 8
+    group: 1
+    value: 0
+  - blendshapeName: Jaw_Offset
+    type: 9
+    group: 1
+    value: 0
+  - blendshapeName: Jaw_Shift
+    type: 10
+    group: 1
+    value: 0
+  - blendshapeName: Cheek_Size
+    type: 11
+    group: 1
+    value: 0
+  - blendshapeName: Chin_Offset
+    type: 12
+    group: 1
+    value: 0
+  - blendshapeName: Eye_Width
+    type: 13
+    group: 1
+    value: 0
+  - blendshapeName: Eye_Form
+    type: 14
+    group: 1
+    value: 0
+  - blendshapeName: Eye_InnerCorner
+    type: 15
+    group: 1
+    value: 0
+  - blendshapeName: Eye_Corner
+    type: 16
+    group: 1
+    value: 0
+  - blendshapeName: Eye_Rotation
+    type: 17
+    group: 1
+    value: 0
+  - blendshapeName: Eye_Offset
+    type: 18
+    group: 1
+    value: 0
+  - blendshapeName: Eye_OffsetH
+    type: 19
+    group: 1
+    value: 0
+  - blendshapeName: Eye_ScaleX
+    type: 20
+    group: 1
+    value: 0
+  - blendshapeName: Eye_ScaleY
+    type: 21
+    group: 1
+    value: 0
+  - blendshapeName: Eye_Size
+    type: 22
+    group: 1
+    value: 0
+  - blendshapeName: Eye_Close
+    type: 23
+    group: 1
+    value: 0
+  - blendshapeName: Eye_Height
+    type: 24
+    group: 1
+    value: 0
+  - blendshapeName: Brow_Height
+    type: 25
+    group: 1
+    value: 0
+  - blendshapeName: Brow_Shape
+    type: 26
+    group: 1
+    value: 0
+  - blendshapeName: Brow_Thickness
+    type: 27
+    group: 1
+    value: 0
+  - blendshapeName: Brow_Length
+    type: 28
+    group: 1
+    value: 0
+  - blendshapeName: Nose_Length
+    type: 29
+    group: 1
+    value: 0
+  - blendshapeName: Nose_Size
+    type: 30
+    group: 1
+    value: 0
+  - blendshapeName: Nose_Angle
+    type: 31
+    group: 1
+    value: 0
+  - blendshapeName: Nose_Offset
+    type: 32
+    group: 1
+    value: 0
+  - blendshapeName: Nose_Bridge
+    type: 33
+    group: 1
+    value: 0
+  - blendshapeName: Nose_Hump
+    type: 34
+    group: 1
+    value: 0
+  - blendshapeName: Mouth_Offset
+    type: 35
+    group: 1
+    value: 0
+  - blendshapeName: Mouth_Width
+    type: 36
+    group: 1
+    value: 0
+  - blendshapeName: Mouth_Size
+    type: 37
+    group: 1
+    value: 0
+  - blendshapeName: Mouth_Open
+    type: 38
+    group: 1
+    value: 0
+  - blendshapeName: Mouth_Bulging
+    type: 39
+    group: 1
+    value: 0
+  - blendshapeName: LipsCorners_Offset
+    type: 40
+    group: 1
+    value: 0
+  - blendshapeName: Face_Form
+    type: 41
+    group: 1
+    value: 0
+  - blendshapeName: Chin_Width
+    type: 42
+    group: 1
+    value: 0
+  - blendshapeName: Chin_Form
+    type: 43
+    group: 1
+    value: 0
+  - blendshapeName: Head_Offset
+    type: 44
+    group: 2
+    value: 0
+  - blendshapeName: Smile
+    type: 45
+    group: 1
+    value: 0
+  - blendshapeName: Sadness
+    type: 46
+    group: 1
+    value: 0
+  - blendshapeName: Surprise
+    type: 47
+    group: 1
+    value: 0
+  - blendshapeName: Thoughtful
+    type: 48
+    group: 1
+    value: 0
+  - blendshapeName: Angry
+    type: 49
+    group: 1
+    value: 0
+  - blendshapeName: BackpackOffset
+    type: 50
+    group: 2
+    value: 0
+  headPresets:
+  - name: Head Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -1070717118291127050, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: -851932679976029312, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: -7081312251687621128, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: 6815875279179742391, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    hideParts: []
+    mats: []
+  - name: Head Type 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -7623627388599960072, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: -496579236376039619, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: -1227523658454920296, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: -4904640367498188830, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    hideParts: []
+    mats: []
+  - name: Head Type 3
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -9088781400156906936, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: -9074673924813729320, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: 8600870101751481981, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: -6162899405976711223, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    hideParts: []
+    mats: []
+  - name: Head Type 4
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -5409842919638028761, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: -880183570812920523, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: -7241542180440523579, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: -4303795807625238262, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    hideParts: []
+    mats: []
+  - name: Head Type 5
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -8062698988488176482, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: 652522005270228172, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: 9053357159836148884, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    - {fileID: -3559586803046304616, guid: f2014306cc3e2a349833f0a5908846b0, type: 3}
+    hideParts: []
+    mats: []
+  hairPresets:
+  - name: Hair Type 0
+    Icon: {fileID: 21300000, guid: 0f8ce1fe2e2632749ac2a44b907174fa, type: 3}
+    mesh:
+    - {fileID: 4300160, guid: 1b8f3f34252d9ee44823ab05504b31a8, type: 3}
+    - {fileID: 4300134, guid: 1b8f3f34252d9ee44823ab05504b31a8, type: 3}
+    - {fileID: 4300108, guid: 1b8f3f34252d9ee44823ab05504b31a8, type: 3}
+    - {fileID: 4300082, guid: 1b8f3f34252d9ee44823ab05504b31a8, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 1
+    Icon: {fileID: 21300000, guid: 06db8aa9709f6f845a1aab7c16d24125, type: 3}
+    mesh:
+    - {fileID: 4300002, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    - {fileID: 4300008, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    - {fileID: 4300018, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    - {fileID: 4300026, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 2
+    Icon: {fileID: 21300000, guid: ee3bb29e89b3caf48b60e22566e7070c, type: 3}
+    mesh:
+    - {fileID: 4300000, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300016, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300028, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300038, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 3
+    Icon: {fileID: 21300000, guid: 921fab5de8cb2894aadfefa4caf2d06c, type: 3}
+    mesh:
+    - {fileID: 4300004, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    - {fileID: 4300012, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    - {fileID: 4300020, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    - {fileID: 4300030, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 4
+    Icon: {fileID: 21300000, guid: 8ff4c85c484b0194dba9fd4e5f56c390, type: 3}
+    mesh:
+    - {fileID: 4300002, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300018, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300028, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300038, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 5
+    Icon: {fileID: 21300000, guid: 65edbb05d6a53c9428f5ca34aa196091, type: 3}
+    mesh:
+    - {fileID: 4300004, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300012, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300022, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300038, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 6
+    Icon: {fileID: 21300000, guid: eced4010222a2684ebbae27c1fc862e3, type: 3}
+    mesh:
+    - {fileID: 4300006, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300018, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300028, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300038, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 7
+    Icon: {fileID: 21300000, guid: b2a604883681fd04ca3c92436959e07c, type: 3}
+    mesh:
+    - {fileID: 4300002, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    - {fileID: 4300014, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    - {fileID: 4300022, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    - {fileID: 4300028, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 8
+    Icon: {fileID: 21300000, guid: 246bf5810751f2342969ce89401e7d54, type: 3}
+    mesh:
+    - {fileID: 4300006, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    - {fileID: 4300010, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    - {fileID: 4300016, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    - {fileID: 4300028, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 9
+    Icon: {fileID: 21300000, guid: 8c17c78cc58688947829a255371b8818, type: 3}
+    mesh:
+    - {fileID: 4300002, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300018, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300028, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300032, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 10
+    Icon: {fileID: 21300000, guid: 705eba7fcfc6e72498149bc062fec537, type: 3}
+    mesh:
+    - {fileID: 4300004, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300018, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300028, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300034, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 11
+    Icon: {fileID: 21300000, guid: 80e4e5b58d912ce40a411047ba1c927e, type: 3}
+    mesh:
+    - {fileID: 4300000, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300010, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300020, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300030, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 12
+    Icon: {fileID: 21300000, guid: fa706a50a28ddc7409e967c249d2f64a, type: 3}
+    mesh:
+    - {fileID: 4300002, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300012, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300022, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300032, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 13
+    Icon: {fileID: 21300000, guid: 1a7bb290155950541b35f265ddf88e0f, type: 3}
+    mesh:
+    - {fileID: 4300004, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300014, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300024, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300034, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 14
+    Icon: {fileID: 21300000, guid: ce1ab43f8a41bcf4a9cd6939bd30edaa, type: 3}
+    mesh:
+    - {fileID: 4300006, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300016, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300026, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300036, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    hideParts: []
+    mats: []
+  - name: Hair Type 15
+    Icon: {fileID: 21300000, guid: 0b4ba855691d5914d8d92ca121103189, type: 3}
+    mesh:
+    - {fileID: 4300008, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300018, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300028, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    - {fileID: 4300038, guid: 4a8a5833b9f72de43a876138c8f460dc, type: 3}
+    hideParts: []
+    mats: []
+  beardPresets:
+  - name: Beard Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300020, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300040, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300060, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    hideParts: []
+    mats: []
+  - name: Beard Type 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300002, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300022, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300042, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300062, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    hideParts: []
+    mats: []
+  - name: Beard Type 3
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300024, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300044, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300064, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    hideParts: []
+    mats: []
+  - name: Beard Type 4
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300026, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300046, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300066, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    hideParts: []
+    mats: []
+  - name: Beard Type 5
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300008, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300028, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300048, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300068, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    hideParts: []
+    mats: []
+  - name: Beard Type 6
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300010, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300030, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300050, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300070, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    hideParts: []
+    mats: []
+  - name: Beard Type 7
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300012, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300032, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300052, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300072, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    hideParts: []
+    mats: []
+  - name: Beard Type 8
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300014, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300034, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300054, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300074, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    hideParts: []
+    mats: []
+  - name: Beard Type 9
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300016, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300036, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300056, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300076, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    hideParts: []
+    mats: []
+  - name: Beard Type 10
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300018, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300038, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300058, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    - {fileID: 4300078, guid: 182a52564125e7043a9c544a753905ce, type: 3}
+    hideParts: []
+    mats: []
+  hatsPresets:
+  - name: Hat Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300002, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300018, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300020, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300032, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    hideParts:
+    - Hair
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Hat Type 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300014, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300020, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300032, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    hideParts:
+    - Hair
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Hat Type 3
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300016, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300022, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300036, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    hideParts:
+    - Hair
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Police Hat 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    - {fileID: 4300008, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    - {fileID: 4300022, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    - {fileID: 4300026, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    hideParts:
+    - Hair
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Firefighter Hat 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4112896015179607888, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    - {fileID: 1395388709805203656, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    - {fileID: -3445776992712548201, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    - {fileID: 6951885219284516788, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    hideParts:
+    - Hair
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Worker Hat 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    - {fileID: 4300014, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    - {fileID: 4300016, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    - {fileID: 4300024, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    hideParts:
+    - Hair
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Police Hat 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    - {fileID: 4300008, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    - {fileID: 4300020, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    - {fileID: 4300030, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    hideParts:
+    - Hair
+    - Beard
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+    - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+  - name: Hat Pack 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -2223937649989701151, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: -2852544379565467312, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: -5899659256919807503, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: -3543652239270080459, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    hideParts:
+    - Hair
+    mats:
+    - {fileID: 2100000, guid: 72b4350f26c57fe44b39907d978d92c5, type: 2}
+    - {fileID: 2100000, guid: e58fb7eb8426b3542a02de7b75e63f4d, type: 2}
+  - name: Hat Pack 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 5894978405580237225, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: 1897031040012496428, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: 3569890493563371452, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: -9188810423396501276, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    hideParts:
+    - Hair
+    mats:
+    - {fileID: 2100000, guid: 72b4350f26c57fe44b39907d978d92c5, type: 2}
+    - {fileID: 2100000, guid: e58fb7eb8426b3542a02de7b75e63f4d, type: 2}
+  - name: Hat Pack 3
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1633324449602689530, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: 6716541331037044296, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: -5903920958179133669, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: 826958586749775906, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    hideParts:
+    - Hair
+    mats:
+    - {fileID: 2100000, guid: 72b4350f26c57fe44b39907d978d92c5, type: 2}
+    - {fileID: 2100000, guid: e58fb7eb8426b3542a02de7b75e63f4d, type: 2}
+  - name: Hat Pack 4
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -6792310667974664579, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: -6890626550992105649, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: 9016935183076361520, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: 6751388279537485724, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    hideParts:
+    - Hair
+    mats:
+    - {fileID: 2100000, guid: 72b4350f26c57fe44b39907d978d92c5, type: 2}
+    - {fileID: 2100000, guid: e58fb7eb8426b3542a02de7b75e63f4d, type: 2}
+  - name: Hat Pack 5
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -6311397735986885075, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: -8216127463614282787, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: -5423683237938830133, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    - {fileID: 8263050688135270737, guid: efd095a7e9d097842aae48747219199c, type: 3}
+    hideParts:
+    - Hair
+    mats:
+    - {fileID: 2100000, guid: e58fb7eb8426b3542a02de7b75e63f4d, type: 2}
+  accessoryPresets:
+  - name: Accessory Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300008, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300016, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300020, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300032, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+    - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+  - name: Accessory Type 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300002, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300016, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300028, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300036, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+    - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+  - name: Accessory Type 3
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300016, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300020, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300034, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+    - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+  - name: Accessory Type 4
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300020, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300040, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300060, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Accessory Type 5
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300002, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300022, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300042, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300062, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Accessory Type 6
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300024, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300044, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300064, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Accessory Type 7
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300026, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300046, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300066, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Accessory Type 8
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300008, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300028, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300048, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300068, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Accessory Type 9
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300010, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300030, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300050, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300070, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+    - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+  - name: Accessory Type 10
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300012, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300032, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300052, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300072, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Accessory Type 11
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300014, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300034, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300054, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300074, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+    - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+  - name: Accessory Type 12
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300016, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300036, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300056, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300076, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+    - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+  - name: Accessory Type 13
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300018, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300038, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300058, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    - {fileID: 4300078, guid: 9f708d8618ebd254389d50caf98f9cae, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+    - {fileID: 2100000, guid: a4d90c6a694253e4380dd8ad8aca9b32, type: 2}
+  shirtsPresets:
+  - name: Shirt Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    - {fileID: 4300012, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    - {fileID: 4300022, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    - {fileID: 4300024, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shirt Type 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300014, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300022, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300030, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shirt Type 3
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    - {fileID: 4300010, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    - {fileID: 4300018, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    - {fileID: 4300024, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    - Shoulders
+    - Arms
+    - Hair
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shirt Type 4
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300014, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300024, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300036, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    - Shoulders
+    - Arms
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shirt Type 5
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300008, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300010, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300026, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300032, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    - Shoulders
+    - Arms
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shirt Type 6
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300008, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300012, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300022, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300030, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    - Shoulders
+    - Arms
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shirt Type 7
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    - {fileID: 4300008, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    - {fileID: 4300018, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    - {fileID: 4300024, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    - Shoulders
+    - Arms
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shirt Type 8
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300002, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    - {fileID: 4300008, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    - {fileID: 4300022, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    - {fileID: 4300024, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    - Shoulders
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shirt Type 9
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300008, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300010, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300026, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300038, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    - Shoulders
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shirt Type 10
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300008, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300010, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300026, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300038, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    - Shoulders
+    - Arms
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Police Shirt Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    - {fileID: 4300014, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    - {fileID: 4300018, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    - {fileID: 4300028, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    - Shoulders
+    - Arms
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Firefighter Shirt Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -152745949287710402, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    - {fileID: 8820014141138196385, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    - {fileID: -8501191954401608092, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    - {fileID: -5757931416479868382, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    - Shoulders
+    - Arms
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Doctor Shirt Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: 31b84a99ca1940f41802ab06937f740e, type: 3}
+    - {fileID: 4300006, guid: 31b84a99ca1940f41802ab06937f740e, type: 3}
+    - {fileID: 4300012, guid: 31b84a99ca1940f41802ab06937f740e, type: 3}
+    - {fileID: 4300020, guid: 31b84a99ca1940f41802ab06937f740e, type: 3}
+    hideParts:
+    - Stomach
+    - Shoulders
+    - Arms
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Worker Shirt Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    - {fileID: 4300010, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    - {fileID: 4300018, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    - {fileID: 4300028, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Police Shirt Type 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    - {fileID: 4300014, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    - {fileID: 4300018, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    - {fileID: 4300028, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    - Shoulders
+    - Arms
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shirt Type 11
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 7588423875348741128, guid: e88997eed05da674badb3d6173bd87df, type: 3}
+    - {fileID: -6067838308625961572, guid: e88997eed05da674badb3d6173bd87df, type: 3}
+    - {fileID: 5665722397086803487, guid: e88997eed05da674badb3d6173bd87df, type: 3}
+    - {fileID: 2082621516358903504, guid: e88997eed05da674badb3d6173bd87df, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Botswana Basic Kit 01 Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: ad1946c3c066872071e344f06409ff6e, type: 2}
+    - {fileID: 2100000, guid: ad1946c3c066872071e344f06409ff6e, type: 2}
+  - name: Flash Kit 01 Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: a099932d7997d3337015ddca72a36570, type: 2}
+    - {fileID: 2100000, guid: a099932d7997d3337015ddca72a36570, type: 2}
+  - name: England Basic Kit 01 Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: e0df3a48780e43688238366a08fdff64, type: 2}
+    - {fileID: 2100000, guid: e0df3a48780e43688238366a08fdff64, type: 2}
+  - name: Jamaica Basic Kit 01 Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 09f6d0e9569c90effebc41caf0e31828, type: 2}
+    - {fileID: 2100000, guid: 09f6d0e9569c90effebc41caf0e31828, type: 2}
+  - name: Usa Basic Kit 01 Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 7c983e6a91d69661a9a00b88d6f236ce, type: 2}
+    - {fileID: 2100000, guid: 7c983e6a91d69661a9a00b88d6f236ce, type: 2}
+  - name: Australia Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: b082ad9dbac98ed36ca101e457ed41e8, type: 2}
+    - {fileID: 2100000, guid: b082ad9dbac98ed36ca101e457ed41e8, type: 2}
+  - name: Bahamas Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 67e843850ce15c4bde3a5d1f85466c2b, type: 2}
+  - name: Barbados Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 82c0ddf99dd9af79c272a0abfae1eb63, type: 2}
+  - name: Botswana Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: fca61ec8bc920e59930bee7376e77d7b, type: 2}
+    - {fileID: 2100000, guid: fca61ec8bc920e59930bee7376e77d7b, type: 2}
+  - name: Canada Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: bbcda3cdd48285ab2c3e805e3fc858ac, type: 2}
+    - {fileID: 2100000, guid: bbcda3cdd48285ab2c3e805e3fc858ac, type: 2}
+  - name: China Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 15630a9defb1cfbfe801afaaef644ef1, type: 2}
+    - {fileID: 2100000, guid: 15630a9defb1cfbfe801afaaef644ef1, type: 2}
+  - name: Côte D'Ivoire Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 745946e8817c39d2fa94ae0427c87d16, type: 2}
+  - name: Ethiopia Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: c0c45c9807fd19afa8f007d70e885491, type: 2}
+    - {fileID: 2100000, guid: c0c45c9807fd19afa8f007d70e885491, type: 2}
+  - name: France Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 5c3dacdd38c26c4b6fe8d862c99fb360, type: 2}
+    - {fileID: 2100000, guid: 5c3dacdd38c26c4b6fe8d862c99fb360, type: 2}
+  - name: Germany Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: bf86ef21779767c3a4928a16c9270a7e, type: 2}
+    - {fileID: 2100000, guid: bf86ef21779767c3a4928a16c9270a7e, type: 2}
+  - name: England Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: e0df3a48780e43688238366a08fdff64, type: 2}
+    - {fileID: 2100000, guid: e0df3a48780e43688238366a08fdff64, type: 2}
+  - name: Ireland Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 2cd64b18f8f1e110a447163b91acf31a, type: 2}
+    - {fileID: 2100000, guid: 2cd64b18f8f1e110a447163b91acf31a, type: 2}
+  - name: Italy Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 7532559cf05c17b8586df3a33f7d8045, type: 2}
+    - {fileID: 2100000, guid: 7532559cf05c17b8586df3a33f7d8045, type: 2}
+  - name: Japan Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 12ec86b45fcfd02340055a341f83b9cf, type: 2}
+    - {fileID: 2100000, guid: 12ec86b45fcfd02340055a341f83b9cf, type: 2}
+  - name: Kenya Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 3cddd985208906582d16a5acdd0def32, type: 2}
+    - {fileID: 2100000, guid: 3cddd985208906582d16a5acdd0def32, type: 2}
+  - name: Netherlands Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 201771b2c32503f2e7792270d762a9f4, type: 2}
+    - {fileID: 2100000, guid: 201771b2c32503f2e7792270d762a9f4, type: 2}
+  - name: Nigeria Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: f6b396250c4f904898481df165700519, type: 2}
+    - {fileID: 2100000, guid: f6b396250c4f904898481df165700519, type: 2}
+  - name: Norway Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: bad6c7d805ac000bcc3eb4dd83727d26, type: 2}
+    - {fileID: 2100000, guid: bad6c7d805ac000bcc3eb4dd83727d26, type: 2}
+  - name: Poland Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: fc2be141e268b84a05161db56646ac0e, type: 2}
+    - {fileID: 2100000, guid: fc2be141e268b84a05161db56646ac0e, type: 2}
+  - name: South Africa Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 571899055f5cfa02f4e8cf7383233019, type: 2}
+    - {fileID: 2100000, guid: 571899055f5cfa02f4e8cf7383233019, type: 2}
+  - name: St Lucia Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 9f3f04b68db6ced45c31a2daea8af7a7, type: 2}
+    - {fileID: 2100000, guid: 9f3f04b68db6ced45c31a2daea8af7a7, type: 2}
+  - name: Sweden Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 42155b5f2be6b2365259072d1305e642, type: 2}
+    - {fileID: 2100000, guid: 42155b5f2be6b2365259072d1305e642, type: 2}
+  - name: Switzerland Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: b34e13c822518b9667105f6bdab411dd, type: 2}
+    - {fileID: 2100000, guid: b34e13c822518b9667105f6bdab411dd, type: 2}
+  - name: Trinidad And Tobago Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    - {fileID: 8201437419870775723, guid: e34a39a49102abd45a2790cca72fbef2, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 004b9cf0958073cbdda5e52a6520cb4b, type: 2}
+  - name: Usa Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Stomach
+    - Chest
+    mats:
+    - {fileID: 2100000, guid: 7ce610fc9fd6f6a2f94011115028b4a2, type: 2}
+    - {fileID: 2100000, guid: 7ce610fc9fd6f6a2f94011115028b4a2, type: 2}
+  - name: Jamaica Kit Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    mats:
+    - {fileID: 2100000, guid: 0a4224d4b213f7485adc3713e8ac53cc, type: 2}
+  - name: Classic Overall Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    mats:
+    - {fileID: 2100000, guid: 944bd0ea1e0ffea6692948510e18955f, type: 2}
+  - name: Rainbow Overall Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 8201437419870775723, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    mats:
+    - {fileID: 2100000, guid: 88635983d725dc2662f8346de185b0c9, type: 2}
+  - name: Full Body Red Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -126249817361211023, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+    - {fileID: -126249817361211023, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+    - {fileID: -126249817361211023, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+    - {fileID: -126249817361211023, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+    hideParts:
+    - Chest
+    - Arms
+    - Shoulders
+    - Stomach
+    mats:
+    - {fileID: 2100000, guid: 83017a1185dabfc1b4571ec5094a69be, type: 2}
+    - {fileID: 2100000, guid: 83017a1185dabfc1b4571ec5094a69be, type: 2}
+  - name: Purple Stripe Shirt
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    - {fileID: 8201437419870775723, guid: db360a37a06c1bc4998692bcd2b75db9, type: 3}
+    hideParts:
+    - Chest
+    - Stomach
+    mats:
+    - {fileID: 2100000, guid: 6fc03762c7be85c759451d21bb5e693c, type: 2}
+    - {fileID: 2100000, guid: 6fc03762c7be85c759451d21bb5e693c, type: 2}
+  pantsPresets:
+  - name: Pants Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    - {fileID: 4300010, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    - {fileID: 4300016, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    - {fileID: 4300030, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Pants Type 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300012, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300024, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300034, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Pants Type 3
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300002, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    - {fileID: 4300008, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    - {fileID: 4300016, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    - {fileID: 4300028, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Pants Type 4
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300010, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300022, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300030, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Pants Type 5
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300014, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300020, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300030, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Pants Type 6
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300002, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300010, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300024, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300034, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Pants Type 7
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    - {fileID: 4300010, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    - {fileID: 4300016, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    - {fileID: 4300026, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Pants Type 8
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    - {fileID: 4300014, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    - {fileID: 4300018, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    - {fileID: 4300026, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Pants Type 9
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300014, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300022, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300030, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Pants Type 10
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300012, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300020, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300030, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Police Pants Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300002, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    - {fileID: 4300012, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    - {fileID: 4300016, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    - {fileID: 4300024, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Firefighter Pants Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 8714263802875950112, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    - {fileID: -96057473386689795, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    - {fileID: -6999429845366789959, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    - {fileID: 3300379063027416147, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Doctor Pants Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: 31b84a99ca1940f41802ab06937f740e, type: 3}
+    - {fileID: 4300008, guid: 31b84a99ca1940f41802ab06937f740e, type: 3}
+    - {fileID: 4300014, guid: 31b84a99ca1940f41802ab06937f740e, type: 3}
+    - {fileID: 4300018, guid: 31b84a99ca1940f41802ab06937f740e, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Worker Pants Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300002, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    - {fileID: 4300008, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    - {fileID: 4300020, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    - {fileID: 4300026, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Police Pants Type 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    - {fileID: 4300012, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    - {fileID: 4300016, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    - {fileID: 4300024, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Pants Type 11
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 2510706808763200367, guid: e88997eed05da674badb3d6173bd87df, type: 3}
+    - {fileID: -2881992938897519052, guid: e88997eed05da674badb3d6173bd87df, type: 3}
+    - {fileID: -4706628997357655495, guid: e88997eed05da674badb3d6173bd87df, type: 3}
+    - {fileID: -7358521650456085290, guid: e88997eed05da674badb3d6173bd87df, type: 3}
+    hideParts:
+    - Hip
+    - Legs
+    - ShinUpper
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Botswana Basic Kit 01 Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 0aed75854db62bfe0b6596f8df05a1e1, type: 2}
+    - {fileID: 2100000, guid: 0aed75854db62bfe0b6596f8df05a1e1, type: 2}
+  - name: Flash Kit 01 Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 924546d03406912b5b0d479f366a9695, type: 2}
+  - name: England Basic Kit 01 Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: b321ddc43ea84557955235b2e389af63, type: 2}
+  - name: Jamaica Basic Kit 01 Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 7265744515449303197, guid: 4fb129cf242318047b39b6caa0583883, type: 3}
+    - {fileID: 7265744515449303197, guid: 4fb129cf242318047b39b6caa0583883, type: 3}
+    - {fileID: 7265744515449303197, guid: 4fb129cf242318047b39b6caa0583883, type: 3}
+    - {fileID: 7265744515449303197, guid: 4fb129cf242318047b39b6caa0583883, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 09f6d0e9569c90effebc41caf0e31828, type: 2}
+    - {fileID: 2100000, guid: 09f6d0e9569c90effebc41caf0e31828, type: 2}
+  - name: Usa Basic Kit 01 Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: b22bd202736570f6852cd1dec5ce6fb3, type: 2}
+  - name: Australia Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 8aafdc23c3d1d8ddbb286273c2b4ffdb, type: 2}
+    - {fileID: 2100000, guid: 8aafdc23c3d1d8ddbb286273c2b4ffdb, type: 2}
+  - name: Bahamas Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 95dcb78a719841edb7692ee6cd35b5c9, type: 2}
+  - name: Barbados Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: b7949f9ec342498efc69aee665fe8142, type: 2}
+  - name: Botswana Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 5e6b9f7ef1851d3392e56b7a60c9684b, type: 2}
+    - {fileID: 2100000, guid: 5e6b9f7ef1851d3392e56b7a60c9684b, type: 2}
+  - name: Canada Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: bce13c87400ec6c33c1a2f789a8c717b, type: 2}
+    - {fileID: 2100000, guid: bce13c87400ec6c33c1a2f789a8c717b, type: 2}
+  - name: China Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: ed12ab6d09095beda059c1ae87429eed, type: 2}
+    - {fileID: 2100000, guid: ed12ab6d09095beda059c1ae87429eed, type: 2}
+  - name: Côte D'Ivoire Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: f61ef45648a4b7ecea100018446ed197, type: 2}
+  - name: Ethiopia Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+    - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+    - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+    - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: cfc402a6e9d27c129d9dd56e8ef0f164, type: 2}
+    - {fileID: 2100000, guid: cfc402a6e9d27c129d9dd56e8ef0f164, type: 2}
+  - name: France Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: a675bf665a5bbb42d4492c27c74aea49, type: 2}
+    - {fileID: 2100000, guid: a675bf665a5bbb42d4492c27c74aea49, type: 2}
+  - name: Germany Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 5bde7046617e4468034721d25bc773b9, type: 2}
+    - {fileID: 2100000, guid: 5bde7046617e4468034721d25bc773b9, type: 2}
+  - name: England Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: b321ddc43ea84557955235b2e389af63, type: 2}
+    - {fileID: 2100000, guid: b321ddc43ea84557955235b2e389af63, type: 2}
+  - name: Ireland Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 457755af24e27e388ae23404334dd788, type: 2}
+  - name: Italy Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: df0edd766af3a9587b634195314cc196, type: 2}
+    - {fileID: 2100000, guid: df0edd766af3a9587b634195314cc196, type: 2}
+  - name: Japan Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 7fe23c1c1e49596eb4e7a8d4f746a5ab, type: 2}
+    - {fileID: 2100000, guid: 7fe23c1c1e49596eb4e7a8d4f746a5ab, type: 2}
+  - name: Kenya Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+    - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+    - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+    - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 5bde7046617e4468034721d25bc773b9, type: 2}
+    - {fileID: 2100000, guid: 5bde7046617e4468034721d25bc773b9, type: 2}
+  - name: Netherlands Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 457755af24e27e388ae23404334dd788, type: 2}
+  - name: Nigeria Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: d5037716fe9407e4b9dbf315b0a196cb, type: 3}
+    - {fileID: 1313426384877690268, guid: d5037716fe9407e4b9dbf315b0a196cb, type: 3}
+    - {fileID: 1313426384877690268, guid: d5037716fe9407e4b9dbf315b0a196cb, type: 3}
+    - {fileID: 1313426384877690268, guid: d5037716fe9407e4b9dbf315b0a196cb, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: b823dffa42a1c3fb5852ddd641a1ebb6, type: 2}
+    - {fileID: 2100000, guid: b823dffa42a1c3fb5852ddd641a1ebb6, type: 2}
+  - name: Norway Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: ca49a6c287e51e3931e4ed8e7956ef99, type: 2}
+  - name: Poland Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 1ef984837c0e79eac693d8c75bafc371, type: 2}
+  - name: South Africa Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: a8a9301b7e55790272b4a91fa66f25f9, type: 2}
+    - {fileID: 2100000, guid: a8a9301b7e55790272b4a91fa66f25f9, type: 2}
+  - name: St Lucia Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 5919c9b0773113cc260cca693c62e172, type: 2}
+    - {fileID: 2100000, guid: 5919c9b0773113cc260cca693c62e172, type: 2}
+  - name: Sweden Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 0b520c034ec19115e98489908f1cab78, type: 2}
+    - {fileID: 2100000, guid: 0b520c034ec19115e98489908f1cab78, type: 2}
+  - name: Switzerland Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 5bde7046617e4468034721d25bc773b9, type: 2}
+  - name: Trinidad And Tobago Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 0e836b41ca6b0a94066e8dd11190ea1d, type: 2}
+  - name: Usa Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 4b82285225df5236d4273d75124423f9, type: 2}
+    - {fileID: 2100000, guid: 4b82285225df5236d4273d75124423f9, type: 2}
+  - name: Jamaica Kit Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 5bde7046617e4468034721d25bc773b9, type: 2}
+  - name: Classic Overall Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: 588a3c4c415a0b30f9e28dcf42aff924, type: 2}
+  - name: Rainbow Overall Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    - {fileID: 1313426384877690268, guid: ad6c247edb42e614dac82396866871a5, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: f66fa987bbd4baf0340ce3c07b1ba203, type: 2}
+  - name: Full Body Red Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 2496251411955621097, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+    - {fileID: 2496251411955621097, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+    - {fileID: 2496251411955621097, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+    - {fileID: 2496251411955621097, guid: f9c874920f3eda94d859d8ad9a2445f6, type: 3}
+    hideParts:
+    - Legs
+    - Shin_Upper
+    - Hip
+    - Shin_Lower
+    mats:
+    - {fileID: 2100000, guid: 25b2cf307b5bf69aafe6d3f57fa4ead7, type: 2}
+    - {fileID: 2100000, guid: 25b2cf307b5bf69aafe6d3f57fa4ead7, type: 2}
+  - name: Purple Stripe Shorts
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+    - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+    - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+    - {fileID: 1313426384877690268, guid: de3238da0d7d3c44ca822227f99899a9, type: 3}
+    hideParts:
+    - Hip
+    mats:
+    - {fileID: 2100000, guid: deba5240cb9d1d89c00ab024eb985176, type: 2}
+    - {fileID: 2100000, guid: deba5240cb9d1d89c00ab024eb985176, type: 2}
+  shoesPresets:
+  - name: Shoes Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    - {fileID: 4300014, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    - {fileID: 4300020, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    - {fileID: 4300028, guid: 6b036e5ea9c3249478ef41551b276eaf, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shoes Type 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300008, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300010, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300026, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    - {fileID: 4300036, guid: 22e96424c8244c94c9e181ff91150a70, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shoes Type 3
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    - {fileID: 4300014, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    - {fileID: 4300022, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    - {fileID: 4300026, guid: a5d26f5a0a5f1304eb79016dd0ce2381, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shoes Type 4
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300012, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300026, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    - {fileID: 4300034, guid: 710562409f80de845aefacefcbf09be1, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shoes Type 5
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300018, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300024, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    - {fileID: 4300034, guid: 4b3d6be02d496cc4ba6547ed6122d614, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shoes Type 6
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300016, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300026, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    - {fileID: 4300036, guid: a5495b0c4720e134a88fda0cccad5d03, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shoes Type 7
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    - {fileID: 4300012, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    - {fileID: 4300020, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    - {fileID: 4300030, guid: c5b2e1a01aa0b7147ab8fa5202e559d9, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shoes Type 8
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    - {fileID: 4300012, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    - {fileID: 4300020, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    - {fileID: 4300030, guid: d5c7146d81e23d6418266720878a9367, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shoes Type 9
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300012, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300024, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    - {fileID: 4300036, guid: 8d16746f29c646a4fbccda553960bef7, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shoes Type 10
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300002, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300014, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300024, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    - {fileID: 4300032, guid: f019d09ecbb343f4eae1412ba83ab1af, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Police Shoes Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300006, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    - {fileID: 4300010, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    - {fileID: 4300020, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    - {fileID: 4300030, guid: 596df37a60f184147b2c51823d3154e4, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Firefighter Shoes Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 1724404000118530182, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    - {fileID: 8108809306048528884, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    - {fileID: -594230159852502183, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    - {fileID: -7502814256954355322, guid: 8843078908b68df489b797d3bc2ff767, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Doctor Shoes Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300002, guid: 31b84a99ca1940f41802ab06937f740e, type: 3}
+    - {fileID: 4300010, guid: 31b84a99ca1940f41802ab06937f740e, type: 3}
+    - {fileID: 4300016, guid: 31b84a99ca1940f41802ab06937f740e, type: 3}
+    - {fileID: 4300022, guid: 31b84a99ca1940f41802ab06937f740e, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Worker Shoes Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300004, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    - {fileID: 4300012, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    - {fileID: 4300022, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    - {fileID: 4300030, guid: ec53eba6a90aa4a42a35bc62dc833b79, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Police Shoes Type 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300002, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    - {fileID: 4300010, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    - {fileID: 4300022, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    - {fileID: 4300026, guid: d98d8b982721a064193b96433b9f6344, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Shoes Type 11
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -8373646727204528819, guid: e88997eed05da674badb3d6173bd87df, type: 3}
+    - {fileID: -5709537520669854358, guid: e88997eed05da674badb3d6173bd87df, type: 3}
+    - {fileID: -8279770238323443748, guid: e88997eed05da674badb3d6173bd87df, type: 3}
+    - {fileID: 9052191978924470131, guid: e88997eed05da674badb3d6173bd87df, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Blue Spikes Shoes
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 28c7dabead924397db25ccd8dc9d148f, type: 2}
+  - name: Green Spikes Shoes
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 46771a11c571ea8511e797a3a87deacb, type: 2}
+  - name: Orange Spikes Shoes
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 5f92ca887068113facb52c150374b1b7, type: 2}
+  - name: Pink Spikes Shoes
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 5fae5245c8e382dfccb10fdeaee4b609, type: 2}
+  - name: Purple Spikes Shoes
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 8a65504d5173bfba0b3389922d60bb08, type: 2}
+  - name: Red Spikes Shoes
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: a46885012bb7cb6a7bc47b7c69a5c89c, type: 2}
+  - name: Yellow Spikes Shoes
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 859c4081db8d9d43e70cc561a8021c75, type: 2}
+  - name: Jamaica Kit Spikes Shoes
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    - {fileID: -1291710161511281072, guid: 4cd340b2c7be8ad4ca71ad8d04a994bd, type: 3}
+    hideParts:
+    - Foot
+    mats:
+    - {fileID: 2100000, guid: 5de3a7b7ba700338d43afc27d461cb86, type: 2}
+  item1Presets:
+  - name: Backpack Type 1
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300000, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300002, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300004, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300006, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Backpack Type 2
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300008, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300016, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300020, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300024, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Backpack Type 3
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300010, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300018, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300022, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300026, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Backpack Type 4
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300012, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300028, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300032, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300030, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  - name: Backpack Type 5
+    Icon: {fileID: 0}
+    mesh:
+    - {fileID: 4300014, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300034, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300036, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    - {fileID: 4300038, guid: 21f4320ca304e9b45b081b38b5be2ea0, type: 3}
+    hideParts: []
+    mats:
+    - {fileID: 2100000, guid: 3f3d17836a87ae942ac524d7020ac829, type: 2}
+  settingsSelectors:
+  - name: Male
+    settings: {fileID: 11400000}
+  - name: Female
+    settings: {fileID: 11400000, guid: 1c66d9c5fe58cb84b95393756a971cf6, type: 2}
+  Animator: {fileID: 9100000, guid: 73dfba487f63297498cf4b2ae53f6fb5, type: 2}
+  Avatar: {fileID: 9000000, guid: 1b8f3f34252d9ee44823ab05504b31a8, type: 3}
+  generator: {fileID: 11400000, guid: 9d338fc758b43984b86fa986b9df3726, type: 2}
+  DefaultSelectedElements:
+    Head: 0
+    Hair: 0
+    Beard: -1
+    Hat: -1
+    Shirt: -1
+    Pants: -1
+    Shoes: -1
+    Accessory: -1
+    Item1: -1
+  DisableBlendshapeModifier: 0
