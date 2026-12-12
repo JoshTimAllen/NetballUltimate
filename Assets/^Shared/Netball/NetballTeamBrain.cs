@@ -31,8 +31,32 @@ public class NetballTeamBrain {
     // Set by the tutorial while it teaches the basics: the team doesn't run or mark (see Tick)
     public bool Passive;
 
-    // How well this team's players read a pass coming past them: a share of the interception's chance (see NetballBall)
-    public float InterceptSkill { get { return Mathf.Lerp(0.5f, 0.9f, difficulty); } }
+    // Set by the tutorial's interception practice on the person's own side: their AI teammates leave the passes to them
+    public bool LeavePasses;
+
+    // How well this team's players read a pass coming past them: a share of the interception's chance (see NetballBall).
+    // Bots playing against a person intercept less on the easier levels (Dec 2026: in AI v AI tests they took 37-47% of
+    // all passes on every level). Hard is as it was (0.84); Normal is 0.28 instead of 0.70, Easy 0.09 instead of 0.58.
+    // Several defenders can each try for one pass, so the share of passes lost falls less than this. A person's own AI
+    // teammates keep the full value
+    public float InterceptSkill {
+        get {
+            if (LeavePasses) return 0f;
+            float skill = Mathf.Lerp(0.5f, 0.9f, difficulty);
+            return HumanSeat ? skill : skill * ByLevel(0.15f, 0.4f, 1f);
+        }
+    }
+
+    // How long after a pass is thrown the bots start to step into its line (CutIntoPass): they read it later on the easier
+    // levels, so fewer get there in time. Hard reacts at once, as before
+    float CutReadDelay { get { return HumanSeat ? 0f : ByLevel(0.45f, 0.25f, 0f); } }
+
+    // A value for each level, from the difficulty MatchSettings.Difficulty gives (0.2 easy, 0.5 normal, 0.85 hard)
+    float ByLevel(float easy, float normal, float hard) {
+        if (difficulty >= 0.85f) return hard;
+        if (difficulty <= 0.5f) return Mathf.Lerp(easy, normal, Mathf.InverseLerp(0.2f, 0.5f, difficulty));
+        return Mathf.Lerp(normal, hard, Mathf.InverseLerp(0.5f, 0.85f, difficulty));
+    }
 
     // What an attacker is doing: waiting near their spot, leading into space, or coming back after a lead
     enum Move { Hold, Lead, Reset }
@@ -70,7 +94,10 @@ public class NetballTeamBrain {
     }
 
     public void Tick() {
-        if (Passive) {
+        // Its own centre pass is the exception: that pass must be caught in the centre third, so the team breaks into it as
+        // usual (Think), or the centre would hold the ball for ever (the tutorial has the 3 second rule off)
+        bool ownCentrePass = match.CentrePassPending && ball.Holder != null && ball.Holder.side == side;
+        if (Passive && !ownCentrePass) {
             // The tutorial's first steps: this team stands where it is and only moves the ball on, so a new player can
             // learn to move, pass and shoot without being chased
             foreach (var p in players) {
@@ -405,6 +432,7 @@ public class NetballTeamBrain {
     bool CutIntoPass(NetballPlayer p, NetballPlayer mark, out Vector3 cut) {
         cut = Vector3.zero;
         if (ball.CurrentState != NetballBall.State.InFlight || ball.Receiver != mark || ball.FlightDuration <= 0f) return false;
+        if (ball.FlightDuration - ball.FlightTimeLeft < CutReadDelay) return false;
         ball.FlightLine(p.Position, out float along, out float off, out float length);
         if (length < 0.5f || off > 3f) return false;
         float ballAlong = (1f - ball.FlightTimeLeft / ball.FlightDuration) * length;

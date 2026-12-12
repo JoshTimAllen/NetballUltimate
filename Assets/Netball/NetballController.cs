@@ -32,7 +32,8 @@ public class NetballController : MonoBehaviour {
     NetballInput input;
     NetballPlayer current;          // the athlete the joystick drives this frame
     NetballPlayer targetAthlete;    // the teammate picked by a tap, or null
-    float lockNoticeAt;             // when the tutorial last told the player the ball carrier can't be moved
+    float stepNoticeAt;             // when the player may next be told the ball holder has had their one step
+    float stepPushFor;              // seconds the stick has pushed the ball holder against the edge of their step
     NetballPlayer switchPick;
     float switchUntil;
     // Committed defending: while the stick steers one of ours and the other side has the ball (or its pass is in the
@@ -201,18 +202,12 @@ public class NetballController : MonoBehaviour {
         SetCurrent(ChooseControlled());
         UpdateReceiverRun();
 
-        // In the tutorial the joystick can't move the ball carrier. The player picks any other nearby teammate instead
-        bool carrierLocked = current != null && TutorialLocksCarrier(current);
-        if (carrierLocked && input.Move.sqrMagnitude > 0.01f && Time.time >= lockNoticeAt) {
-            lockNoticeAt = Time.time + CarrierLockNoticeSeconds;
-            match.Notice("TAP A NEARBY PLAYER TO MOVE THEM");
-        }
-
         if (stickWaitRelease && input.Move.sqrMagnitude <= 0.01f) stickWaitRelease = false;
         if (current != null) {
-            Vector3 direction = match.IsPlaying && !stickWaitRelease && !pickReturning && !shotFocus && !carrierLocked && !(blank && current == blankedAthlete)
+            Vector3 direction = match.IsPlaying && !stickWaitRelease && !pickReturning && !shotFocus && !(blank && current == blankedAthlete)
                 ? MoveDirection(input.Move) : Vector3.zero;
             match.SetMoveInput(current.id, direction);
+            UpdateStepNotice(direction);
         }
 
         // In the blank moment the catcher's passes and shots are dropped, not stored up for later
@@ -233,13 +228,26 @@ public class NetballController : MonoBehaviour {
         UpdatePassLine();
     }
 
-    // The pick if there is one. Otherwise the athlete in possession, the switch athlete, or the nearest teammate.
-    // The tutorial never moves the ball carrier, even if they are the pick, so the player learns to pick the receiver instead
-    const float CarrierLockNoticeSeconds = 3f;
-    bool TutorialLocksCarrier(NetballPlayer athlete) {
-        return GameSession.Ensure().Tutorial && athlete == ball.Holder;
+    // The stick moves the ball holder one step at most (NetballPlayer.StepLimit). Pushing on against the edge of it means the
+    // player is trying to run with the ball, so the notice says why they've stopped. Only after a moment of pushing, so a step
+    // out on purpose isn't nagged
+    public const string StepNotice = "ONE STEP WITH THE BALL - TAP A TEAMMATE";
+    const float StepPushSeconds = 0.4f;
+    const float StepNoticeSeconds = 4f;
+    void UpdateStepNotice(Vector3 direction) {
+        var holder = ball.Holder;
+        bool pushing = holder != null && holder == current && holder.side == humanSide && holder.PushingStepEdge(direction);
+        if (!pushing) {
+            stepPushFor = 0f;
+            return;
+        }
+        stepPushFor += Time.deltaTime;
+        if (stepPushFor < StepPushSeconds || Time.time < stepNoticeAt) return;
+        stepNoticeAt = Time.time + StepNoticeSeconds;
+        match.Notice(StepNotice);
     }
 
+    // The pick if there is one. Otherwise the athlete in possession, the switch athlete, or the nearest teammate
     NetballPlayer ChooseControlled() {
         if (targetAthlete != null) return targetAthlete;
         if (leadRunner != null) return leadRunner;
@@ -477,7 +485,7 @@ public class NetballController : MonoBehaviour {
     // Q and E step the pick through the teammates, nearest the ball first. Keyboard players use this instead of clicking.
     void CycleTarget(int step) {
         var order = new System.Collections.Generic.List<NetballPlayer>(match.BrainOf(humanSide).players);
-        // The tutorial's carrier can't be moved, so Q / E step only through the receivers
+        // The tutorial teaches picking who gets the ball, so there Q / E step only through the receivers
         if (GameSession.Ensure().Tutorial && ball.Holder != null) order.Remove(ball.Holder);
         if (order.Count == 0) return;
 
@@ -953,8 +961,12 @@ public class NetballController : MonoBehaviour {
         var interceptor = InterceptorFor();
         if (interceptor == null) return;
         bool caught = match.TryCatch(interceptor.id);
+        if (caught) InterceptsWon++;
         if (!match.IsClientView) match.Notice(caught ? "INTERCEPTED" : "MISSED");
     }
+
+    // Balls won with the CATCH button this match (the tutorial's interception practice counts them)
+    public int InterceptsWon { get; private set; }
 
     // BLOCK: the athlete in control jumps with both arms up. The 0.9 m (rule 16.1) is built in: the ball space keeps the
     // blocker far enough away, so the block always goes up

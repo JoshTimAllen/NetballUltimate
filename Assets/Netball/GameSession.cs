@@ -62,6 +62,13 @@ public class GameSession : MonoBehaviour {
         Tutorial = false;
     }
 
+    // The lessons in the tutorial's match are over: it counts as seen (nobody is made to play that match again), and the
+    // menu goes on from menuStep (the team steps)
+    public void FinishTutorialLessons(int menuStep) {
+        PlayerPrefs.SetInt(KeyTutorialDone, 1);
+        TutorialStep = menuStep;
+    }
+
     public int VolumeIndex { get; private set; } = 3;
     public bool IsPaused { get; private set; }
     public bool IsInMatch { get { return SceneManager.GetActiveScene().name == MatchScene; } }
@@ -277,8 +284,13 @@ public class GameSession : MonoBehaviour {
     public event System.Action<bool> OnlineRestartRequested;
 
     public void ReturnToMenu() {
-        // Leaving the tutorial's match ends the tutorial. HOW TO PLAY > TUTORIAL plays it again
-        if (Tutorial) EndTutorial();
+        // Leaving the tutorial's match. Once its lessons are done the saved step is the team's, and the menu goes on from
+        // there. Before that: a new player's first go isn't done, so the menu offers the match again (the saved step stays
+        // at the match); a replay (HOW TO PLAY > TUTORIAL) just ends
+        if (Tutorial) {
+            Tutorial = false;
+            if (TutorialSeen && TutorialStep >= (int)NetballTutorial.Step.Match) EndTutorial();
+        }
         Role = NetRole.Offline;
         Resume();
         LoadingScreen.Load(MenuScene, false);

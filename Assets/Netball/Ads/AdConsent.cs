@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using GoogleMobileAds.Ump.Api;
 using UnityEngine;
 
@@ -67,19 +68,27 @@ public static class AdConsent {
     // Apple rejects apps that ask for tracking before the player has seen the app)
     public static void Run(Action done) {
         // TODO UI: when the age isn't known, show the "Age Check" panel; its CONTINUE button calls SetBirthYear and Run(done)
+        // On Android, Google's consent callbacks arrive on the Android UI thread, not Unity's main thread. Running Unity
+        // code there (PlayerPrefs, new GameObjects, MobileAds) blocked that thread and caused ANRs in 1.1.0, so each
+        // callback is posted back to the thread Run was called on (Unity's main thread) before doing anything
+        var main = SynchronizationContext.Current;
+        void OnMain(Action action) {
+            if (main != null) main.Post(_ => action(), null);
+            else action();
+        }
         var request = new ConsentRequestParameters { TagForUnderAgeOfConsent = Current.UnderAgeOfConsent };
-        ConsentInformation.Update(request, updateError => {
+        ConsentInformation.Update(request, updateError => OnMain(() => {
             if (updateError != null) {
                 Debug.Log("[Ads] Consent info didn't update: " + updateError.Message);
                 AskTracking(done);
                 return;
             }
             // Shows Google's consent form only where the law needs it (EU/EEA/UK, some US states), and only once
-            ConsentForm.LoadAndShowConsentFormIfRequired(formError => {
+            ConsentForm.LoadAndShowConsentFormIfRequired(formError => OnMain(() => {
                 if (formError != null) Debug.Log("[Ads] Consent form: " + formError.Message);
                 AskTracking(done);
-            });
-        });
+            }));
+        }));
     }
 
     // Whether ads may be requested: Google's consent answer allows it (or no answer is needed where the player is)

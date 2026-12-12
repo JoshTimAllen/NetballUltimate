@@ -681,11 +681,14 @@ public class NetballPlayer : MonoBehaviour {
         // No shove from other athletes: walking into a teammate or an opponent just walks through them, and the AI keeps
         // its spacing through where it sends each player
         desired = Vector3.ClampMagnitude(desired, maxSpeed * 1.2f);
+        bool footwork = FootworkCentre(out Vector3 stepCentre);
+        if (footwork) desired = Vector3.ClampMagnitude(desired, StepSpeed);
         if (remote) desired *= RemoteMoveShare;
 
         if (Leaping) Velocity = leapVelocity;
         else Velocity = Vector3.MoveTowards(Velocity, desired, acceleration * dt);
         Velocity = KeepClearOfBall(Velocity);
+        if (footwork) Velocity = KeepInStep(Velocity, stepCentre);
         Step(Velocity * dt);
         StepOutOfBallSpace(dt);
 
@@ -695,6 +698,7 @@ public class NetballPlayer : MonoBehaviour {
         else {
             ShareInput();
         }
+        if (footwork) HoldInStep(stepCentre);
 
         UpdateAnimation();
 
@@ -838,6 +842,57 @@ public class NetballPlayer : MonoBehaviour {
         Vector3 v = Velocity;
         Step(away.normalized * Mathf.Min(BallSpace - d, 4f * dt));
         Velocity = v;
+    }
+
+    // Footwork (rule 13): the player with the ball may take one step from the spot they stopped on and pivot, but no more.
+    // Moving them stops at the edge of that step, so a stick can't walk the holder off the spot and give away a free pass by
+    // accident. The edge is a little inside NetballMatch.PivotRadius, so a guest's athlete, a touch off on the host, is still
+    // inside it there. The footwork call itself (NetballMatch) is unchanged, for anything else that takes the holder past it
+    public const float StepLimit = NetballMatch.PivotRadius - 0.1f;
+    const float StepSpeed = 3f;      // a step with the ball, not a run
+    const float StepEase = 0.25f;    // metres before the edge over which the step slows to a stop
+
+    bool FootworkCentre(out Vector3 centre) {
+        centre = Vector3.zero;
+        var ball = Match.Ball;
+        if (ball == null || ball.Holder != this || !ball.AnchorLocked || outOfPlay) return false;
+        if (Match.CurrentPhase != NetballMatch.Phase.Playing || !Match.Rule(MatchRule.Footwork)) return false;
+        centre = ball.HoldAnchor;
+        centre.y = 0f;
+        return true;
+    }
+
+    // Takes out the part of a move that goes past the step, eased in so the stop isn't a jolt
+    Vector3 KeepInStep(Vector3 velocity, Vector3 centre) {
+        Vector3 away = Position - centre;
+        away.y = 0f;
+        float d = away.magnitude;
+        if (d < StepLimit - StepEase || d < 0.0001f) return velocity;
+        away /= d;
+        float outward = Vector3.Dot(velocity, away);
+        if (outward <= 0f) return velocity;
+        float share = Mathf.InverseLerp(StepLimit - StepEase, StepLimit, d);
+        return velocity - away * outward * share;
+    }
+
+    // Never past the edge, whatever moved them this frame (the step, or a guest's position correction)
+    void HoldInStep(Vector3 centre) {
+        Vector3 away = Position - centre;
+        away.y = 0f;
+        float d = away.magnitude;
+        if (d <= StepLimit) return;
+        Vector3 p = centre + away / d * StepLimit;
+        transform.position = new Vector3(p.x, transform.position.y, p.z);
+    }
+
+    // The stick is pushing this ball holder against the edge of their step: they can't go further that way
+    public bool PushingStepEdge(Vector3 direction) {
+        if (direction.sqrMagnitude < 0.01f || !FootworkCentre(out Vector3 centre)) return false;
+        Vector3 away = Position - centre;
+        away.y = 0f;
+        float d = away.magnitude;
+        if (d < StepLimit - 0.05f) return false;
+        return Vector3.Dot(direction.normalized, away / d) > 0.5f;
     }
 
     // Moves by delta, but never into a zone the role does not allow.

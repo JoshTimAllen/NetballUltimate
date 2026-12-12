@@ -792,21 +792,23 @@ public class NetballBall : MonoBehaviour {
         if (flightClock < MinCatchTime) return false;
 
         // Only athletes this device moves are decided here. The other device decides for its own, and sends the catch
-        bool receiverCanCatch = Receiver != null && Receiver != repossessionLock && !Receiver.outOfPlay && !Receiver.DrivenRemotely;
-        if (receiverCanCatch && CanReach(Receiver, p, ReceiverReachBonus, true)) {
-            string pose = Receiver.CatchPoseFor(p.y);
-            Caught(Receiver, pose);
-            if (pose == NetballPlayer.JumpCatchPose) CarryJump(Receiver, p, 0f);
+        // The catch clears Receiver (HoldBy), so the jump that follows it uses this copy
+        var receiver = Receiver;
+        bool receiverCanCatch = receiver != null && receiver != repossessionLock && !receiver.outOfPlay && !receiver.DrivenRemotely;
+        if (receiverCanCatch && CanReach(receiver, p, ReceiverReachBonus, true)) {
+            string pose = receiver.CatchPoseFor(p.y);
+            Caught(receiver, pose);
+            if (pose == NetballPlayer.JumpCatchPose) CarryJump(receiver, p, 0f);
             return true;
         }
         // A receiver running forward onto the pass can dive out for it: a ring of extra flat reach just past the catch
         // range, taken with a jump catch that carries them on toward the ball. Running back for it, they get no extra
         float runIn;
-        if (receiverCanCatch && RunningOntoBall(Receiver, p, out runIn)
-            && CanReach(Receiver, p, ReceiverReachBonus + JumpCatchExtraReach, true)) {
-            float gap = NetballRules.Flat(Receiver.Position, p) - (Receiver.Reach + ReceiverReachBonus);
-            Caught(Receiver, NetballPlayer.JumpCatchPose);
-            CarryJump(Receiver, p, gap);
+        if (receiverCanCatch && RunningOntoBall(receiver, p, out runIn)
+            && CanReach(receiver, p, ReceiverReachBonus + JumpCatchExtraReach, true)) {
+            float gap = NetballRules.Flat(receiver.Position, p) - (receiver.Reach + ReceiverReachBonus);
+            Caught(receiver, NetballPlayer.JumpCatchPose);
+            CarryJump(receiver, p, gap);
             return true;
         }
 

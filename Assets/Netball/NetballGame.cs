@@ -129,6 +129,11 @@ public class NetballGame : MonoBehaviour {
             var tutorial = gameObject.AddComponent<NetballTutorial>();
             tutorial.SetupMatch(match, controller, greenBrain, GameObject.Find("GAME UI/Canvas").transform);
         }
+        else if (you) {
+            // A person's own offline match: the first time each rule is called, a card says what it means
+            var tips = gameObject.AddComponent<NetballTutorial>();
+            tips.SetupTips(match, controller, GameObject.Find("GAME UI/Canvas").transform);
+        }
         match.Begin();
         LoadingScreen.SceneReady();
     }
