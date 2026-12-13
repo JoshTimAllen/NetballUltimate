@@ -123,8 +123,9 @@ public static class ReleaseBuilder {
         PlayerSettings.stripUnusedMeshComponents = true;
         PlayerSettings.mipStripping = true;
 
-        // Store version
-        PlayerSettings.bundleVersion = "1.0.0";
+        // Store version: kept as set in Player Settings (Version, Android Bundle Version Code, iOS Build), only filled in when empty.
+        // Raise all three for every store release; the stores reject a version code or build number they've already had.
+        if (string.IsNullOrEmpty(PlayerSettings.bundleVersion)) PlayerSettings.bundleVersion = "1.0.0";
         if (PlayerSettings.Android.bundleVersionCode < 1) PlayerSettings.Android.bundleVersionCode = 1;
 
         // ASTC textures. No global size cap: the UI sprites keep their full size, and the big art is capped per folder (ShrinkTextures)
