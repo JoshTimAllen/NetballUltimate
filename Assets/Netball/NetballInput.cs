@@ -205,6 +205,13 @@ public class NetballInput : MonoBehaviour {
         return false;
     }
 
+    // Where the finger or the mouse is while it is down, for dragging players in the practice tool
+    public bool TryReadHeld(out Vector2 screen) {
+        var touches = ETouch.activeTouches;
+        screen = touches.Count > 0 ? touches[0].screenPosition : MousePosition();
+        return touches.Count > 0 || MouseButtonHeld();
+    }
+
     // The drag this frame that turns the shot aim, in screen pixels. A drag starts off the on-screen controls, with a touch or
     // with the mouse. A touch is read first, and the mouse only while no touch is down.
     public Vector2 ReadAimDrag() {

@@ -20,7 +20,7 @@ public class NetballController : MonoBehaviour {
     const float ReturnMargin = 0.5f;
 
     // A CATCH pressed a moment before the ball is in reach still counts, once it is
-    const float CatchBufferSeconds = 0.3f;
+    const float CatchBufferSeconds = 0.5f;
 
     // BLOCK replaces CATCH when an opponent has the ball in their goal circle and the athlete in control is this close
     const float BlockRange = 3.5f;
@@ -81,6 +81,8 @@ public class NetballController : MonoBehaviour {
     float inputBlankUntil;
     NetballPlayer blankedAthlete;   // the athlete who caught the ball, who is blanked for a moment
     float catchBufferUntil;         // a CATCH press waiting for the ball to come into reach
+    NetballPlayer cutRunner;        // our defender sent into the other side's pass by a CATCH press (see RunIntoPass)
+    int cutFlightId = -1;
 
     // The athlete the joystick drives this frame (the pick, or the default)
     public NetballPlayer Current { get { return current; } }
@@ -117,18 +119,83 @@ public class NetballController : MonoBehaviour {
     }
 
     // CATCH protects the ball from steals. Auto-catch still happens without it.
+    // Their pass in the air counts from the moment it is thrown: a press then sends the defender into its path (RunIntoPass)
     public bool CanCatch {
-        get { return match != null && match.IsPlaying && (InterceptorFor() != null || BlockMode); }
+        get { return match != null && match.IsPlaying && (BlockMode || TheirPass || TheirWindUp || InterceptorFor() != null); }
+    }
+
+    bool TheirPass {
+        get { return ball.CurrentState == NetballBall.State.InFlight && ball.Kind == NetballBall.FlightKind.Pass && ball.LastTouchSide != humanSide; }
+    }
+
+    // One of theirs is winding up a pass: a press of CATCH now waits for the throw and goes with it (UpdateCutRun)
+    bool TheirWindUp { get { return ball.PassWindUpTo != null && ball.Holder != null && ball.Holder.side != humanSide; } }
+
+    // A press of CATCH (or BLOCK) right now should win the ball: the button lights up, so a new player learns when to press.
+    // CATCH: their pass, with the ball in clean reach or the defender in control able to get into its path first. BLOCK: they
+    // stand in front of the shooter, whose shot is just going. Off again once it has been pressed
+    public bool PressNow {
+        get {
+            if (match == null || !match.IsPlaying || cutRunner != null || catchBufferUntil > 0f || earlyCatch) return false;
+            var shooter = BlockShooter;
+            if (shooter != null) return match.BlockWouldWork(current, shooter);
+            if (TheirWindUp) return WindUpCut();
+            return TheirPass && (InterceptorFor(true) != null || CutPoint(0f, out _, out _));
+        }
+    }
+
+    // =========================================================
+    //  THE TUTORIAL'S DRILLS (NetballTutorial, NetballMatch.StageDrill)
+    // =========================================================
+
+    // What a drill leaves out: taps on the court, and PASS, until it teaches them
+    [System.NonSerialized] public bool tapsOff, passOff;
+    // The practice tool: the stick stays with this athlete (until a teammate is picked), instead of going to whoever is
+    // nearest the ball. Null in a match
+    [System.NonSerialized] public NetballPlayer lockedAthlete;
+    public bool HasThrowSpot { get { return hasThrowSpot; } }
+    // Times a teammate has been taken up by tapping the court near them and pushing the stick (HandSpotToRunner)
+    public int SpotPicks { get; private set; }
+
+    // A drill has just been set up: nothing picked, aimed or pressed before it carries over
+    public void ResetForDrill() {
+        if (shotFocus) ExitShotFocus();
+        ClearTarget();
+        ClearThrowSpot();
+        SetCurrent(null);
+        lastHolder = ball.Holder;
+        inputBlankUntil = 0f;
+        catchesSeen = ball.catches;
+        catchBufferUntil = 0f;
+        cutRunner = null;
+        cutFlightId = -1;
+        earlyCatch = false;
+        leadThrown = false;
+        leadRunner = null;
+        runReceiver = runSentFor = null;
+        switchPick = null;
+        flightCommit = null;
+        flightCommitId = -1;
+        stickCommitUntil = 0f;
+        stickWaitRelease = false;
     }
 
     // An opponent has the ball in their goal circle, near the athlete in control: the CATCH button becomes BLOCK, a jump
-    // with both arms up, to time with the shot leaving the shooter's hands
-    public bool BlockMode {
+    // with both arms up, to time with the shot leaving the shooter's hands. It stays BLOCK for the start of their shot, as
+    // a jump just after the release can still get there (NetballMatch.TryBlock)
+    public bool BlockMode { get { return BlockShooter != null; } }
+
+    const float LateBlockShare = 0.3f;   // BLOCK stays up for this share of the shot's flight
+
+    // The opponent a BLOCK press goes up against: the one about to shoot, or the one whose shot has just gone
+    NetballPlayer BlockShooter {
         get {
-            var holder = AthleteInPossession;
-            return match != null && match.IsPlaying && holder != null && holder.side != humanSide && current != null
-                && NetballRules.InAttackCircle(holder.side, holder.Position)
-                && NetballRules.Flat(current.Position, holder.Position) <= BlockRange;
+            if (match == null || !match.IsPlaying || current == null) return null;
+            var shooter = AthleteInPossession;
+            if (shooter == null && ball.ShotInFlight && ball.ShotProgress < LateBlockShare) shooter = ball.ShotShooter;
+            if (shooter == null || shooter.side == humanSide) return null;
+            if (!NetballRules.InAttackCircle(shooter.side, shooter.Position)) return null;
+            return NetballRules.Flat(current.Position, shooter.Position) <= BlockRange ? shooter : null;
         }
     }
 
@@ -155,7 +222,7 @@ public class NetballController : MonoBehaviour {
                 inputBlankUntil = Time.time + InputBlankSeconds;
                 blankedAthlete = lastHolder;
                 // The tutorial has the 3 second rule off, but it still tells the player the rule so they learn it. Nothing is penalised
-                if (GameSession.Ensure().Tutorial) match.Notice("PASS WITHIN 3 SECONDS");
+                if (GameSession.Ensure().Tutorial && !match.InDrill) match.Notice("PASS WITHIN 3 SECONDS");
             }
         }
         bool blank = Time.time < inputBlankUntil && ball.Holder != null && ball.Holder == blankedAthlete;
@@ -172,7 +239,7 @@ public class NetballController : MonoBehaviour {
 
         if (shotFocus) UpdateShotFocus();
 
-        if (!shotFocus && input.TryReadTap(out Vector2 tap)) SelectTarget(tap);
+        if (!shotFocus && input.TryReadTap(out Vector2 tap) && !tapsOff) SelectTarget(tap);
 
         // A picked athlete who can't intercept the ball is dropped: the ball is low enough for them to reach, but in an area they
         // may not enter. Or it is in flight to a spot they may not receive it on. Control then goes to the nearest of ours who
@@ -211,19 +278,20 @@ public class NetballController : MonoBehaviour {
         }
 
         // In the blank moment the catcher's passes and shots are dropped, not stored up for later
-        if (blank) {
+        if (blank || passOff) {
             input.ConsumePassRelease();
             input.ConsumePass();
             input.ConsumeShoot();
         }
 
-        if (input.ConsumePickNext()) CycleTarget(1);
-        if (input.ConsumePickPrev()) CycleTarget(-1);
+        if (input.ConsumePickNext() && !tapsOff) CycleTarget(1);
+        if (input.ConsumePickPrev() && !tapsOff) CycleTarget(-1);
         // The pass goes when PASS is let go. A spot aimed while it was held is thrown to, otherwise the pick or the best option
         if (input.ConsumePassRelease() && !shotFocus) ThrowOnRelease();
         if (input.ConsumePass() && !shotFocus) TryPass();
         if (input.ConsumeShoot()) ShootPressed();
         if (input.ConsumeCatch()) CatchPressed();
+        UpdateCutRun();
         UpdateCatchBuffer();
         UpdatePassLine();
     }
@@ -251,6 +319,7 @@ public class NetballController : MonoBehaviour {
     NetballPlayer ChooseControlled() {
         if (targetAthlete != null) return targetAthlete;
         if (leadRunner != null) return leadRunner;
+        if (lockedAthlete != null && lockedAthlete.OnCourt) return lockedAthlete;
 
         var holder = ball.Holder;
         if (holder != null && holder.side == humanSide) return holder;
@@ -266,6 +335,7 @@ public class NetballController : MonoBehaviour {
         NetballPlayer nearest = null;
         float nearestDist = float.MaxValue;
         foreach (var p in match.BrainOf(humanSide).players) {
+            if (p.outOfPlay) continue;
             // Someone who may not stand where the ball is comes after everyone who may (the penalty only matters if nobody may)
             float d = NetballRules.Flat(p.Position, spot) + (NetballRules.IsAllowed(p.role, p.side, spot) ? 0f : 1000f);
             if (d < nearestDist) {
@@ -357,7 +427,7 @@ public class NetballController : MonoBehaviour {
         NetballPlayer pick = null;
         float bestDist = float.MaxValue;
         foreach (var p in match.BrainOf(humanSide).players) {
-            if (p == current) continue;
+            if (p == current || p.outOfPlay) continue;
             float d = NetballRules.Flat(p.Position, spot);
             if (d < bestDist) {
                 bestDist = d;
@@ -425,6 +495,7 @@ public class NetballController : MonoBehaviour {
         NetballPlayer hit = null;
         float bestDist = float.MaxValue;
         foreach (var p in match.BrainOf(humanSide).players) {
+            if (p.outOfPlay) continue;
             // The hitbox is the athlete's body on screen, feet to head, so a tap anywhere along them lands
             Vector3 feet = cam.WorldToScreenPoint(p.Position);
             Vector3 head = cam.WorldToScreenPoint(p.Position + Vector3.up * p.Height);
@@ -487,6 +558,7 @@ public class NetballController : MonoBehaviour {
         var order = new System.Collections.Generic.List<NetballPlayer>(match.BrainOf(humanSide).players);
         // The tutorial teaches picking who gets the ball, so there Q / E step only through the receivers
         if (GameSession.Ensure().Tutorial && ball.Holder != null) order.Remove(ball.Holder);
+        order.RemoveAll(p => p.outOfPlay);
         if (order.Count == 0) return;
 
         Vector3 from = ball.transform.position;
@@ -555,6 +627,7 @@ public class NetballController : MonoBehaviour {
         }
         if (closest == null) return;
 
+        SpotPicks++;
         Vector3 spot = throwSpot;
         SetTarget(closest);
         throwSpot = spot;
@@ -683,7 +756,7 @@ public class NetballController : MonoBehaviour {
     // fill and a small centre dot, with no hard outline. Drawn like the team markers (Sprites/Default, just above the court)
     static Texture2D spotTexture;
 
-    static GameObject BuildSpotMarker(string name, Color colour, float size) {
+    public static GameObject BuildSpotMarker(string name, Color colour, float size) {
         var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
         go.name = name;
         Object.Destroy(go.GetComponent<Collider>());
@@ -930,12 +1003,85 @@ public class NetballController : MonoBehaviour {
             TryBlock();
             return;
         }
+        // Pressed as they wind up the pass: it goes with the throw
+        if (TheirWindUp) {
+            earlyCatch = true;
+            return;
+        }
         // A clean take now goes now. Otherwise the press waits a moment for the ball to come into clean reach
         if (InterceptorFor(true) == null) {
             if (ball.IsLive) catchBufferUntil = Time.time + CatchBufferSeconds;
+            RunIntoPass();
             return;
         }
         TryCatch();
+    }
+
+    // CATCH during the other side's pass, with the ball not yet in reach: the defender in control runs to the first point
+    // of its flight they can get to before the ball does, and the press waits there for it. The catch itself is still made
+    // only inside their reach. Dec 2026 (Josh: "spoon feed players"). A new push of the stick takes the run over; one already
+    // held when CATCH was pressed doesn't count until it is let go
+    void RunIntoPass() {
+        if (!CutPoint(0.1f, out Vector3 at, out float t)) return;
+        cutRunner = current;
+        cutFlightId = ball.FlightId;
+        if (input.Move.sqrMagnitude > 0.01f) stickWaitRelease = true;
+        match.SetMoveTarget(current.id, at);
+        catchBufferUntil = Time.time + t + CatchBufferSeconds;
+    }
+
+    // The first point of their pass the defender in control can be at before the ball, and when the ball gets there. late:
+    // how far behind the ball they may be and still try
+    bool CutPoint(float late, out Vector3 at, out float t) {
+        at = Vector3.zero;
+        t = 0f;
+        if (!TheirPass || current == null || current.side != humanSide || current.outOfPlay) return false;
+        float reachUp = current.StandReach + current.Jump * 1.5f;   // as high as a jump intercept goes (NetballIntercept)
+        float left = ball.FlightTimeLeft;
+        for (t = 0.05f; t <= left + 0.001f; t += 0.05f) {
+            at = ball.PointIn(t);
+            if (at.y > reachUp) continue;
+            at.y = 0f;
+            if (!NetballRules.IsAllowed(current.role, current.side, at)) continue;
+            float run = Mathf.Max(0f, NetballRules.Flat(current.Position, at) - current.Reach * 0.6f);
+            if (run / current.maxSpeed <= t + late) return true;
+        }
+        return false;
+    }
+
+    // Whether the defender in control could cut off the pass being wound up: CATCH lights up this much before it is thrown, so
+    // there is time to see the light and press
+    const float EarlyLight = 0.7f;
+    bool earlyCatch;
+    bool WindUpCut() {
+        var from = ball.Holder;
+        var to = ball.PassWindUpTo;
+        if (current == null || current.side != humanSide || current.outOfPlay) return false;
+        float release = from.ThrowReleaseIn(true);
+        if (release > EarlyLight) return false;
+        float flight = NetballBall.FlatPassTime(from.Position, to.Position);
+        for (float f = 0.2f; f <= 0.9f; f += 0.1f) {
+            Vector3 at = Vector3.Lerp(from.Position, to.Position, f);
+            if (!NetballRules.IsAllowed(current.role, current.side, at)) continue;
+            float run = Mathf.Max(0f, NetballRules.Flat(current.Position, at) - current.Reach * 0.6f);
+            if (run / current.maxSpeed <= f * flight) return true;
+        }
+        return false;
+    }
+
+    // The run into a pass ends with the flight: caught, landed or knocked away
+    void UpdateCutRun() {
+        if (earlyCatch && !TheirWindUp) {
+            earlyCatch = false;
+            if (TheirPass) CatchPressed();
+        }
+        if (cutRunner == null) return;
+        if (ball.CurrentState == NetballBall.State.InFlight && ball.FlightId == cutFlightId && match.IsPlaying) return;
+        if (current == cutRunner) match.ClearMoveTarget(cutRunner.id);
+        stickWaitRelease = false;
+        cutRunner = null;
+        cutFlightId = -1;
+        catchBufferUntil = 0f;
     }
 
     void UpdateCatchBuffer() {
@@ -972,7 +1118,7 @@ public class NetballController : MonoBehaviour {
     // blocker far enough away, so the block always goes up
     void TryBlock() {
         var blocker = current;
-        var shooter = AthleteInPossession;
+        var shooter = BlockShooter;
         if (blocker == null || shooter == null) return;
         match.TryBlock(blocker.id);
     }

@@ -79,6 +79,63 @@ public class NetballCamera : MonoBehaviour {
         pvpInterceptHoldSeconds = Mathf.Min(pvpInterceptHoldSeconds, 2.5f);
     }
 
+    // The practice tool's set-up view: the whole court from high up, still, fitted into the part of the screen its panel
+    // leaves free (viewport shares: left to right and bottom to top)
+    bool setUpView;
+
+    public void ShowSetUp(float left, float right, float bottom, float top) {
+        var cam = GetComponent<Camera>();
+        if (!setUpView) playNearClip = cam.nearClipPlane;
+        setUpView = true;
+        cam.nearClipPlane = playNearClip;
+        transform.rotation = Quaternion.Euler(68f, baseRotation.eulerAngles.y, 0f);
+
+        // The middle of the picture moves to the middle of the free part, so the court is seen straight on
+        ShiftPicture(cam, left + right - 1f, bottom + top - 1f);
+        float far = 15f;
+        for (; far < 90f; far += 0.5f) {
+            transform.position = -transform.forward * far;
+            if (Fits(cam, left, right, bottom, top)) break;
+        }
+
+        // The lights and the screens hang between this view and the court: everything well above the players is cut away
+        cam.nearClipPlane = Mathf.Max(playNearClip, far - 6.5f);
+        ShiftPicture(cam, left + right - 1f, bottom + top - 1f);
+        ShowPlayersForShot(false);
+    }
+
+    float playNearClip;
+
+    static void ShiftPicture(Camera cam, float x, float y) {
+        cam.ResetProjectionMatrix();
+        Matrix4x4 m = cam.projectionMatrix;
+        m.m02 = -x;
+        m.m12 = -y;
+        cam.projectionMatrix = m;
+    }
+
+    static bool Fits(Camera cam, float left, float right, float bottom, float top) {
+        for (int i = 0; i < 4; i++) {
+            Vector3 at = cam.WorldToViewportPoint(new Vector3(NetballRules.GoalLineX * (i < 2 ? 1f : -1f), 0f, NetballRules.SidelineZ * (i % 2 == 0 ? 1f : -1f)));
+            if (at.z <= 0f || at.x < left || at.x > right || at.y < bottom || at.y > top) return false;
+        }
+        return true;
+    }
+
+    // Straight back to the play, with any shot on screen forgotten (the practice tool has put everyone back)
+    public void CutToPlay() {
+        if (setUpView) {
+            var cam = GetComponent<Camera>();
+            cam.nearClipPlane = playNearClip;
+            cam.ResetProjectionMatrix();
+        }
+        setUpView = false;
+        EndShotHold();
+        shotBlend = 0f;
+        cinemaBlend = 0f;
+        hasFocus = false;
+    }
+
     // Skips the cut-scene on this device only: the camera goes back to the play until the restart is over
     public void SkipCutsceneHere() {
         skippedHere = true;
@@ -200,6 +257,7 @@ public class NetballCamera : MonoBehaviour {
     }
 
     void LateUpdate() {
+        if (setUpView) return;
         if (shotHeld) UpdateShotHold();
 
         if (ball == null) return;

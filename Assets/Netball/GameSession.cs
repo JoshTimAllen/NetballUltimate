@@ -40,7 +40,7 @@ public class GameSession : MonoBehaviour {
     public TrainableStat TrainingStat { get; private set; }
     public float? TrainingResult { get; set; }
 
-    // A practice match: the normal match against the AI, with no pay and the three second rule off
+    // Practice: a court the player sets up themselves (PracticeTool), with no clock and no pay
     public bool Practice { get; private set; }
 
     // The tutorial. It starts by itself the first time the menu opens, and HOW TO PLAY > TUTORIAL plays it again. The step
@@ -197,6 +197,7 @@ public class GameSession : MonoBehaviour {
     // lan: the match is advertised on the local network, so other devices can find it without the address.
     public void StartHostedMatch(bool lan) {
         Role = NetRole.Host;
+        Practice = false;
         Tutorial = false;
         Advertise = lan;
         Settings.humanPlaysRed = true;
@@ -206,6 +207,7 @@ public class GameSession : MonoBehaviour {
     // This device joins a host at the address and port, and plays green if the seat is free. LAN and direct join the same way.
     public void StartJoinedMatch(string address, ushort port = NetballNet.DefaultPort) {
         Role = NetRole.Client;
+        Practice = false;
         Tutorial = false;
         JoinAddress = address;
         JoinPort = port;

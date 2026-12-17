@@ -79,7 +79,7 @@ public class NetballGame : MonoBehaviour {
 
         MatchSettings settings = session.Settings;
         if (session.Practice) {
-            // A practice match: the menu's settings, but with the three second rule off. The saved settings stay as they are.
+            // Practice starts with the three second rule off. The saved settings stay as they are.
             settings = Copy(settings);
             settings.threeSecondRule = false;
         }
@@ -123,6 +123,13 @@ public class NetballGame : MonoBehaviour {
     IEnumerator StartOffline(GameSession session, MatchSettings settings, bool you, TeamDress red, TeamDress green) {
         var steps = BuildRoutine(settings, you, TeamSide.Red, you ? session.Economy.LineupSnapshots(session.Team) : null, null, red, green);
         while (steps.MoveNext()) yield return steps.Current;
+        if (session.Practice) {
+            match.Begin();   // the score at 0 and the ends as in the first quarter. The tool then sets the court up
+            var practice = gameObject.AddComponent<PracticeTool>();
+            practice.Setup(this, match, controller, GetComponent<NetballInput>(), GameObject.Find("GAME UI/Canvas").transform, settings.difficultyLevel);
+            LoadingScreen.SceneReady();
+            yield break;
+        }
         if (session.Tutorial) {
             // The player's side takes the first centre pass, so the first steps have a ball to practise with
             match.FirstCentrePass = TeamSide.Red;
@@ -555,8 +562,11 @@ public class NetballGame : MonoBehaviour {
     // A team's athletes. Everyone wears the team's dress (TeamDress): the roster athletes and those filling empty places.
     // The marker under their feet keeps the side's colour, so the two teams are easy to tell apart whatever they wear
     IEnumerator SpawnTeam(NetballTeamBrain brain, Material teamMaterial, Material skinMaterial, Material ringMaterial, AthleteSnapshot[] lineup, TeamDress dress) {
-        var shirt = MakeToonMaterial(new Color(dress.topR, dress.topG, dress.topB));
-        var shorts = new Color(dress.bottomR, dress.bottomG, dress.bottomB);
+        wear[(int)brain.side] = new TeamWear {
+            dress = dress, marker = teamMaterial, skin = skinMaterial, ring = ringMaterial,
+            shirt = MakeToonMaterial(new Color(dress.topR, dress.topG, dress.topB)),
+            shorts = new Color(dress.bottomR, dress.bottomG, dress.bottomB)
+        };
         int firstId = brain.side == TeamSide.Red ? 0 : PlayersPerTeam;
         foreach (PlayerRole role in System.Enum.GetValues(typeof(PlayerRole))) {
             var go = new GameObject(brain.side + " " + role);
@@ -577,25 +587,7 @@ public class NetballGame : MonoBehaviour {
                 match.RandomRange(0.8f, 1.25f),
                 match.RandomRange(-0.9f, 0.9f));
             player.RollAttributes(lineup);
-            AthleteSnapshot athlete = lineup == null ? AthleteSnapshot.Empty() : lineup[(int)role];
-            Material kit = athlete.present && athlete.kit != Cosmetics.DefaultKit ? MakeToonMaterial(KitColour(athlete.kit)) : shirt;
-            // Each roster athlete has their own body and skin. Athletes that are not on the roster use the match's body, which
-            // for a mixed match alternates down the positions.
-            bool female = athlete.present ? athlete.body == 1 : mixedStandIns ? (int)role % 2 == 1 : bodyModel == femaleModel;
-            GameObject model = female ? femaleModel : maleModel;
-            GameObject outfit = female ? femaleShirt : maleShirt;
-            Material skin = athlete.present ? MakeMaterial(new Color(AthleteAppearance.SkinR(athlete.skinTone), AthleteAppearance.SkinG(athlete.skinTone), AthleteAppearance.SkinB(athlete.skinTone))) : skinMaterial;
-            var look = go.AddComponent<NetballPlayerBody>();
-            look.Build(kit, skin, ringMaterial, model, outfit, targetMat, teamMaterial);
-            // The team markers are a setting on this device (an online match uses each player's own)
-            if (!GameSession.Ensure().Settings.teamMarkers) go.transform.Find("Team Marker").gameObject.SetActive(false);
-            look.Female = female;
-            AthleteSnapshot styled = dress.Dress(athlete.present ? athlete : StandInLook(female, lookSeed, firstId + (int)role));
-#if UNITY_EDITOR
-            if (EditorLookOverride != null) styled = EditorLookOverride(brain.side, styled);
-#endif
-            look.ApplyStyle(styled, shorts);
-            if (athlete.present && !string.IsNullOrEmpty(athlete.name)) player.athleteName = athlete.name;
+            DressPlayer(player, lineup == null ? AthleteSnapshot.Empty() : lineup[(int)role], firstId + (int)role);
 
             Vector3 home = NetballRules.HomeSpot(brain.side, role);
             go.transform.position = home;
@@ -605,6 +597,48 @@ public class NetballGame : MonoBehaviour {
             Step(brain.side == TeamSide.Red ? "RED TEAM" : "GREEN TEAM");
             yield return null;
         }
+    }
+
+    // What each team wears, kept so the practice tool can put another athlete in a place
+    class TeamWear {
+        public TeamDress dress;
+        public Material shirt, marker, skin, ring;
+        public Color shorts;
+    }
+    readonly TeamWear[] wear = new TeamWear[2];
+
+    // Gives a player their body: a roster athlete's, or a stand-in's look (standInId) from the match seed. A player who
+    // already has one changes into the new one, which is how the practice tool swaps athletes
+    public void DressPlayer(NetballPlayer player, AthleteSnapshot athlete, int standInId) {
+        var team = wear[(int)player.side];
+        var go = player.gameObject;
+        var look = go.GetComponent<NetballPlayerBody>();
+        if (look == null) look = go.AddComponent<NetballPlayerBody>();
+        else {
+            for (int i = go.transform.childCount - 1; i >= 0; i--) {
+                var old = go.transform.GetChild(i);
+                old.SetParent(null, false);   // out of the way at once: Destroy only happens at the end of the frame
+                old.gameObject.SetActive(false);
+                Destroy(old.gameObject);
+            }
+        }
+        Material kit = athlete.present && athlete.kit != Cosmetics.DefaultKit ? MakeToonMaterial(KitColour(athlete.kit)) : team.shirt;
+        // Each roster athlete has their own body and skin. Athletes that are not on the roster use the match's body, which
+        // for a mixed match alternates down the positions.
+        bool female = athlete.present ? athlete.body == 1 : mixedStandIns ? standInId % PlayersPerTeam % 2 == 1 : bodyModel == femaleModel;
+        GameObject model = female ? femaleModel : maleModel;
+        GameObject outfit = female ? femaleShirt : maleShirt;
+        Material skin = athlete.present ? MakeMaterial(new Color(AthleteAppearance.SkinR(athlete.skinTone), AthleteAppearance.SkinG(athlete.skinTone), AthleteAppearance.SkinB(athlete.skinTone))) : team.skin;
+        look.Build(kit, skin, team.ring, model, outfit, targetMat, team.marker);
+        // The team markers are a setting on this device (an online match uses each player's own)
+        if (!GameSession.Ensure().Settings.teamMarkers) go.transform.Find("Team Marker").gameObject.SetActive(false);
+        look.Female = female;
+        AthleteSnapshot styled = team.dress.Dress(athlete.present ? athlete : StandInLook(female, lookSeed, standInId));
+#if UNITY_EDITOR
+        if (EditorLookOverride != null) styled = EditorLookOverride(player.side, styled);
+#endif
+        look.ApplyStyle(styled, team.shorts);
+        player.athleteName = athlete.present && !string.IsNullOrEmpty(athlete.name) ? athlete.name : "";
     }
 
     // A goal: a padded pole, the arm, and the ring with its net (HoopNet), all at the hoop position for the side that attacks it

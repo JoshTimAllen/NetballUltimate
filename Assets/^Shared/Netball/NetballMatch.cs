@@ -197,6 +197,7 @@ public class NetballMatch : MonoBehaviour {
     // The match starts with the teams lined up across the middle, then a centre pass to the side that won the toss
     // It also starts a match over (an online host's RESTART or a rematch from the lobby), so the score and counts go back to 0
     public void Begin() {
+        if (InDrill) LeaveDrill();
         Quarter = 1;
         QuarterTimeLeft = quarterLength;
         timeSignalled = false;
@@ -216,6 +217,93 @@ public class NetballMatch : MonoBehaviour {
         foreach (var p in players) p.SnapTo(NetballRules.LineUpSpot(p.side, p.role, lineUpTowardZ), facing);
 
         StartCentrePass(Cutscene.LineUp);
+    }
+
+    // =========================================================
+    //  DRILLS
+    //  The tutorial teaches one thing at a time with only the players it needs. A drill puts those on their spots, takes
+    //  everyone else off the court, and plays with no restarts: a goal, a ball out of court or a rule call stops it
+    //  (DrillStopped), and the tutorial sets it up again. EndDrill starts the real match, from 0 - 0.
+    //  The practice tool (PracticeTool) is one long drill that the player sets up themselves.
+    // =========================================================
+
+    public struct DrillSpot {
+        public TeamSide side;
+        public PlayerRole role;
+        public Vector3 at;
+        public DrillSpot(TeamSide side, PlayerRole role, Vector3 at) {
+            this.side = side;
+            this.role = role;
+            this.at = at;
+        }
+    }
+
+    public bool InDrill { get; private set; }
+    public bool DrillStopped { get; private set; }
+
+    // The first spot's player has the ball, or with ballOut nobody has: it lies off the court
+    public void StageDrill(bool ballOut, params DrillSpot[] spots) {
+        InDrill = true;
+        DrillStopped = false;
+        CurrentPhase = Phase.Playing;
+        CurrentCutscene = Cutscene.None;
+        RestartTitle = "";
+        restartTargets.Clear();
+        pendingShooter = null;
+        freePassTaker = null;
+        centrePassPending = false;
+        goalLineThird = 2;
+        looseFor = 0f;
+        ReleaseInfringer();
+        ball.Place(new Vector3(0f, 0f, NetballRules.SidelineZ + 1.5f));
+
+        NetballPlayer first = null;
+        foreach (var p in players) {
+            int at = System.Array.FindIndex(spots, s => s.side == p.side && s.role == p.role);
+            p.SetOnCourt(at >= 0);
+            if (at < 0) continue;
+            p.SnapTo(spots[at].at, spots[at].at + Vector3.right * NetballRules.AttackDir(p.side));
+            if (at == 0) first = p;
+        }
+        if (!ballOut && first != null) ball.HoldBy(first);
+    }
+
+    // The practice tool changes a drill while it is on: a player comes on or goes off, the ball goes to someone, and the
+    // three second rule is switched
+    public void PutOnCourt(NetballPlayer p, Vector3 at) {
+        if (!InDrill || p.OnCourt) return;
+        p.SetOnCourt(true);
+        p.SnapTo(at, at + Vector3.right * NetballRules.AttackDir(p.side));
+    }
+
+    public void TakeOffCourt(NetballPlayer p) {
+        if (InDrill && p.OnCourt) p.SetOnCourt(false);
+    }
+
+    public void GiveBall(NetballPlayer p) {
+        if (!InDrill || !p.OnCourt) return;
+        DrillStopped = false;
+        pendingShooter = null;
+        freePassTaker = null;
+        looseFor = 0f;
+        ball.Place(p.Position);   // drops any pass or shot under way
+        ball.HoldBy(p);
+    }
+
+    public void SetThreeSecondRule(bool on) {
+        ThreeSecondRule = on;
+    }
+
+    public void EndDrill() {
+        if (!InDrill) return;
+        LeaveDrill();
+        Begin();
+    }
+
+    void LeaveDrill() {
+        InDrill = false;
+        DrillStopped = false;
+        foreach (var p in players) p.SetOnCourt(true);
     }
 
     public NetballTeamBrain BrainOf(TeamSide side) {
@@ -534,9 +622,18 @@ public class NetballMatch : MonoBehaviour {
             Net.SendBlock(playerId);
             return true;
         }
+        var shooter = ball.Holder != null ? ball.Holder : ball.ShotShooter;
         bool jumped = p.StartBlock();
         // The blocker goes up facing the shooter, with the arms over the ball
-        if (jumped && ball.Holder != null) p.LookAt(ball.Holder.Position, NetballPlayer.BlockSeconds);
+        if (jumped && shooter != null) p.LookAt(shooter.Position, NetballPlayer.BlockSeconds);
+        // A person's jump just after the release still gets there if the ball hasn't reached their hands yet
+        if (jumped && !IsClientView && ball.ShotInFlight && ball.ShotShooter != null && ball.ShotShooter.side != p.side
+            && PersonBlocking(p)) {
+            float flown = ball.FlightDuration - ball.FlightTimeLeft;
+            string missed = BlockMiss(p, flown, p.BlockTime);
+            if (missed == null) BlockShot(ball.ShotShooter, p);
+            else Notice("BLOCK MISSED - " + missed);
+        }
         return jumped;
     }
 
@@ -631,36 +728,66 @@ public class NetballMatch : MonoBehaviour {
         string missed = null;   // why a person's jump didn't block it, so they can learn the timing
         foreach (var p in players) {
             if (p.side == shooter.side || !p.IsBlocking) continue;
-            bool person = p.isControlled;
-            ball.FlightLine(p.Position, out float along, out float side, out float length);
-            if (along <= 0f || along > BlockRange || side > p.BlockHandSpan) {   // behind the shooter, or off the line
-                if (person) missed = "OFF THE LINE";
+            string why = BlockMiss(p, 0f, p.BlockTime);
+            if (why != null) {
+                if (PersonBlocking(p)) missed = why;
                 continue;
             }
-
-            float meet = Mathf.Max(0.2f, along - p.BlockArmForward);
-            if (meet >= length) {
-                if (person) missed = "OFF THE LINE";
-                continue;
-            }
-            float arrives = ball.FlightDuration * meet / length;
-            float into = p.BlockTime + arrives;   // how far into the jump the hands are when the ball gets there
-            float ballAt = ball.HeightAtFlatDistance(meet);
-            if (ballAt > p.BlockHandHeight(into) + BallRadius) {   // over the top
-                if (person) {
-                    float best = p.BlockHandHeight(NetballPlayer.BlockPeakSeconds) + BallRadius;
-                    missed = ballAt > best ? "SHOT TOO HIGH" : into < NetballPlayer.BlockPeakSeconds ? "TOO LATE" : "TOO EARLY";
-                }
-                continue;
-            }
-
-            if (meet < firstAt) {
-                firstAt = meet;
+            ball.FlightLine(p.Position, out float along, out float _, out float _);
+            if (along < firstAt) {
+                firstAt = along;
                 blocker = p;
             }
         }
         if (blocker != null) BlockShot(shooter, blocker);
         else if (missed != null) Notice("BLOCK MISSED - " + missed);
+    }
+
+    // Whether a defender in a block jump gets a hand to the shot in the air, or why not. flown: seconds since the release.
+    // A bot's hands must be as high as the ball where they meet it, so a high loft beats any bot. A person's jump is judged on
+    // timing and position only: in front of the shot, near enough, with the arms up as the ball gets there. Dec 2026 (Josh:
+    // blocks almost never worked, because bots loft over a close defender, out of any jump's reach)
+    const float PersonBlockFrom = 0.03f, PersonBlockUntil = 0.88f;   // the part of the 0.9 s jump with the arms up
+    const float PersonBlockSpan = 1.6f;                             // a person's hands cover this much more to the side
+    string BlockMiss(NetballPlayer p, float flown, float blockTime) {
+        bool person = PersonBlocking(p);
+        ball.FlightLine(p.Position, out float along, out float side, out float length);
+        float span = p.BlockHandSpan * (person ? PersonBlockSpan : 1f);
+        if (along <= 0f || along > BlockRange || side > span) return "OFF THE LINE";   // behind the shooter, or off the line
+        float meet = Mathf.Max(0.2f, along - p.BlockArmForward);
+        if (meet >= length) return "OFF THE LINE";
+        float arrives = ball.FlightDuration * meet / length - flown;
+        if (arrives < 0f) return "TOO LATE";   // the ball is already past
+        float into = blockTime + arrives;    // how far into the jump the hands are when the ball gets there
+        if (person) {
+            if (into < PersonBlockFrom) return "TOO LATE";
+            if (into > PersonBlockUntil) return "TOO EARLY";
+            return null;
+        }
+        float ballAt = ball.HeightAtFlatDistance(meet);
+        if (ballAt <= p.BlockHandHeight(into) + BallRadius) return null;
+        float best = p.BlockHandHeight(NetballPlayer.BlockPeakSeconds) + BallRadius;
+        return ballAt > best ? "SHOT TOO HIGH" : into < NetballPlayer.BlockPeakSeconds ? "TOO LATE" : "TOO EARLY";
+    }
+
+    // Whether a BLOCK pressed right now by this person's athlete would get a hand to the shot: they stand in its way, and it
+    // is just leaving the shooter's hands. The BLOCK button lights up on it (NetballController.PressNow)
+    const float BlockLead = 0.7f;   // seconds before the release from which a jump still has the arms up as the ball comes
+    public bool BlockWouldWork(NetballPlayer p, NetballPlayer shooter) {
+        if (p == null || shooter == null || p.IsBlocking) return false;
+        // The light goes out a little before it is too late, so a press on its last frame still counts
+        if (ball.ShotInFlight) return BlockMiss(p, ball.FlightDuration - ball.FlightTimeLeft, -0.06f) == null;
+        if (ball.ShotWindUp != shooter) return false;
+        Vector3 line = Flat(NetballRules.Hoop(shooter.side) - shooter.Position).normalized;
+        Vector3 rel = Flat(p.Position - shooter.Position);
+        float along = Vector3.Dot(rel, line);
+        if (along <= 0f || along > BlockRange || (rel - line * along).magnitude > p.BlockHandSpan * PersonBlockSpan) return false;
+        return shooter.ThrowReleaseIn(true) <= BlockLead;
+    }
+
+    // A person is jumping: the athlete they control here, or a LAN guest's on the host
+    static bool PersonBlocking(NetballPlayer p) {
+        return p.isControlled || p.DrivenRemotely;
     }
 
     // Shot defence on the way down. A defender still in the air from a late block who touches the ball as it drops to the
@@ -812,6 +939,7 @@ public class NetballMatch : MonoBehaviour {
     // =========================================================
 
     void UpdatePlaying() {
+        if (DrillStopped) return;   // waiting for the tutorial to set the drill up again
         TickClock();
         if (UpdateEndOfPeriod()) return;
 
@@ -1072,6 +1200,10 @@ public class NetballMatch : MonoBehaviour {
     // infringer of a penalty pass beside the taker, out of play.
     void StartRestart(NetballPlayer taker, Vector3 spot, RestartKind kind, string title, float countdown,
         Cutscene cutscene = Cutscene.None, NetballPlayer infringer = null) {
+        if (InDrill) {
+            DrillStopped = true;
+            return;
+        }
         CurrentPhase = Phase.Restart;
         RestartTitle = title;
         RestartTimeLeft = countdown;

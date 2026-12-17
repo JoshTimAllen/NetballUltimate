@@ -40,7 +40,8 @@
     "line": "46px",
     "shadow": "none",
     "wrap": "nowrap",
-    "valign": "middle"
+    "valign": "middle",
+    "fit": false
    }
   },
   {
@@ -82,7 +83,8 @@
     "line": "46px",
     "shadow": "none",
     "wrap": "nowrap",
-    "valign": "middle"
+    "valign": "middle",
+    "fit": false
    }
   },
   {
@@ -110,7 +112,7 @@
    "parent": null,
    "x": 80,
    "y": 252,
-   "w": 551,
+   "w": 361,
    "h": 320,
    "pad": 0,
    "active": true,
@@ -118,7 +120,7 @@
    "sprite": "Offline_e5.png",
    "sx": 80,
    "sy": 252,
-   "sw": 551,
+   "sw": 361,
    "sh": 320
   },
   {
@@ -126,17 +128,17 @@
    "name": "WATCH THE AI Button",
    "kind": "button",
    "parent": null,
-   "x": 649,
+   "x": 839,
    "y": 252,
-   "w": 551,
+   "w": 361,
    "h": 320,
    "pad": 0,
    "active": true,
    "prefab": null,
    "sprite": "Offline_e6.png",
-   "sx": 649,
+   "sx": 839,
    "sy": 252,
-   "sw": 551,
+   "sw": 361,
    "sh": 320
   },
   {
@@ -178,7 +180,8 @@
     "line": "28px",
     "shadow": "none",
     "wrap": "nowrap",
-    "valign": "middle"
+    "valign": "middle",
+    "fit": false
    }
   },
   {
@@ -202,7 +205,8 @@
     "line": "28px",
     "shadow": "none",
     "wrap": "nowrap",
-    "valign": "middle"
+    "valign": "middle",
+    "fit": false
    }
   },
   {
@@ -226,7 +230,8 @@
     "line": "28px",
     "shadow": "none",
     "wrap": "nowrap",
-    "valign": "middle"
+    "valign": "middle",
+    "fit": false
    }
   },
   {
@@ -250,7 +255,8 @@
     "line": "28px",
     "shadow": "none",
     "wrap": "nowrap",
-    "valign": "middle"
+    "valign": "middle",
+    "fit": false
    }
   },
   {
@@ -288,6 +294,24 @@
    "sy": 668,
    "sw": 106.25,
    "sh": 40
+  },
+  {
+   "id": "e14",
+   "name": "PRACTICE Button",
+   "kind": "button",
+   "parent": null,
+   "x": 459,
+   "y": 252,
+   "w": 362,
+   "h": 320,
+   "pad": 0,
+   "active": true,
+   "prefab": null,
+   "sprite": "Offline_e14.png",
+   "sx": 459,
+   "sy": 252,
+   "sw": 362,
+   "sh": 320
   }
  ]
 }

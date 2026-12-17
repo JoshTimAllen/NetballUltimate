@@ -111,6 +111,14 @@ public class NetballBall : MonoBehaviour {
     // time their block jumps from this
     public NetballPlayer ShotWindUp { get { return pendingThrower != null && pendingIsShot ? pendingThrower : null; } }
 
+    // Who a flat pass is about to go to, while the thrower winds up (null: no such throw). A defender can get ready for it
+    NetballPlayer pendingTo;
+    bool pendingLob;
+    public NetballPlayer PassWindUpTo { get { return pendingThrower != null && !pendingIsShot && !pendingLob ? pendingTo : null; } }
+
+    // How long a flat pass between two points is in the air
+    public static float FlatPassTime(Vector3 from, Vector3 to) { return Mathf.Clamp(NetballRules.Flat(from, to) / ChestSpeed, 0.3f, 1.9f); }
+
     // The pose plays, and the ball leaves the hand when it reaches the release point (or after the fallback time)
     void StartThrow(NetballPlayer from, string pose, float fallbackSeconds, bool shot, System.Action launch) {
         pendingThrower = from;
@@ -438,6 +446,8 @@ public class NetballBall : MonoBehaviour {
     // A pass: the ball stays in the hand until the animation releases it, so it leaves from where the hand is
     public void Pass(NetballPlayer from, NetballPlayer to, PassStyle style = PassStyle.Chest) {
         if (ThrowPending) return;
+        pendingTo = to;
+        pendingLob = style == PassStyle.Lob;
         StartThrow(from, NetballPlayer.PassPose, 1.5f, false, () => LaunchPass(from, to, style));
     }
 
@@ -515,6 +525,7 @@ public class NetballBall : MonoBehaviour {
     // other pass, and hangs long enough for the runner to get there at full speed, so a longer run means a higher, slower ball
     public void PassTo(NetballPlayer from, Vector3 spot, NetballPlayer runner) {
         if (ThrowPending) return;
+        pendingTo = null;   // into space: no receiver to read it from
         StartThrow(from, NetballPlayer.PassPose, 1.5f, false, () => LaunchPassTo(from, spot, runner));
     }
 
@@ -583,6 +594,11 @@ public class NetballBall : MonoBehaviour {
     public NetballPlayer ShotShooter { get { return kind == FlightKind.Shot ? thrower : null; } }
     public bool ShotWouldScore { get { return shotScores; } }
     public float ShotProgress { get { return flightTime > 0f ? flightClock / flightTime : 0f; } }
+    // Where the ball in the air will be this many seconds from now (CATCH runs a person's defender into a pass with it)
+    public Vector3 PointIn(float seconds) {
+        return FlightPoint(flightClock + seconds);
+    }
+
     // Seconds until the ball in the air comes down. 0 when it isn't in the air
     public float FlightTimeLeft { get { return CurrentState == State.InFlight ? Mathf.Max(0f, flightTime - flightClock) : 0f; } }
 

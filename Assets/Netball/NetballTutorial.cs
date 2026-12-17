@@ -1,13 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// The tutorial: a short first go at the game, shown one thing at a time. A welcome card goes straight into a match against
-// easy bots. In the match it teaches the rules (no running with the ball, positions, passing, shooting) along with
-// picking, moving, passing, shooting and intercepting, then lets the match play out to full time. Back in the menu it
-// shows the team, making an athlete and training.
+// The tutorial: it teaches the controls one at a time, then plays a match against easy bots. Back in the menu it shows the
+// team, making an athlete and training.
 //
-// The match's skill steps are practice, not tasks to tick off: each is done a few times (the count is on the hint bar),
-// only a success counts, and after the first pass the defenders mark (see PassReps and the like).
+// Each control is its own drill with only the players it needs on the court (Josh, Dec 2026): one player alone to learn
+// running, the ball holder and a teammate to learn picking, and so on (Stage, NetballMatch.StageDrill). Each is done a few
+// times (the count is on the hint bar), only a success counts, and anything else sets the same drill up again. After the last
+// one the real match starts from its line-up, 0 - 0, with everyone back on the court.
 //
 // The match's lessons can't be skipped by a new player (Dec 2026: reviews said the game was hard to learn). They count as
 // done once they are over (PlayOn), so nobody has to play the rest of that match again; the menu steps after it can be
@@ -21,30 +21,43 @@ using UnityEngine.UI;
 // an arrow at the button the step is about. SKIP asks first. GameSession keeps the step it is on.
 public class NetballTutorial : MonoBehaviour {
     // The menu steps are saved by number (nb_tutorial_step), so the values stay as they are: the order they are played in
-    // is Order's. The rules are taught where they matter: Positions before the first pick, PassRules after the first pass,
-    // ShootRules before the shot. Steps after Play aren't saved (the match starts over from Play), so new ones can go
-    // anywhere there
+    // is Order's. Steps after Play aren't saved (the match starts over from Play), so new ones can go anywhere there.
+    // Cards: Match, Positions, NoRunning, PassRules, ShootRules, Defend, PlayOn, FullTime. The rest are drills
     public enum Step {
         None, Welcome, Team, Lineup, NewAthlete, Create, Train, Play,
-        Match, Positions, Pick, Move, Pass, PassRules, PassPractice, Space, ShootRules, Shoot, Defend, Intercept, PlayOn, FullTime
+        Match, Move, Positions, NoRunning, Pick, MovePick, NearPick, PassPick, PassRules, PassSpot, PassPractice,
+        ShootRules, Shoot, Defend, Catch, Block, PlayOn, FullTime
     }
     // The order they are played in (and numbered by). Play isn't in it: that card only offers the match again to a player
     // who left it, and shows Welcome's number. NEXT goes to the next value in the enum, so the match's steps keep the same
     // order there
     static readonly Step[] Order = {
-        Step.Welcome, Step.Match, Step.Positions, Step.Pick, Step.Move, Step.Pass, Step.PassRules, Step.PassPractice, Step.Space,
-        Step.ShootRules, Step.Shoot, Step.Defend, Step.Intercept, Step.PlayOn, Step.FullTime, Step.Team, Step.Lineup,
-        Step.NewAthlete, Step.Create, Step.Train
+        Step.Welcome, Step.Match, Step.Move, Step.Positions, Step.NoRunning, Step.Pick, Step.MovePick, Step.NearPick,
+        Step.PassPick, Step.PassRules, Step.PassSpot, Step.PassPractice, Step.ShootRules, Step.Shoot, Step.Defend,
+        Step.Catch, Step.Block, Step.PlayOn, Step.FullTime, Step.Team, Step.Lineup, Step.NewAthlete, Step.Create, Step.Train
     };
-    // The match's steps are practice, not one-off tasks (Josh, Dec 2026: the point is for players to get practice). Each skill
-    // is done a few times, with the count on the hint bar, and only a success counts: a pass a teammate catches, a goal, a
-    // pass won with CATCH
-    const int PassReps = 3;             // the guided pass, then two more with the defenders marking (PassPractice)
-    const int SpaceReps = 2;            // spot passes a teammate runs onto
-    const int InterceptReps = 2;        // their passes won with CATCH
+
+    // How many times each drill is done. 0: not a drill
+    static int Need(Step s) {
+        switch (s) {
+            case Step.Move: return 3;      // a ring in each goal third, then back to the middle
+            case Step.Shoot: return 1;     // a goal
+            case Step.Pick:
+            case Step.MovePick:
+            case Step.NearPick:
+            case Step.PassPick:
+            case Step.PassSpot:
+            case Step.PassPractice:
+            case Step.Catch:
+            case Step.Block: return 2;
+        }
+        return 0;
+    }
     const float NextFallback = 20f;     // a step with no success for this long (say, the bots keep the ball) offers NEXT
-    const float MoveDistance = 2f;      // metres walked to finish the Move step
-    const float PlayOnSeconds = 6f;     // the last hint goes by itself
+    const float RingReach = 0.9f;       // metres from a ring's middle that count as being on it
+    const float Beat = 1.1f;            // a success or a miss is seen for this long before the next go
+    const float SlowMotion = 0.25f;     // the first catch and the first block slow right down while the button is lit
+    const float SlowAgain = 8f;         // ...and so do later ones, for a player who hasn't had a success for this many seconds
 
     GameSession session;
     Step step;
@@ -72,10 +85,13 @@ public class NetballTutorial : MonoBehaviour {
     NetballController controller;
     NetballTeamBrain bots;
     NetballTeamBrain ours;       // the player's own side: its AI teammates leave passes to the player in the Intercept step
-    Vector3 moveFrom;
-    NetballPlayer moveWho;
-    NetballPlayer pointPlayer;   // the Pick step's arrow bobs over this teammate on the court
-    int shotsAtStart, goalsAtStart, spotPassesAtStart, interceptsAtStart;
+    GameObject ring;             // the gold ring on the court: where to run, or where to tap
+    NetballPlayer pointPlayer;   // the arrow bobs over this player on the court
+    bool pointRing;              // ...or over the ring
+    int shotsAtStart, goalsAtStart, spotPassesAtStart, spotPicksAtStart, interceptsAtStart, blocksAtStart;
+    float restageAt;             // when the next go is set up (0: this one is still on)
+    float stagedAt;
+    string beatHint;             // what the hint bar says until then
     int reps;                    // successes so far in this step
     float progressAt;            // when this step started or last had a success: NextFallback counts from here
     NetballPlayer seenHolder;    // the ball holder last frame, to spot a pass of ours being caught
@@ -91,6 +107,9 @@ public class NetballTutorial : MonoBehaviour {
 
     // A new player's first go can't be skipped: SKIP is only offered once the tutorial has been finished (a replay)
     bool Required { get { return !session.TutorialSeen; } }
+
+    // The athlete steps can be passed by for someone who already has one
+    bool HasAthlete { get { return session.Economy.State.athletes.Count > 0; } }
 
     // =========================================================
     //  SET UP
@@ -110,6 +129,8 @@ public class NetballTutorial : MonoBehaviour {
         // The team steps come after the match. A new player who hasn't had its lessons (a save from before they moved
         // there, say) starts with the match
         if (!session.TutorialSeen && saved >= Step.Team && saved <= Step.Train) saved = Step.Play;
+        // The app closed part way through them: from the main menu, the way to every one of them is TEAM
+        if (saved > Step.Team && saved <= Step.Train) saved = Step.Team;
         Go(saved);
     }
 
@@ -132,6 +153,7 @@ public class NetballTutorial : MonoBehaviour {
         ours = match.BrainOf(controller.humanSide);
         inMatch = true;
         if (!Bind(gameCanvas)) return;
+        ring = NetballController.BuildSpotMarker("Drill Ring", new Color(1f, 0.85f, 0.25f), 2.4f);
         match.Flash += OnFlash;
         Go(Step.Match);
     }
@@ -206,19 +228,8 @@ public class NetballTutorial : MonoBehaviour {
         reps = 0;
         if (!inMatch || step == Step.None) session.TutorialStep = (int)step;
         HideAll();
-        if (match != null) {
-            // The bots stand still and the clock waits while the basics are learned. In the interception practice they still
-            // pass the ball around, so the player has passes to step into. Once the first pass is learned, the passing
-            // practice has them mark, as in a match, so the player has to find space; they leave passes that don't come
-            // right to them
-            bool learning = step >= Step.Match && step <= Step.Intercept;
-            bool marking = step == Step.PassPractice || step == Step.Space;
-            bots.Passive = learning && !marking;
-            bots.LeavePasses = marking;
-            match.ClockHeld = learning;
-            if (ours != null) ours.LeavePasses = step == Step.Intercept;
-            seenHolder = match.Ball.Holder;
-        }
+        restageAt = 0f;
+        if (Need(step) > 0) Stage();
 
         switch (step) {
             case Step.Welcome:
@@ -232,11 +243,15 @@ public class NetballTutorial : MonoBehaviour {
                 TapHint("Your lineup: one athlete per position", Find(menu, "Roster/Lineup Chip 3 Button"), true);
                 break;
             case Step.NewAthlete:
-                TapHint("Tap NEW PLAYER to make an athlete", Find(menu, "Roster/New Athlete Button"));
+                // Someone who already has an athlete can go straight on: another one costs coins
+                if (HasAthlete) TapHint("Make another athlete, or tap NEXT", Find(menu, "Roster/New Athlete Button"), true);
+                else TapHint("Tap NEW PLAYER to make an athlete", Find(menu, "Roster/New Athlete Button"));
                 break;
             case Step.Create:
                 athletesAtStart = session.Economy.State.athletes.Count;
-                TapHint("Pick a look, then tap CREATE", Find(menu, "Create/Create Athlete Button"), true);
+                // No spotlight: the name and the look are picked all over this screen. Making the athlete moves it on (UpdateMenu)
+                ShowHint(HasAthlete ? "Name them and tap CREATE, or tap NEXT" : "Type a name, pick a look, tap CREATE",
+                    Find(menu, "Create/Create Athlete Button"), true);
                 break;
             case Step.Train:
                 TapHint("Train a stat: each session is a quick game", Find(menu, "Roster/Training Row 0 Button"), true);
@@ -246,71 +261,298 @@ public class NetballTutorial : MonoBehaviour {
                 break;
 
             case Step.Match:
-                // Shown once the line-up is over
+                // Shown once the match has begun (UpdateMatch)
                 break;
             case Step.Positions:
                 ShowCard("POSITIONS", "The letters on each shirt are positions, like GS or C.\n"
                     + "Each position has its own areas of the court, and stops at their edge.", "NEXT");
                 break;
-            case Step.Pick:
-                // The heart of the game: the carrier stands still, so the player picks who gets the ball next
-                ShowHint("Tap a teammate to pick your receiver", null);
-                pointPlayer = OpenTeammate();
-                break;
-            case Step.Move:
-                moveWho = null;
-                ShowHint("Move them into space, away from defenders", Find(root.parent, "Variable Joystick"));
-                break;
-            case Step.Pass:
-                // Darkened around PASS, but the step ends when a pass is caught, not on the tap
-                ShowHint("Tap PASS to throw to your receiver", Find(root.parent, "Netball HUD/Action Buttons/PASS Button"));
-                spotlight = true;
+            case Step.NoRunning:
+                // The rule new players miss most: with no pick, the stick moves the ball holder, who only gets one step
+                // (NetballPlayer.StepLimit)
+                ShowCard("NO RUNNING", "With the ball you get one step, then you can only turn.\n"
+                    + "So you pick a teammate and move them instead.", "NEXT");
                 break;
             case Step.PassRules:
                 ShowCard("PASSING RULES", "Pass or shoot within 3 seconds, or the other team gets a free pass. "
                     + "A pass can't skip the centre third: someone must catch it there.", "NEXT");
                 break;
-            case Step.PassPractice:
-                // The guided pass was the first. Now the defenders mark: the same pick, move and pass, twice more
-                reps = 1;
-                ShowHint(PassPracticeHint(), null);
-                break;
-            case Step.Space:
-                // Passing into space: pick a spot on open court, and a teammate runs onto the ball
-                controller.tutorialSpotPasses = true;
-                spotPassesAtStart = controller.SpotPassesCaught;
-                ShowHint(SpaceHint(), Find(root.parent, "Netball HUD/Action Buttons/PASS Button"));
-                break;
             case Step.ShootRules:
                 ShowCard("SHOOTING", "Only GS and GA can shoot,\nand only from inside the goal circle by the post.", "NEXT");
                 break;
-            case Step.Shoot:
-                // Until it goes in: a miss is another go, not the end of the step
-                shotsAtStart = match.Ball.shots;
-                goalsAtStart = OurGoals();
-                ShowHint(ShootHint(), Find(root.parent, "Netball HUD/Action Buttons/SHOOT Button"));
-                break;
             case Step.Defend:
-                ShowCard("DEFENDING", "When they pass, step into its path and press CATCH as the ball reaches you.\n"
-                    + "By their goal, CATCH is BLOCK: jump as they shoot.", "TRY IT");
+                ShowCard("DEFENDING", "CATCH lights up gold when a press will win the ball.\n"
+                    + "By their goal it turns into BLOCK, and lights up the same way.", "TRY IT");
                 PointAt(Find(root.parent, "Netball HUD/Action Buttons/CATCH Button"));
                 break;
-            case Step.Intercept:
-                // Practice: the bots stand still and pass the ball around until the player has won it with CATCH twice
-                interceptsAtStart = controller.InterceptsWon;
-                ShowHint(InterceptHint(), Find(root.parent, "Netball HUD/Action Buttons/CATCH Button"));
-                break;
             case Step.PlayOn:
-                // The lessons are over: the tutorial won't ask for this match again, and the menu goes on to the team
+                // The lessons are over: the tutorial won't ask for them again, and the menu goes on to the team
                 session.FinishTutorialLessons((int)Step.Team);
-                ShowHint("Now play it out. Most goals wins!", null);
+                ShowCard("MATCH TIME", "Now use it all in a real match against easy bots.\nMost goals wins!", "PLAY");
                 break;
             case Step.FullTime:
                 fullTimeAt = -1f;
-                // Reached without PlayOn only when the match ended first
-                session.FinishTutorialLessons((int)Step.Team);
                 break;
         }
+    }
+
+    // =========================================================
+    //  DRILLS
+    // =========================================================
+
+    // A place on the court: x is metres toward the hoop the player's side attacks (the same way in every drill)
+    Vector3 Spot(float x, float z) { return NetballRules.FromTeam(controller.humanSide, new Vector2(x, z)); }
+    NetballMatch.DrillSpot Us(PlayerRole role, float x, float z) { return new NetballMatch.DrillSpot(TeamSide.Red, role, Spot(x, z)); }
+    NetballMatch.DrillSpot Them(PlayerRole role, float x, float z) { return new NetballMatch.DrillSpot(TeamSide.Green, role, Spot(x, z)); }
+
+    // Sets this step's drill up for its next go: only the players it needs, the first of them with the ball. The player's
+    // side is always Red here
+    void Stage() {
+        restageAt = 0f;
+        stagedAt = Time.time;
+        beatHint = null;
+        bool second = reps % 2 == 1;
+        Vector3? at = null;
+        match.ClockHeld = true;
+
+        switch (step) {
+            case Step.Move:
+                match.StageDrill(true, Us(PlayerRole.C, reps == 0 ? 0f : reps == 1 ? 8f : -8f, reps == 0 ? 0f : reps == 1 ? 2.5f : -2.5f));
+                at = reps == 0 ? Spot(8f, 2.5f) : reps == 1 ? Spot(-8f, -2.5f) : Spot(0f, 0f);
+                break;
+            case Step.Pick:
+                match.StageDrill(false, Us(PlayerRole.C, 0f, 0f), Us(PlayerRole.WA, 4f, 3f), Us(PlayerRole.WD, -4f, 2f));
+                break;
+            case Step.MovePick:
+                match.StageDrill(false, Us(PlayerRole.C, -2f, 0f), Us(PlayerRole.WA, 2f, 3f));
+                at = second ? Spot(7f, 3.5f) : Spot(3.5f, -2.5f);
+                break;
+            case Step.NearPick:
+                match.StageDrill(false, Us(PlayerRole.C, 0f, 0f), Us(PlayerRole.WA, 4f, 3f), Us(PlayerRole.WD, -4f, 2f));
+                at = second ? Spot(-3.2f, -1f) : Spot(3.2f, 0.2f);
+                break;
+            case Step.PassPick:
+                if (second) match.StageDrill(false, Us(PlayerRole.C, 0f, 0f), Us(PlayerRole.WA, 4.5f, 2.5f), Us(PlayerRole.WD, -4.5f, 2f));
+                else match.StageDrill(false, Us(PlayerRole.C, 0f, 0f), Us(PlayerRole.WA, 4.5f, 2.5f));
+                break;
+            case Step.PassSpot:
+                match.StageDrill(false, Us(PlayerRole.C, -2f, 0f), Us(PlayerRole.WA, 2f, 3.5f));
+                at = second ? Spot(7f, 2f) : Spot(3.5f, -1.5f);
+                break;
+            case Step.PassPractice:
+                match.StageDrill(false, Us(PlayerRole.C, -1f, 0f), Us(PlayerRole.WA, 4f, 3.5f), Us(PlayerRole.GA, 4f, -2.5f),
+                    Them(PlayerRole.WD, 3f, 2.6f), Them(PlayerRole.GD, 3f, -1.8f));
+                break;
+            case Step.Shoot:
+                match.StageDrill(false, Us(PlayerRole.GS, 12.4f, 0.8f));
+                break;
+            case Step.Catch:
+                // Two of theirs pass across the court, and the player is just off the line between them
+                match.StageDrill(false, Them(PlayerRole.C, -4.2f, 1.5f), Them(PlayerRole.WA, 4.2f, 1.5f), Us(PlayerRole.C, 0.4f, 0f));
+                break;
+            case Step.Block:
+                // Their shooter, with the player's keeper between them and the post
+                match.StageDrill(false, Them(PlayerRole.GS, -12f, 1.2f), Us(PlayerRole.GK, -13.02f, 0.78f));
+                break;
+        }
+        controller.ResetForDrill();
+
+        // Their defenders only mark in the last passing drill, and there they leave passes that don't come right to them
+        bots.Passive = step != Step.PassPractice;
+        bots.LeavePasses = step == Step.PassPractice;
+        bots.MinHold = step == Step.Catch ? 1.3f : step == Step.Block ? 99f : 0f;   // the block drill calls the shot itself
+        ours.Passive = true;
+        ours.LeavePasses = true;
+        controller.tapsOff = step == Step.Move || step == Step.Shoot || step == Step.Catch || step == Step.Block;
+        controller.passOff = step == Step.Move || step == Step.Pick || step == Step.MovePick || step == Step.NearPick;
+        controller.tutorialSpotPasses = step == Step.NearPick || step == Step.PassSpot || step == Step.PassPractice;
+
+        ring.SetActive(at.HasValue);
+        if (at.HasValue) ring.transform.position = at.Value + Vector3.up * 0.03f;
+
+        seenHolder = match.Ball.Holder;
+        shotsAtStart = match.Ball.shots;
+        goalsAtStart = OurGoals();
+        spotPassesAtStart = controller.SpotPassesCaught;
+        spotPicksAtStart = controller.SpotPicks;
+        interceptsAtStart = controller.InterceptsWon;
+        blocksAtStart = match.Ball.blocks;
+        if (!hint.gameObject.activeSelf) ShowHint("", null);
+        GuideDrill();
+    }
+
+    // The drills are over: everyone plays again, and the controls are as in any match
+    void LeaveDrills() {
+        bots.Passive = bots.LeavePasses = false;
+        bots.MinHold = 0f;
+        ours.Passive = ours.LeavePasses = false;
+        controller.tapsOff = controller.passOff = false;
+        controller.tutorialSpotPasses = true;
+        match.ClockHeld = false;
+        ring.SetActive(false);
+        controller.ResetForDrill();
+        match.EndDrill();
+    }
+
+    // This go worked: it counts, and after a moment the next one (or the next step) starts
+    void Done() {
+        Progress(reps + 1);
+        EndGo("Nice!");
+    }
+
+    // This go didn't work out: the same one again
+    void Again(string why) {
+        EndGo(why);
+    }
+
+    void EndGo(string text) {
+        beatHint = Count(text, reps, Need(step));
+        restageAt = Time.time + Beat;
+        SetHint(beatHint);
+        PointAtNothing();
+    }
+
+    void PointAtNothing() {
+        target = null;
+        pointPlayer = null;
+        pointRing = false;
+    }
+
+    // One frame of a drill: has it worked, has it gone wrong, and what to do next
+    void UpdateDrill() {
+        if (restageAt > 0f) {
+            if (Time.time < restageAt) return;
+            if (reps >= Need(step)) Go(step + 1);
+            else Stage();
+            return;
+        }
+        var ball = match.Ball;
+        var holder = ball.Holder;
+        bool theirs = holder != null && holder.side != controller.humanSide;
+        bool lost = match.DrillStopped || ball.CurrentState == NetballBall.State.Loose;
+
+        switch (step) {
+            case Step.Move:
+                if (OnRing(controller.Current)) { Done(); return; }
+                break;
+            case Step.Pick:
+                if (controller.TargetAthlete == Wanted()) { Done(); return; }
+                break;
+            case Step.MovePick:
+                if (controller.TargetAthlete != null && OnRing(controller.TargetAthlete)) { Done(); return; }
+                break;
+            case Step.NearPick:
+                if (controller.SpotPicks > spotPicksAtStart) { Done(); return; }
+                // Picked by a tap on the player: that works too, but this drill is the other way
+                if (controller.TargetAthlete != null) { Again("That works too! Now tap the court"); return; }
+                break;
+            case Step.PassPick:
+            case Step.PassPractice:
+                if (OurPassCaught()) { Done(); return; }
+                if (theirs) { Again("They got it. Try again"); return; }
+                if (lost) { Again("Missed. Try again"); return; }
+                break;
+            case Step.PassSpot:
+                if (controller.SpotPassesCaught > spotPassesAtStart) { Done(); return; }
+                if (OurPassCaught()) { Again("Tap the ring first, then PASS"); return; }
+                if (lost) { Again("Missed. Try again"); return; }
+                break;
+            case Step.Shoot:
+                if (OurGoals() > goalsAtStart) { Done(); return; }
+                // A shot starts aimed just outside the ring (NetballController.DefaultAimSide), so a miss is most often an aim
+                // that wasn't moved
+                if (ball.shots > shotsAtStart && !ball.ShotInFlight) { Again("Missed. Move the aim onto the ring"); return; }
+                if (lost) { Again("Try again"); return; }
+                break;
+            case Step.Catch:
+                if (controller.InterceptsWon > interceptsAtStart) { Done(); return; }
+                if (holder != null && !theirs) { Again("Got it! Now win one with CATCH"); return; }
+                if (lost) { Again("Try again"); return; }
+                break;
+            case Step.Block:
+                if (ball.blocks > blocksAtStart) { Done(); return; }
+                if (ball.shots > shotsAtStart && !ball.ShotInFlight) { Again("Wait for the gold light, then press"); return; }
+                if (lost) { Again("Try again"); return; }
+                if (theirs && Time.time - stagedAt > 1.2f && !match.AIShotPending && !ball.ThrowPending) match.ChooseShot(holder, 1.4f);
+                break;
+        }
+        GuideDrill();
+    }
+
+    // The teammate a picking drill asks for
+    NetballPlayer Wanted() {
+        return ours.PlayerFor(reps % 2 == 1 && step != Step.MovePick && step != Step.PassSpot ? PlayerRole.WD : PlayerRole.WA);
+    }
+
+    bool OnRing(NetballPlayer p) {
+        return p != null && NetballRules.Flat(p.Position, ring.transform.position) < RingReach;
+    }
+
+    // What to do this moment, on the hint bar, with the arrow at it. It changes as the player does each part
+    void GuideDrill() {
+        PointAtNothing();
+        var picked = controller.TargetAthlete;
+        var holder = match.Ball.Holder;
+        bool ready = holder != null && !match.Ball.ThrowPending;   // the ball is in hand, not on its way
+        string who = Wanted().role.ToString();
+        string text;
+        switch (step) {
+            case Step.Move:
+                var you = controller.Current;
+                bool still = reps == 0 && (you == null || you.Velocity.sqrMagnitude < 0.2f);
+                text = "Push the stick to run to the ring";
+                if (still) PointAt(Find(root.parent, "Variable Joystick"));
+                else pointRing = true;
+                break;
+            case Step.Pick:
+                text = "Tap " + who + " to pick them";
+                pointPlayer = Wanted();
+                break;
+            case Step.MovePick:
+                text = picked == null ? "Tap " + who + " to pick them" : "Push the stick: " + who + " runs to the ring";
+                if (picked == null) pointPlayer = Wanted();
+                else pointRing = true;
+                break;
+            case Step.NearPick:
+                text = controller.HasThrowSpot ? "Now push the stick: " + who + " is closest" : "Tap the court near " + who;
+                if (controller.HasThrowSpot) PointAt(Find(root.parent, "Variable Joystick"));
+                else pointRing = true;
+                break;
+            case Step.PassPick:
+                text = picked == null ? "Tap " + who + " to pick them" : "Now tap PASS";
+                if (!ready) text = "There it goes!";
+                else if (picked == null) pointPlayer = Wanted();
+                else PointAt(ActionButton("PASS"));
+                break;
+            case Step.PassSpot:
+                text = controller.HasThrowSpot ? "Now tap PASS" : "Tap the ring to aim there";
+                if (!ready) text = who + " runs onto it!";
+                else if (controller.HasThrowSpot) PointAt(ActionButton("PASS"));
+                else pointRing = true;
+                break;
+            case Step.PassPractice:
+                text = "Pick, move away from defenders, PASS";
+                break;
+            case Step.Shoot:
+                text = controller.ShotFocus ? "Aim at the ring, then press FIRE" : "Press SHOOT";
+                if (ready) PointAt(ActionButton("SHOOT"));
+                break;
+            case Step.Catch:
+                text = "Press CATCH when it lights up";
+                PointAt(ActionButton("CATCH"));
+                break;
+            case Step.Block:
+                text = "Press BLOCK when it lights up";
+                PointAt(ActionButton("BLOCK"));
+                break;
+            default:
+                return;
+        }
+        SetHint(Count(text, reps, Need(step)));
+    }
+
+    RectTransform ActionButton(string name) {
+        return Find(root.parent, "Netball HUD/Action Buttons/" + name + " Button");
     }
 
     // NEXT on the card or the hint bar
@@ -319,7 +561,7 @@ public class NetballTutorial : MonoBehaviour {
             // A rule card closes, and the step it came in on carries on (or, with no steps, the match)
             tipShown = false;
             HideAll();
-            if (step != Step.None) Go(step);
+            if (step != Step.None && step != Step.FullTime) Go(step);
             else if (!session.IsPaused) Time.timeScale = 1f;
             return;
         }
@@ -333,10 +575,24 @@ public class NetballTutorial : MonoBehaviour {
                 // The menu goes on to the team steps (saved at PlayOn)
                 session.ReturnToMenu();
                 return;
+            case Step.NewAthlete:
+                // On without making one
+                Go(Step.Train);
+                return;
+            case Step.Create:
+                // Back to the team without making one: training is there
+                var back = Find(menu, "Create/BACK Button");
+                if (back != null) back.GetComponent<Button>().onClick.Invoke();
+                Go(Step.Train);
+                return;
             case Step.Train:
                 Finish();
                 return;
-            case Step.Match: Go(Step.Positions); return;
+            case Step.PlayOn:
+                // The real match, from its line-up. FullTime waits for it to end
+                LeaveDrills();
+                Go(Step.FullTime);
+                return;
         }
         Go(step + 1);
     }
@@ -353,11 +609,10 @@ public class NetballTutorial : MonoBehaviour {
         UpdateTip();
         // A rule card holds the step where it is: the step's own checks wait until it is closed
         if (step != Step.None && !tipShown) {
-            float onFor = Time.unscaledTime - stepStarted;
-            if (inMatch) UpdateMatch(onFor);
+            if (inMatch) UpdateMatch();
             else UpdateMenu();
             // A step the player is stuck on can be passed by: after a while with no success, not a while into the step
-            if (step != Step.None && hint.gameObject.activeSelf && !hintNext.activeSelf && step != Step.PlayOn
+            if (step != Step.None && hint.gameObject.activeSelf && !hintNext.activeSelf
                 && Time.unscaledTime - progressAt > NextFallback) hintNext.SetActive(true);
         }
         // Nothing of ours on screen: the match's time is left alone
@@ -366,7 +621,7 @@ public class NetballTutorial : MonoBehaviour {
         // The overlay steps aside for the pause menu, and a card holds the match still
         bool paused = session.IsPaused;
         if (root.gameObject.activeSelf == paused) root.gameObject.SetActive(!paused);
-        if (inMatch && !paused) Time.timeScale = cardShown || skipConfirm.activeSelf ? 0f : 1f;
+        if (inMatch && !paused) Time.timeScale = cardShown || skipConfirm.activeSelf ? 0f : SlowNow ? SlowMotion : 1f;
 
         PlaceArrow();
     }
@@ -386,85 +641,22 @@ public class NetballTutorial : MonoBehaviour {
         }
     }
 
-    void UpdateMatch(float onFor) {
+    // The first catch and the first block: time slows while the button is lit, so there is time to see it and press
+    bool SlowNow { get { return (step == Step.Catch || step == Step.Block) 
+        && (reps == 0 || Time.unscaledTime - progressAt > SlowAgain) && restageAt <= 0f && controller.PressNow; } }
+
+    void UpdateMatch() {
+        if (Need(step) > 0) {
+            UpdateDrill();
+            return;
+        }
         switch (step) {
             case Step.Match:
-                // After the line-up, at the first centre pass
-                if (match.CurrentCutscene == NetballMatch.Cutscene.None && match.CurrentPhase != NetballMatch.Phase.FullTime && !cardShown) {
-                    // The rule new players miss most, so it comes first: with no pick, the stick moves the ball holder, who
-                    // only gets one step (NetballPlayer.StepLimit)
-                    ShowCard("NO RUNNING", "With the ball you get one step, then you can only turn.\n"
-                        + "So pick a teammate, move them into space, then pass.", "NEXT");
-                }
-                break;
-            case Step.Pick:
-                var picked = controller.TargetAthlete;
-                if (picked != null && picked != match.Ball.Holder) {
-                    Go(Step.Move);
-                    break;
-                }
-                // Keep pointing at someone worth passing to
-                if (pointPlayer == null || pointPlayer == match.Ball.Holder) pointPlayer = OpenTeammate();
-                break;
-            case Step.Move:
-                var who = controller.Current;
-                if (who == null) break;
-                if (who != moveWho) {
-                    moveWho = who;
-                    moveFrom = who.Position;
-                }
-                // Moved and the pass is on. A long walk counts too, so a crowded court can't hold the step up
-                float walked = who != match.Ball.Holder ? NetballRules.Flat(who.Position, moveFrom) : 0f;
-                bool open = controller.PassLaneState == NetballController.PassLane.Open;
-                if ((walked > MoveDistance && open) || walked > MoveDistance * 3f) Go(Step.Pass);
-                break;
-            case Step.Pass:
-                if (OurPassCaught()) Go(Step.PassRules);
-                break;
-            case Step.PassPractice:
-                if (OurPassCaught()) {
-                    Progress(reps + 1);
-                    if (reps >= PassReps) {
-                        Go(Step.Space);
-                        break;
-                    }
-                }
-                SetHint(PassPracticeHint());
-                break;
-            case Step.Space:
-                int spot = controller.SpotPassesCaught - spotPassesAtStart;
-                if (spot > reps) {
-                    Progress(spot);
-                    if (reps >= SpaceReps) {
-                        Go(Step.ShootRules);
-                        break;
-                    }
-                }
-                SetHint(SpaceHint());
-                break;
-            case Step.Shoot:
-                if (OurGoals() > goalsAtStart && !match.Ball.ShotInFlight) {
-                    Go(Step.Defend);
-                    break;
-                }
-                SetHint(ShootHint());
-                break;
-            case Step.Intercept:
-                int won = controller.InterceptsWon - interceptsAtStart;
-                if (won > reps) {
-                    Progress(won);
-                    if (reps >= InterceptReps) {
-                        Go(Step.PlayOn);
-                        break;
-                    }
-                }
-                SetHint(InterceptHint());
-                break;
-            case Step.PlayOn:
-                if (onFor > PlayOnSeconds) {
-                    HideAll();
-                    step = Step.FullTime;
-                }
+                // The match has begun: the first drill's player takes the court at once, with no line-up to sit through
+                if (cardShown || match.CurrentPhase == NetballMatch.Phase.FullTime) break;
+                if (!match.InDrill) match.StageDrill(true, Us(PlayerRole.C, 0f, 0f));
+                match.ClockHeld = true;
+                ShowCard("LEARN TO PLAY", "We'll go through the controls one at a time:\nrun, pick, pass, shoot and defend. Then a real match.", "NEXT");
                 break;
             case Step.FullTime:
                 // A moment on the full-time shot, then the last card
@@ -475,31 +667,6 @@ public class NetballTutorial : MonoBehaviour {
                 }
                 break;
         }
-        // The match ended before the steps did: straight to the last card
-        if (step < Step.FullTime && step > Step.Match && match.CurrentPhase == NetballMatch.Phase.FullTime) Go(Step.FullTime);
-    }
-
-    // The interception practice needs the bots to have the ball: with ours, the player scores first (the bots don't defend
-    // in the practice), and the bots take the centre pass
-    string InterceptHint() {
-        return Count(OursHasBall() ? "Score, then win their pass back" : "Step into their pass, press CATCH", reps, InterceptReps);
-    }
-
-    // The passing practice. The bots may win a pass thrown to them: then the hint says to get it back first
-    string PassPracticeHint() {
-        return OursHasBall() ? Count("Pick, move into space, PASS", reps, PassReps) : "Win the ball back: CATCH their pass";
-    }
-
-    string SpaceHint() {
-        return OursHasBall() ? Count("Tap a spot on open court, PASS", reps, SpaceReps) : "Win the ball back: CATCH their pass";
-    }
-
-    // SHOOT opens the aim: the hint says what FIRE does while it is open. A miss says to go again. A shot starts aimed just
-    // outside the ring (NetballController.DefaultAimSide), so a miss is most often an aim that wasn't moved
-    string ShootHint() {
-        if (controller.ShotFocus) return "Aim at the ring, then press FIRE";
-        if (!OursHasBall()) return "Win the ball back, then shoot again";
-        return match.Ball.shots > shotsAtStart ? "Missed - aim at the ring, try again" : "Get GS or GA in the circle, then SHOOT";
     }
 
     // A hint with the step's count: "Pick, move into space, PASS  1/3"
@@ -512,14 +679,6 @@ public class NetballTutorial : MonoBehaviour {
         reps = done;
         progressAt = Time.unscaledTime;
         hintNext.SetActive(false);
-    }
-
-    bool OursHasBall() {
-        // After a goal the ball is the side taking the centre pass, not the side that scored
-        if (match.CurrentPhase == NetballMatch.Phase.Restart && match.CurrentRestartKind == NetballMatch.RestartKind.CentrePass)
-            return match.CentrePassSide == controller.humanSide;
-        var holder = match.Ball.Holder;
-        return holder != null ? holder.side == controller.humanSide : match.Ball.LastTouchSide == controller.humanSide;
     }
 
     int OurGoals() {
@@ -561,10 +720,7 @@ public class NetballTutorial : MonoBehaviour {
         HideAll();
         step = Step.None;
         if (match != null) {
-            bots.Passive = false;
-            bots.LeavePasses = false;
-            if (ours != null) ours.LeavePasses = false;
-            match.ClockHeld = false;
+            if (match.InDrill) LeaveDrills();
             if (!session.IsPaused) Time.timeScale = 1f;
         }
     }
@@ -581,6 +737,7 @@ public class NetballTutorial : MonoBehaviour {
 
     // Every call-out comes through here. One that is a rule the player hasn't had explained yet gets its card, a moment later
     void OnFlash(string message, Color colour) {
+        if (match.InDrill) return;   // the drills explain themselves
         if (tipKey != null || tipShown || string.IsNullOrEmpty(message)) return;
         if (!RuleCard(message, out string key, out string title, out string body)) return;
         if (PlayerPrefs.GetInt(TipSeenKey + key, 0) == 1) return;
@@ -668,28 +825,12 @@ public class NetballTutorial : MonoBehaviour {
         cardShown = false;
         target = null;
         pointPlayer = null;
-    }
-
-    // The nearest of ours to the ball carrier who can legally be passed to: the one the Pick step points at
-    NetballPlayer OpenTeammate() {
-        var holder = match.Ball.Holder;
-        Vector3 from = holder != null ? holder.Position : match.Ball.Position;
-        NetballPlayer best = null;
-        float bestDist = float.MaxValue;
-        foreach (var p in match.BrainOf(controller.humanSide).players) {
-            if (p == holder) continue;
-            if (holder != null && !match.IsLegalPass(holder.Position, p.Position)) continue;
-            float d = NetballRules.Flat(p.Position, from);
-            if (d < bestDist) {
-                bestDist = d;
-                best = p;
-            }
-        }
-        return best;
+        pointRing = false;
+        if (ring != null) ring.SetActive(false);
     }
 
     // The arrow over a teammate on the court, pointing down at their head, and bobbing
-    void PlaceArrowOverPlayer(NetballPlayer p) {
+    void PlaceArrowOver(Vector3 at, float height) {
         foreach (var shade in shades) {
             if (shade.gameObject.activeSelf) shade.gameObject.SetActive(false);
         }
@@ -699,8 +840,8 @@ public class NetballTutorial : MonoBehaviour {
         if (show) {
             var canvas = root.GetComponentInParent<Canvas>().rootCanvas;
             var uiCam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            Vector3 headScreen = cam.WorldToScreenPoint(p.Position + Vector3.up * (p.Height + 0.3f));
-            Vector3 feetScreen = cam.WorldToScreenPoint(p.Position);
+            Vector3 headScreen = cam.WorldToScreenPoint(at + Vector3.up * height);
+            Vector3 feetScreen = cam.WorldToScreenPoint(at);
             show = headScreen.z > 0f && feetScreen.z > 0f
                 && RectTransformUtility.ScreenPointToLocalPointInRectangle(root, headScreen, uiCam, out head)
                 && RectTransformUtility.ScreenPointToLocalPointInRectangle(root, feetScreen, uiCam, out feet);
@@ -738,7 +879,9 @@ public class NetballTutorial : MonoBehaviour {
     void OnTargetTapped() {
         // The step may already have moved on from the button's own action (a panel opened)
         if (tapTarget == null) return;
-        Next();
+        // NEW PLAYER opens the create screen. NEXT on that step goes past it
+        if (step == Step.NewAthlete) Go(Step.Create);
+        else Next();
     }
 
     string StepLine() {
@@ -764,8 +907,7 @@ public class NetballTutorial : MonoBehaviour {
         hintStep.text = StepLine();
         hintText.text = text;
         hintNext.SetActive(nextNow);
-        // Nothing to skip while the match plays out after the lessons
-        hintSkip.SetActive(!Required && step != Step.PlayOn);
+        hintSkip.SetActive(!Required);
         PointAt(pointAt);
         if (inMatch) {
             hint.anchoredPosition = hintHome;
@@ -783,7 +925,11 @@ public class NetballTutorial : MonoBehaviour {
     // are clustered at the bottom right, so those are pointed at from the upper left, over the court
     void PlaceArrow() {
         if (pointPlayer != null) {
-            PlaceArrowOverPlayer(pointPlayer);
+            PlaceArrowOver(pointPlayer.Position, pointPlayer.Height + 0.3f);
+            return;
+        }
+        if (pointRing && ring != null) {
+            PlaceArrowOver(ring.transform.position, 0.5f);
             return;
         }
         bool show = target != null && target.gameObject.activeInHierarchy && !skipConfirm.activeSelf;

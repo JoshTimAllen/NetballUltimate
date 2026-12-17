@@ -2830,7 +2830,7 @@ public class MainMenu : MonoBehaviour {
     void BindOffline(Transform parent) {
         Wire(parent, "PLAY VS AI Button", () => session.StartMatch(true));
         Wire(parent, "WATCH THE AI Button", () => session.StartMatch(false));
-        if (parent.Find("PRACTICE MATCH Button") != null) Wire(parent, "PRACTICE MATCH Button", () => session.StartPractice());
+        Wire(parent, "PRACTICE Button", () => session.StartPractice());
         Wire(parent, "BACK Button", ShowPlay);
         offlineDifficulty = parent.Find("Difficulty Value").GetComponent<Text>();
         offlineLength = parent.Find("Length Value").GetComponent<Text>();

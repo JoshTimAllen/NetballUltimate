@@ -23,13 +23,16 @@ public class NetballTeamBrain {
 
     readonly NetballMatch match;
     readonly NetballBall ball;
-    readonly float difficulty;
+    float difficulty;
 
     // The human seat's side: its athlete in possession passes and shoots only when the player says so, through the controller
     public bool HumanSeat;
 
     // Set by the tutorial while it teaches the basics: the team doesn't run or mark (see Tick)
     public bool Passive;
+
+    // The tutorial's drills: the ball holder waits at least this long before passing on, so a new player can see it coming
+    public float MinHold;
 
     // Set by the tutorial's interception practice on the person's own side: their AI teammates leave the passes to them
     public bool LeavePasses;
@@ -93,6 +96,11 @@ public class NetballTeamBrain {
         this.difficulty = difficulty;
     }
 
+    // The practice tool changes the bots' level while they play
+    public void SetDifficulty(float value) {
+        difficulty = value;
+    }
+
     public void Tick() {
         // Its own centre pass is the exception: that pass must be caught in the centre third, so the team breaks into it as
         // usual (Think), or the centre would hold the ball for ever (the tutorial has the 3 second rule off)
@@ -101,7 +109,11 @@ public class NetballTeamBrain {
             // The tutorial's first steps: this team stands where it is and only moves the ball on, so a new player can
             // learn to move, pass and shoot without being chased
             foreach (var p in players) {
-                if (Free(p) && p != ball.Holder) p.StopMoving();
+                if (!Free(p) || p == ball.Holder) continue;
+                // A pass thrown to them is still met
+                if (ball.CurrentState == NetballBall.State.InFlight && ball.Receiver == p)
+                    p.MoveTo(NetballRules.ClampToRole(p.role, side, p.Position, ball.LandingPoint), 1f);
+                else p.StopMoving();
             }
             DecideWithBall();
             return;
@@ -129,7 +141,27 @@ public class NetballTeamBrain {
 
     // The player on the other team in this player's pair
     NetballPlayer Opposite(NetballPlayer p) {
-        return Other.PlayerFor(NetballRules.MarkingRole(p.role));
+        var pair = Other.PlayerFor(NetballRules.MarkingRole(p.role));
+        return pair != null && pair.OnCourt ? pair : null;
+    }
+
+    // Who this player marks. With their opposite number off the court (only in a drill or the practice tool), the nearest
+    // opponent nobody else is there to mark, the one with the ball first
+    NetballPlayer MarkOf(NetballPlayer p) {
+        var mark = Opposite(p);
+        if (mark != null) return mark;
+        float best = float.MaxValue;
+        foreach (var o in Other.players) {
+            if (!o.OnCourt) continue;
+            var pair = PlayerFor(NetballRules.MarkingRole(o.role));
+            if (pair != null && pair.OnCourt) continue;
+            float d = NetballRules.Flat(p.Position, o.Position) - (o == ball.Holder ? 5f : 0f);
+            if (d < best) {
+                best = d;
+                mark = o;
+            }
+        }
+        return mark;
     }
 
     // Players the AI moves: not the one a person is steering, and not one standing out of play
@@ -356,8 +388,12 @@ public class NetballTeamBrain {
 
         foreach (var p in players) {
             if (!Free(p)) continue;
-            var mark = Opposite(p);
-            if (mark == null) continue;
+            var mark = MarkOf(p);
+            if (mark == null) {
+                // Nobody to mark: hold a place in their own part of the court
+                p.MoveTo(BaseSpot(p, play), 0.55f);
+                continue;
+            }
             var m = MindOf(p);
 
             // A defender sees their player's movement a moment late
@@ -586,7 +622,7 @@ public class NetballTeamBrain {
             mustGo = Mathf.Min(2.4f, Mathf.Lerp(1.7f, 1.1f, difficulty) * holder.Hurry + match.RandomRange(-0.1f, 0.1f));
         }
         float held = ball.HoldTime;
-        if (held < firstLook) return;
+        if (held < Mathf.Max(firstLook, MinHold)) return;
 
         // A shot is thought about once, when the catch is in the circle
         if (!shotConsidered && match.MayShoot(holder)) {

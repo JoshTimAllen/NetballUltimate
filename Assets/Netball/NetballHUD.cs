@@ -38,8 +38,11 @@ public class NetballHUD : MonoBehaviour {
     float meterWidth;   // the fill's full width, inside the meter's frame
     Button passButton, shootButton, catchButton, cancelButton;
     GameObject blockButtonObject, youBoxObject;
+    GameObject catchGlow, blockGlow;   // the gold ring and NOW! on CATCH and BLOCK while a press would win the ball
     Text shootLabel;
     float flashUntil;
+    // The practice tool's panel is open: the buttons make room for the view of the court
+    [System.NonSerialized] public bool settingUp;
 
     // The cut-scene overlay: letterbox bars, a kicker, a title and a caption, and SKIP. It fades in and out
     GameObject cutsceneGroup;
@@ -97,7 +100,7 @@ public class NetballHUD : MonoBehaviour {
         redScoreText.text = match.RedScore.ToString();
         greenScoreText.text = match.GreenScore.ToString();
         quarterText.text = "Q" + match.Quarter;
-        clockText.text = FormatClock(match.QuarterTimeLeft);
+        clockText.text = session.Practice ? "--:--" : FormatClock(match.QuarterTimeLeft);   // practice has no clock
         controlText.text = ControlLine();
 
         resultsCard.SetActive(fullTime);
@@ -131,11 +134,11 @@ public class NetballHUD : MonoBehaviour {
         greenPossession.SetActive(holder != null && holder.side == TeamSide.Green);
         AnimateScorebug(cutscene);
         bool showMeter = holder != null && match.IsPlaying && (match.ThreeSecondRule || (controller != null && controller.ShotFocus));
-        holdGroup.SetActive(showMeter);
+        holdGroup.SetActive(showMeter && !settingUp);
         if (showMeter) UpdateHoldMeter(holder);
 
         // Action buttons belong to a human seat, and are hidden on the results card and in cut-scenes. Pause stays up in watch mode.
-        actionGroup.SetActive(hasHuman && !fullTime && !cutscene);
+        actionGroup.SetActive(hasHuman && !fullTime && !cutscene && !settingUp);
         // The controls guide is on the pause screen only: play stays clear of it
         if (hintText.gameObject.activeSelf) hintText.gameObject.SetActive(false);
         // The results card sits over the full-time shot on the left, so the call-outs and the stick step aside for it
@@ -148,7 +151,7 @@ public class NetballHUD : MonoBehaviour {
         }
         // Not in cut-scenes: the letterbox covers it there (only its edge showed) and takes the taps
         pauseButtonObject.SetActive(!fullTime && !cutscene);
-        passButton.interactable = match.IsPlaying;
+        passButton.interactable = match.IsPlaying && (controller == null || !controller.passOff);
         shootButton.interactable = controller != null && controller.CanShoot;
         catchButton.interactable = controller != null && controller.CanCatch;
 
@@ -159,6 +162,8 @@ public class NetballHUD : MonoBehaviour {
             catchButton.gameObject.SetActive(!block);
         }
 
+        ShowPressNow(controller != null && controller.PressNow);
+
         // Aiming a shot: FIRE takes it, CANCEL leaves the aim without shooting, and the switch button waits
         bool aiming = controller != null && controller.ShotFocus;
         shootLabel.text = aiming ? "FIRE" : "SHOOT";
@@ -167,11 +172,20 @@ public class NetballHUD : MonoBehaviour {
         aimGroup.SetActive(aiming);
 
         // Call-outs step aside for cut-scenes and the results card (which says FULL TIME itself)
-        if (flashObject.activeSelf && (Time.time > flashUntil || cutscene || fullTime)) flashObject.SetActive(false);
+        if (flashObject.activeSelf && (Time.time > flashUntil || cutscene || fullTime || settingUp)) flashObject.SetActive(false);
         WatchStory(cutscene, fullTime);
         if (flashObject.activeSelf) AnimateFlash();
 
         UpdateLabels();
+    }
+
+    // CATCH or BLOCK lights up and beats while a press would win the ball (NetballController.PressNow)
+    void ShowPressNow(bool now) {
+        if (catchGlow != null && catchGlow.activeSelf != now) catchGlow.SetActive(now);
+        if (blockGlow != null && blockGlow.activeSelf != now) blockGlow.SetActive(now);
+        float scale = now ? 1.06f + 0.06f * Mathf.Sin(Time.unscaledTime * 16f) : 1f;
+        SetScale(catchButton, scale);
+        if (blockButtonObject != null) SetScale(blockButtonObject.transform, scale);
     }
 
     // 0 outside 0..1. Rises quickly to 1 in the first fifth, then eases back down to 0
@@ -263,9 +277,9 @@ public class NetballHUD : MonoBehaviour {
     // Each athlete's role label, shown only when the setting is on. The pick is gold, the athlete with the ball is white,
     // and teammates use their team colour.
     void UpdateLabels() {
-        // Always on in the tutorial, so a new player learns who plays where
+        // Always on in the tutorial and practice, so a new player learns who plays where
         var session = GameSession.Ensure();
-        bool on = session.Settings.playerLabels || session.Tutorial;
+        bool on = session.Settings.playerLabels || session.Tutorial || session.Practice;
         var target = controller != null ? controller.TargetAthlete : null;
         var holder = ball.Holder;
         foreach (var p in match.Players) {
@@ -553,6 +567,14 @@ public class NetballHUD : MonoBehaviour {
         trigger.triggers.Add(entry);
     }
 
+    // The "Press Now" piece on a button, switched off until it is time
+    static GameObject GlowOf(Button button) {
+        var glow = button.transform.Find("Press Now");
+        if (glow == null) return null;
+        glow.gameObject.SetActive(false);
+        return glow.gameObject;
+    }
+
     static Button ButtonAt(Transform parent, string name) {
         return parent.Find(name).GetComponent<Button>();
     }
@@ -685,7 +707,9 @@ public class NetballHUD : MonoBehaviour {
             blockButton.onClick.AddListener(() => input.RequestCatch());
             blockButtonObject = blockButton.gameObject;
             blockButtonObject.SetActive(false);
+            blockGlow = GlowOf(blockButton);
         }
+        catchGlow = GlowOf(catchButton);
 
         var switchButton = ButtonAt(actionGroup.transform, "SWITCH Button");
         switchButton.onClick.AddListener(() => input.RequestSwitch());

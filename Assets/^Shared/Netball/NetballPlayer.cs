@@ -309,6 +309,8 @@ public class NetballPlayer : MonoBehaviour {
         targetRing = target;
         label = roleLabel;
         animator = bodyAnimator;
+        renderers = null;   // a new body: the old one's are gone
+        visible = true;
     }
 
     // Physical attributes for this athlete: a little random, nudged by position. Keepers and defence are taller,
@@ -396,6 +398,26 @@ public class NetballPlayer : MonoBehaviour {
 
     public void StopMoving() {
         hasTarget = false;
+    }
+
+    // Takes the athlete off the court, or puts them back on (the tutorial's drills use only the players each one needs). Off
+    // it they are hidden, out of play and far away, so nothing that looks for a near player finds them
+    public bool OnCourt { get { return gameObject.activeSelf; } }
+
+    public void SetOnCourt(bool on) {
+        outOfPlay = !on;
+        hasTarget = false;
+        hasInput = false;
+        throwing = false;
+        gestureUntil = 0f;
+        leapUntil = -100f;
+        blockStartedAt = -100f;
+        nextCatchTime = 0f;
+        preparedPose = null;
+        playingState = null;    // an animator starts again from its first state when it is switched back on
+        Velocity = Vector3.zero;
+        if (!on) transform.position = new Vector3(0f, 0f, 200f);
+        if (gameObject.activeSelf != on) gameObject.SetActive(on);
     }
 
     // In the air on a jump catch taken on the run: the athlete carries on along the ground at this velocity, with no
@@ -493,13 +515,15 @@ public class NetballPlayer : MonoBehaviour {
     }
 
     // Seconds until the throw under way lets go of the ball. 0 when there is no throw. Before the pose has started (it is
-    // still blending in) it is a guess
-    public float ThrowReleaseIn() {
+    // still blending in) it is a guess, which the bots time their blocks by. inBlend: read it from the pose that is blending
+    // in instead, for the light on CATCH and BLOCK
+    public float ThrowReleaseIn(bool inBlend = false) {
         if (!throwing) return 0f;
         if (animator == null) return Mathf.Max(0f, throwFallbackAt - Match.Now);
-        if (animator.IsInTransition(0)) return 0.6f;
-        var info = animator.GetCurrentAnimatorStateInfo(0);
-        if (!info.IsName(gestureState)) return 0.6f;
+        bool blending = animator.IsInTransition(0);
+        if (blending && !inBlend) return 0.6f;
+        var info = blending ? animator.GetNextAnimatorStateInfo(0) : animator.GetCurrentAnimatorStateInfo(0);
+        if (!info.IsName(gestureState)) return inBlend ? 9f : 0.6f;   // not started yet
         float remaining = Mathf.Max(0f, ThrowReleaseFraction - info.normalizedTime);
         return remaining * info.length / Mathf.Max(0.05f, animator.speed);
     }

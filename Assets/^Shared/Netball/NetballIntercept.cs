@@ -17,8 +17,9 @@ public static class NetballIntercept {
     }
 
     // How far into a reach a ball can be and still be taken cleanly: the reach factor (closer is better) times the stat
-    // has to be at least this. A good stat stretches the clean reach to the whole range, a poor one shrinks it
-    const float CleanAt = 0.62f;
+    // has to be at least this. A good stat stretches the clean reach to the whole range, a poor one shrinks it.
+    // Dec 2026: 0.5, down from 0.62, so a person's CATCH takes almost any ball within reach (Josh: make defending easier)
+    const float CleanAt = 0.5f;
 
     public static Plan Best(NetballPlayer p, Vector3 ball) {
         var best = new Plan { type = InterceptType.None, chance = 0f };
