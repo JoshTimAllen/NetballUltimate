@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Firebase Analytics' starting state on Android: off until FirebaseService turns it on after the privacy questions, and
+     never used for ads (no advertising ID). iOS's copy is Assets/Netball/Editor/AnalyticsBuildSettings.cs. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.joshtimallen.netball.analytics">
+  <application>
+    <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
+    <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
+    <meta-data android:name="google_analytics_ssaid_collection_enabled" android:value="false" />
+    <meta-data android:name="google_analytics_default_allow_ad_storage" android:value="false" />
+    <meta-data android:name="google_analytics_default_allow_ad_user_data" android:value="false" />
+    <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />
+    <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" />
+  </application>
+</manifest>

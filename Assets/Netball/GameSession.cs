@@ -137,7 +137,9 @@ public class GameSession : MonoBehaviour {
 
     // Phones pause when they are put away or a call comes in
     void OnApplicationPause(bool paused) {
-        if (paused) Pause();
+        if (!paused) return;
+        GameAnalytics.AppExit();
+        Pause();
     }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode) {
@@ -238,6 +240,7 @@ public class GameSession : MonoBehaviour {
         TrainingStat = stat;
         TrainingResult = null;
         Resume();
+        GameAnalytics.ShowScreen("training");
         LoadingScreen.Load(TrainingScene, false);
     }
 
@@ -253,6 +256,7 @@ public class GameSession : MonoBehaviour {
     void StartMatchScene(bool keepSeed = false) {
         if (!keepSeed) Settings.seed = UnityEngine.Random.Range(1, int.MaxValue);
         Resume();
+        GameAnalytics.ShowScreen("loading_match");
         LoadingScreen.Load(MatchScene, true);
     }
 

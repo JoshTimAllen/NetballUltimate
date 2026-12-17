@@ -123,6 +123,7 @@ public class NetballGame : MonoBehaviour {
     IEnumerator StartOffline(GameSession session, MatchSettings settings, bool you, TeamDress red, TeamDress green) {
         var steps = BuildRoutine(settings, you, TeamSide.Red, you ? session.Economy.LineupSnapshots(session.Team) : null, null, red, green);
         while (steps.MoveNext()) yield return steps.Current;
+        gameObject.AddComponent<MatchAnalytics>().Setup(match, settings, you, TeamSide.Red);
         if (session.Practice) {
             match.Begin();   // the score at 0 and the ends as in the first quarter. The tool then sets the court up
             var practice = gameObject.AddComponent<PracticeTool>();
@@ -186,6 +187,7 @@ public class NetballGame : MonoBehaviour {
 
     // The same match from the line-up: same seed, so the same teams and players, with the score at 0
     void StartOver(MatchSettings settings) {
+        if (MatchAnalytics.Current != null) MatchAnalytics.Current.Left();
         matchSettings = settings;
         match.Configure(settings);
         match.Held = false;
@@ -212,6 +214,7 @@ public class NetballGame : MonoBehaviour {
 
     // The host went away, or the connection dropped. Say so, then go back to the menu.
     void OnDisconnected(string reason) {
+        MatchAnalytics.ExitBy = "disconnected";
         if (match != null) match.ShowRemoteNotice(reason.ToUpper(), new Color(1f, 0.35f, 0.35f));
         else if (lobby != null) lobby.Notice(reason.ToUpper());
         Invoke(nameof(LeaveMatch), 2.5f);
@@ -330,6 +333,7 @@ public class NetballGame : MonoBehaviour {
     void Build(MatchSettings settings, bool hasHumanSeat, TeamSide humanSide, AthleteSnapshot[] redLineup, AthleteSnapshot[] greenLineup, TeamDress redDress, TeamDress greenDress) {
         var steps = BuildRoutine(settings, hasHumanSeat, humanSide, redLineup, greenLineup, redDress, greenDress);
         while (steps.MoveNext()) { }
+        gameObject.AddComponent<MatchAnalytics>().Setup(match, settings, hasHumanSeat, humanSide);
     }
 
     // What building a match is made of, for the loading screen's bar: the court and the ball, 14 athletes, 2 umpires, 10

@@ -445,7 +445,9 @@ public class NetballHUD : MonoBehaviour {
 
     // What the match paid, shown on the results card. Empty when no person played (AI-only matches pay nothing)
     // Leaving an offline match from the results card: the interstitial plays first when one is due (AdService decides)
-    void BetweenMatches(System.Action then) {
+    void BetweenMatches(string choice, System.Action then) {
+        string blocked = session.Role != NetRole.Offline ? "online" : AdService.Instance == null ? "not_started" : AdService.Instance.Blocked(AdPlacement.BetweenMatches);
+        GameAnalytics.Log("results_exit", ("choice", choice), ("ad", blocked ?? "shown"));
         if (session.Role != NetRole.Offline || AdService.Instance == null) {
             then();
             return;
@@ -762,9 +764,9 @@ public class NetballHUD : MonoBehaviour {
         var stick = root.parent.Find("Variable Joystick");
         joystickObject = stick != null ? stick.gameObject : null;
         var rematch = ButtonAt(resultsCard.transform, "REMATCH Button");
-        rematch.onClick.AddListener(() => BetweenMatches(session.RestartMatch));
+        rematch.onClick.AddListener(() => BetweenMatches("rematch", session.RestartMatch));
         var resultsMenu = ButtonAt(resultsCard.transform, "MAIN MENU Button");
-        resultsMenu.onClick.AddListener(() => BetweenMatches(session.ReturnToMenu));
+        resultsMenu.onClick.AddListener(() => BetweenMatches("menu", session.ReturnToMenu));
         WatchAdButton = Optional<Button>(resultsCard.transform, "WATCH AD Button");
         if (WatchAdButton != null) WatchAdButton.gameObject.SetActive(false);
         var resultsLobby = Optional<Button>(resultsCard.transform, "LOBBY Button");
@@ -775,11 +777,11 @@ public class NetballHUD : MonoBehaviour {
         var resume = ButtonAt(pauseMenu.transform, "RESUME Button");
         resume.onClick.AddListener(() => session.Resume());
         var restart = ButtonAt(pauseMenu.transform, "RESTART MATCH Button");
-        restart.onClick.AddListener(() => session.RestartMatch());
+        restart.onClick.AddListener(() => { MatchAnalytics.ExitBy = "restart"; session.RestartMatch(); });
         var pauseLobby = Optional<Button>(pauseMenu.transform, "LOBBY Button");
-        if (pauseLobby != null) pauseLobby.onClick.AddListener(() => session.ReturnToLobby());
+        if (pauseLobby != null) pauseLobby.onClick.AddListener(() => { MatchAnalytics.ExitBy = "lobby"; session.ReturnToLobby(); });
         var pauseMenuButton = ButtonAt(pauseMenu.transform, "MAIN MENU Button");
-        pauseMenuButton.onClick.AddListener(() => session.ReturnToMenu());
+        pauseMenuButton.onClick.AddListener(() => { MatchAnalytics.ExitBy = "pause_menu"; session.ReturnToMenu(); });
 
         // CAMERA ZOOM, the same setting as in Settings: each press brings the top view closer, then back to normal
         var zoom = Optional<Button>(pauseMenu.transform, "Camera Zoom Button");

@@ -221,7 +221,13 @@ public class NetballTutorial : MonoBehaviour {
     //  STEPS
     // =========================================================
 
+    static Step reported = Step.None;   // a step that is shown again isn't reported again
+
     void Go(Step next) {
+        if (next != Step.None && next != reported) {
+            reported = next;
+            GameAnalytics.Log("tutorial_step", ("step", next.ToString()), ("step_number", (int)next));
+        }
         step = next;
         stepStarted = Time.unscaledTime;
         progressAt = stepStarted;
@@ -599,6 +605,7 @@ public class NetballTutorial : MonoBehaviour {
 
     // The last step is done
     void Finish() {
+        GameAnalytics.Log("tutorial_complete");
         session.EndTutorial();
         HideAll();
         step = Step.None;
@@ -716,6 +723,7 @@ public class NetballTutorial : MonoBehaviour {
 
     // The tutorial ends here. In the match, the match carries on as a normal one
     void Skip() {
+        GameAnalytics.Log("tutorial_exit", ("step", step.ToString()), ("step_number", (int)step));
         session.EndTutorial();
         HideAll();
         step = Step.None;

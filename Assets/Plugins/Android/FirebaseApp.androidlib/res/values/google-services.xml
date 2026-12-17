@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/firebase_database_url,@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id">
+  <string name="firebase_database_url" translatable="false">https://athletic-games-64959216.firebaseio.com</string>
+  <string name="gcm_defaultSenderId" translatable="false">105396794894</string>
+  <string name="google_storage_bucket" translatable="false">athletic-games-64959216.appspot.com</string>
+  <string name="project_id" translatable="false">athletic-games-64959216</string>
+  <string name="google_api_key" translatable="false">AIzaSyDcq93vkKOBXkhDy6EQzZnuhgTbtl5HbwU</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDcq93vkKOBXkhDy6EQzZnuhgTbtl5HbwU</string>
+  <string name="google_app_id" translatable="false">1:105396794894:android:a12944cb51fdabdc6bee5f</string>
+</resources>

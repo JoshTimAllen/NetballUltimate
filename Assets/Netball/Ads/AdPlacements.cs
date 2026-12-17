@@ -93,6 +93,7 @@ public class AdPlacementInfo {
 }
 
 public static class AdPlacements {
+    // The built-in pacing. Firebase Remote Config can change it (AdTuning)
     // Interstitials never show before this many completed matches, so a new player's first session is ad-free
     public const int InterstitialAfterMatches = 5;
     // ...and then after every this-many completed matches at most

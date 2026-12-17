@@ -186,7 +186,10 @@ public class MainMenu : MonoBehaviour {
     }
 
     void StartAds() {
-        AdConsent.Run(() => AdService.Ensure().Initialize());
+        AdConsent.Run(() => {
+            AdService.Ensure().Initialize();
+            FirebaseService.Begin();
+        });
     }
 
     // =========================================================
@@ -1435,6 +1438,7 @@ public class MainMenu : MonoBehaviour {
 
     // The game's score (0 to 1) becomes training points. A cancelled game (score below 0) uses no session.
     void FinishTraining(int athleteId, TrainableStat stat, float score) {
+        GameAnalytics.Log(score < 0f ? "training_exit" : "training_complete", ("stat", stat.ToString()), ("score", Mathf.Max(0f, score)));
         if (score < 0f) {
             rosterStatus.text = "TRAINING CANCELLED";
             RefreshRoster();
@@ -1717,6 +1721,7 @@ public class MainMenu : MonoBehaviour {
         switch (economy.BuyCosmetic(item.id, pay, System.DateTime.Now)) {
             case CosmeticResult.Bought:
                 EconomySave.Save(economy);
+                GameAnalytics.Log("shop_buy", ("item_id", item.id), ("item_name", item.name), ("paid_with", pay.ToString()));
                 shopStatus.text = "BOUGHT " + item.name + ". IT IS IN YOUR INVENTORY";
                 break;
             case CosmeticResult.NotEnough:
@@ -2681,6 +2686,7 @@ public class MainMenu : MonoBehaviour {
     }
 
     void SetPanel(RectTransform shown) {
+        GameAnalytics.ShowScreen("menu_" + shown.name);
         mainPanel.gameObject.SetActive(shown == mainPanel);
         settingsPanel.gameObject.SetActive(shown == settingsPanel);
         if (matchRulesPanel != null) matchRulesPanel.gameObject.SetActive(shown == matchRulesPanel);

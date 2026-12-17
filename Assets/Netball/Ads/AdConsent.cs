@@ -99,6 +99,25 @@ public static class AdConsent {
         }
     }
 
+    // Whether analytics may run. Where the GDPR applies, only once the player has allowed storage on their device (purpose 1
+    // of the consent form). No answer yet counts as no. Never for a player known to be a child
+    public static bool AnalyticsAllowed {
+        get {
+            if (Application.isEditor) return true;
+            var state = Current;
+            if (state.ChildDirected || state.UnderAgeOfConsent) return false;
+            try {
+                var status = ConsentInformation.ConsentStatus;
+                if (status == ConsentStatus.NotRequired) return true;
+                if (status != ConsentStatus.Obtained) return false;
+                if (GoogleMobileAds.Api.ApplicationPreferences.GetInt("IABTCF_gdprApplies") != 1) return true;
+                string purposes = GoogleMobileAds.Api.ApplicationPreferences.GetString("IABTCF_PurposeConsents");
+                return !string.IsNullOrEmpty(purposes) && purposes[0] == '1';
+            }
+            catch (Exception) { return false; }
+        }
+    }
+
     // Whether the PRIVACY button has to be shown in Settings (it does wherever a consent form was shown)
     public static bool PrivacyOptionsRequired {
         get {
@@ -108,8 +127,15 @@ public static class AdConsent {
     }
 
     public static void ShowPrivacyOptions() {
+        var main = SynchronizationContext.Current;
         ConsentForm.ShowPrivacyOptionsForm(error => {
-            if (error != null) Debug.Log("[Ads] Privacy options: " + error.Message);
+            // Back to Unity's thread, as in Run. The new answer applies to analytics straight away
+            Action after = () => {
+                if (error != null) Debug.Log("[Ads] Privacy options: " + error.Message);
+                FirebaseService.Begin();
+            };
+            if (main != null) main.Post(_ => after(), null);
+            else after();
         });
     }
 

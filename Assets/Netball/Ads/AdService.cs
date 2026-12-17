@@ -22,6 +22,8 @@ public class AdService : MonoBehaviour {
     public static AdService Instance { get; private set; }
 
     public bool Initialized { get; private set; }
+    // A full-screen ad is over the game
+    public static bool Showing { get; private set; }
     bool starting;
 
     // Fired when an ad opens and closes, so the game can mute audio and hold the clock
@@ -129,24 +131,33 @@ public class AdService : MonoBehaviour {
     // Whether this placement may show an ad now: switched on, consent done, under its caps, past its cooldown.
     // Screens hide their ad button when this is false
     public bool CanShow(AdPlacement placement) {
-        var info = AdPlacements.Get(placement);
-        if (info == null || !info.enabled || !info.HasUnit || !Initialized) return false;
-        if (info.perDay > 0 && CountToday(placement) >= info.perDay) return false;
-        if (info.format == AdFormat.Rewarded && RewardedToday() >= AdPlacements.RewardedPerDay) return false;
-        if (info.cooldownSeconds > 0 && SecondsSinceLast(placement) < info.cooldownSeconds) return false;
-        if (info.format == AdFormat.Interstitial && !InterstitialDue()) return false;
-        return IsReady(placement);
+        return Blocked(placement) == null;
     }
 
-    // The forced ad: never in a new player's first matches, at most every few matches, and never for a player who paid
-    static bool InterstitialDue() {
+    // Why this placement can't show an ad now, or null when it can. Analytics reports the reason
+    public string Blocked(AdPlacement placement) {
+        var info = AdPlacements.Get(placement);
+        if (info == null || !info.enabled || !info.HasUnit) return "off";
+        if (!Initialized) return "not_started";
+        if (info.format == AdFormat.Interstitial) {
+            string notDue = InterstitialNotDue();
+            if (notDue != null) return notDue;
+        }
+        if (info.perDay > 0 && CountToday(placement) >= info.perDay) return "daily_limit";
+        if (info.format == AdFormat.Rewarded && RewardedToday() >= AdPlacements.RewardedPerDay) return "daily_limit";
+        if (info.cooldownSeconds > 0 && SecondsSinceLast(placement) < info.cooldownSeconds) return "cooldown";
+        return IsReady(placement) ? null : "no_ad";
+    }
+
+    // The forced ad: never in a new player's first matches, at most every few matches (AdTuning), and never for a player who paid
+    static string InterstitialNotDue() {
         var session = GameSession.Instance;
-        if (session == null) return false;
+        if (session == null) return "not_started";
         var economy = session.Economy;
-        if (economy.HasPaid) return false;
+        if (economy.HasPaid) return "paid";
         int matches = economy.State.matches;
-        if (matches < AdPlacements.InterstitialAfterMatches) return false;
-        return matches - PlayerPrefs.GetInt(KeyLastInterstitialMatch, 0) >= AdPlacements.InterstitialEvery;
+        if (matches < AdTuning.AfterMatches) return "new_player";
+        return matches - PlayerPrefs.GetInt(KeyLastInterstitialMatch, 0) >= AdTuning.EveryMatches ? null : "too_soon";
     }
 
     // Plays the ad and reports how it ended. Give the reward only on Completed
@@ -176,6 +187,7 @@ public class AdService : MonoBehaviour {
             end(AdResult.Failed);
         };
         AudioListener.pause = true;
+        Showing = true;
         AdOpened?.Invoke();
         ad.Show(reward => earned = true);
     }
@@ -199,6 +211,7 @@ public class AdService : MonoBehaviour {
             end(AdResult.Failed);
         };
         AudioListener.pause = true;
+        Showing = true;
         AdOpened?.Invoke();
         ad.Show();
     }
@@ -206,6 +219,8 @@ public class AdService : MonoBehaviour {
     void Finish(AdPlacement placement, AdResult result, Action<AdResult> done) {
         if (result == AdResult.Completed) Count(placement);
         AudioListener.pause = false;
+        Showing = false;
+        GameAnalytics.Log("ad_result", ("placement", placement.ToString()), ("result", result.ToString()));
         AdClosed?.Invoke();
         Load(placement);
         AdsChanged?.Invoke();

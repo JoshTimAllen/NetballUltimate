@@ -1,0 +1,102 @@
+{
+  "project_info": {
+    "project_number": "105396794894",
+    "firebase_url": "https://athletic-games-64959216.firebaseio.com",
+    "project_id": "athletic-games-64959216",
+    "storage_bucket": "athletic-games-64959216.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:105396794894:android:ad5f0bf236fc412d6bee5f",
+        "android_client_info": {
+          "package_name": "com.JoshTimAllen.AthleticGames"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "105396794894-1cs6qsiqatqbtd4tlu91io11tb3as3tj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.JoshTimAllen.AthleticGames",
+            "certificate_hash": "0226c901c0714cb93c8d5fae3815d427fe448e6e"
+          }
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcq93vkKOBXkhDy6EQzZnuhgTbtl5HbwU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "105396794894-fkqerp4vp9907o53pfbmkpj0vsm8gnkn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:105396794894:android:ed6a6df705f0599d6bee5f",
+        "android_client_info": {
+          "package_name": "com.JoshTimAllen.AthleticGamess"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "105396794894-5la0g7pmdtp2u8f890tmhmnu319102hi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.JoshTimAllen.AthleticGamess",
+            "certificate_hash": "0226c901c0714cb93c8d5fae3815d427fe448e6e"
+          }
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcq93vkKOBXkhDy6EQzZnuhgTbtl5HbwU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "105396794894-fkqerp4vp9907o53pfbmkpj0vsm8gnkn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      },
+      "admob_app_id": "ca-app-pub-7557229104752753~2070538103"
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:105396794894:android:a12944cb51fdabdc6bee5f",
+        "android_client_info": {
+          "package_name": "com.JoshTimAllen.NetballUltimate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcq93vkKOBXkhDy6EQzZnuhgTbtl5HbwU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "105396794894-fkqerp4vp9907o53pfbmkpj0vsm8gnkn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
