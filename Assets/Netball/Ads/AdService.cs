@@ -26,6 +26,8 @@ public class AdService : MonoBehaviour {
     // A full-screen ad is over the game
     public static bool Showing { get; private set; }
     bool starting;
+    // When the last full-screen ad of any kind closed (Time.realtimeSinceStartup)
+    static float lastClosed = float.NegativeInfinity;
 
     // Fired when an ad opens and closes, so the game can mute audio and hold the clock
     public event Action AdOpened;
@@ -159,7 +161,12 @@ public class AdService : MonoBehaviour {
         var info = AdPlacements.Get(placement);
         if (info == null || !RemoteSettings.AdsOn || !info.enabled || !info.HasUnit) return "off";
         if (!Initialized) return "not_started";
-        if (info.format == AdFormat.Interstitial) {
+        if (placement == AdPlacement.Loading) {
+            if (Showing) return "showing";
+            if (GameSession.Instance != null && GameSession.Instance.Economy.HasPaid) return "paid";
+            if (Time.realtimeSinceStartup - lastClosed < RemoteSettings.LoadingGap) return "cooldown";
+        }
+        else if (info.format == AdFormat.Interstitial) {
             string notDue = InterstitialNotDue();
             if (notDue != null) return notDue;
         }
@@ -222,7 +229,7 @@ public class AdService : MonoBehaviour {
             if (finished) return;
             finished = true;
             ad.Destroy();
-            if (result == AdResult.Completed && GameSession.Instance != null) {
+            if (placement == AdPlacement.BetweenMatches && result == AdResult.Completed && GameSession.Instance != null) {
                 PlayerPrefs.SetInt(KeyLastInterstitialMatch, GameSession.Instance.Economy.State.matches);
                 PlayerPrefs.SetInt(KeyDrillsSince, 0);
             }
@@ -242,6 +249,7 @@ public class AdService : MonoBehaviour {
 
     void Finish(AdPlacement placement, AdResult result, Action<AdResult> done) {
         if (result == AdResult.Completed) Count(placement);
+        if (result != AdResult.Failed) lastClosed = Time.realtimeSinceStartup;
         AudioListener.pause = false;
         Showing = false;
         GameAnalytics.Log("ad_result", ("placement", placement.ToString()), ("result", result.ToString()));
@@ -258,6 +266,12 @@ public class AdService : MonoBehaviour {
             return;
         }
         Show(AdPlacement.BetweenMatches, _ => then?.Invoke());
+    }
+
+    // The ad on the loading screen and on QUIT: plays it if one is ready, then carries on either way
+    public static void WhileLoading(Action then) {
+        if (Instance == null || !Instance.CanShow(AdPlacement.Loading)) then?.Invoke();
+        else Instance.Show(AdPlacement.Loading, _ => then?.Invoke());
     }
 
     // Leaving training's result card: the same interstitial, with the same pacing. Only from the result card, never from LEAVE

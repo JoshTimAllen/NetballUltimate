@@ -97,6 +97,11 @@ public class LoadingScreen : MonoBehaviour {
         // A frame to draw the screen before the load starts
         yield return null;
 
+        // The ad goes over this screen. Going to the menu it waits until the scene being left is gone, so a Wi-Fi match's
+        // other player isn't held up; going anywhere else it plays first, so the match doesn't start behind it
+        bool toMenu = scene == GameSession.MenuScene;
+        if (!toMenu) yield return Ad();
+
         var load = SceneManager.LoadSceneAsync(scene);
         load.allowSceneActivation = false;
         float sceneEnd = buildsMatch ? SceneShare : 0.95f;
@@ -120,6 +125,8 @@ public class LoadingScreen : MonoBehaviour {
             if (!sceneReady) Debug.LogWarning("[Loading] the match scene didn't report it was ready, showing it anyway");
         }
 
+        if (toMenu) yield return Ad();
+
         status.text = "READY";
         target = 1f;
         while (shown < 1f) yield return null;
@@ -133,6 +140,15 @@ public class LoadingScreen : MonoBehaviour {
         gameObject.SetActive(false);
         GameAnalytics.Log("loading_done", ("scene", scene), ("seconds", Time.realtimeSinceStartup - started));
         Debug.Log("[Loading] " + scene + " loaded in " + (Time.realtimeSinceStartup - started).ToString("F2") + " s");
+    }
+
+    // Plays the loading ad if one is ready, and waits until it closes
+    IEnumerator Ad() {
+        bool done = false;
+        group.blocksRaycasts = false;   // the editor's stand-in ad is drawn by Unity and needs its taps
+        AdService.WhileLoading(() => done = true);
+        while (!done) yield return null;
+        group.blocksRaycasts = true;
     }
 
     // The bar follows the work at a steady speed, so it never jumps and only reads 100% once target is 1

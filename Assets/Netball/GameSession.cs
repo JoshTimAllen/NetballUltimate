@@ -308,7 +308,7 @@ public class GameSession : MonoBehaviour {
     }
 
     public void Quit() {
-        Application.Quit();
+        AdService.WhileLoading(Application.Quit);
     }
 
     // =========================================================

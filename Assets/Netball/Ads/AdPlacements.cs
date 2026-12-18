@@ -5,7 +5,8 @@
 // its own eCPM floor.
 //
 // Rewarded ads sit where a player has just earned something or just run out of something, and the player chooses them.
-// The one interstitial sits after a score: offline matches and finished training, with guards (AdService.CanShow and InterstitialEvery).
+// Two interstitials: one after a score (offline matches and finished training, with guards: AdService.CanShow and InterstitialEvery),
+// and one on the loading screen and when quitting (Josh's choice, Dec 18 2026; see Docs/Ads.md for the store policy risk).
 
 public enum AdFormat { Rewarded, Interstitial, Banner }
 
@@ -17,6 +18,7 @@ public enum AdPlacement {
     ShopDiscount,          // not used: a discount is worth little while coins go on dice first. OFF
     BetweenMatches,        // interstitial leaving the results card (offline matches) or training's result card
     MenuBanner,            // banner: not used, the menus are full-screen art. OFF
+    Loading,               // interstitial on the loading screen (play, practice, training, back to the menu) and on QUIT
     CoinsForAd,            // coin ads panel (the + by the coins): coins for an ad, a few times a day (EconomyService.CoinAd)
 }
 
@@ -29,6 +31,7 @@ public static class AdUnits {
     public const string FreeRerollAndroid = "ca-app-pub-7557229104752753/2064735487";        // Rewarded: free_reroll
     public const string DailyGiftAndroid = "ca-app-pub-7557229104752753/3902888771";         // Rewarded: daily_gift
     public const string BetweenMatchesAndroid = "ca-app-pub-7557229104752753/6916064921";    // Interstitial: between_matches
+    public const string LoadingAndroid = "";                                                 // Interstitial: loading. Empty: uses between_matches
     public const string CoinsForAdAndroid = "ca-app-pub-7557229104752753/8233657621";        // Rewarded: coins_for_ad
 
     public const string MatchDoubleIos = "ca-app-pub-7557229104752753/7794032320";      // Rewarded: match_double
@@ -36,6 +39,7 @@ public static class AdUnits {
     public const string FreeRerollIos = "ca-app-pub-7557229104752753/5157802689";        // Rewarded: free_reroll
     public const string DailyGiftIos = "ca-app-pub-7557229104752753/2778730558";         // Rewarded: daily_gift
     public const string BetweenMatchesIos = "ca-app-pub-7557229104752753/1026985985";    // Interstitial: between_matches
+    public const string LoadingIos = "";                                                // Interstitial: loading. Empty: uses between_matches
     public const string CoinsForAdIos = "ca-app-pub-7557229104752753/1927481603";          // Rewarded: coins_for_ad
 
     // Google's published test units
@@ -67,6 +71,10 @@ public static class AdUnits {
             case AdPlacement.FreeDiceReroll: live = ios ? FreeRerollIos : FreeRerollAndroid; break;
             case AdPlacement.DailyBonus: live = ios ? DailyGiftIos : DailyGiftAndroid; break;
             case AdPlacement.BetweenMatches: live = ios ? BetweenMatchesIos : BetweenMatchesAndroid; break;
+            case AdPlacement.Loading:
+                live = ios ? LoadingIos : LoadingAndroid;
+                if (live == "") live = ios ? BetweenMatchesIos : BetweenMatchesAndroid;
+                break;
             case AdPlacement.CoinsForAd: live = ios ? CoinsForAdIos : CoinsForAdAndroid; break;
         }
         string test = format == AdFormat.Interstitial
@@ -98,6 +106,8 @@ public static class AdPlacements {
     public const int InterstitialAfterMatches = 5;
     // ...and then after every this-many completed matches at most
     public const int InterstitialEvery = 2;
+    // The loading ad waits this long after any other full-screen ad, so two never play back to back
+    public const int LoadingGapSeconds = 5;
 
     public static readonly AdPlacementInfo[] All = {
         new AdPlacementInfo {
@@ -134,6 +144,12 @@ public static class AdPlacements {
             placement = AdPlacement.BetweenMatches, format = AdFormat.Interstitial, enabled = true,
             perDay = 6, cooldownSeconds = 300,
             where = "Play scene > Results Card, after REMATCH or MAIN MENU is pressed, offline only; Training scene > result card",
+            reward = "",
+        },
+        new AdPlacementInfo {
+            placement = AdPlacement.Loading, format = AdFormat.Interstitial, enabled = true,
+            perDay = 0, cooldownSeconds = 0,
+            where = "Loading Screen, on every scene change; Menu > QUIT",
             reward = "",
         },
         new AdPlacementInfo {

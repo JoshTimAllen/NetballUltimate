@@ -22,6 +22,8 @@ public static class RemoteSettings {
     // The results-card ad's pacing: matches between ads, and matches before a new player's first one
     public static int EveryMatches { get; private set; } = AdPlacements.InterstitialEvery;
     public static int AfterMatches { get; private set; } = AdPlacements.InterstitialAfterMatches;
+    // Seconds the loading ad waits after any other full-screen ad
+    public static int LoadingGap { get; private set; } = AdPlacements.LoadingGapSeconds;
     // Switches every ad off
     public static bool AdsOn { get; private set; } = true;
 
@@ -32,6 +34,7 @@ public static class RemoteSettings {
         // ----- Ads: on or off -----
         Switch("netball_ads_on", v => AdsOn = v);
         Switch("netball_results_ad_on", v => AdPlacements.Get(AdPlacement.BetweenMatches).enabled = v);
+        Switch("netball_loading_ad_on", v => AdPlacements.Get(AdPlacement.Loading).enabled = v);
         Switch("netball_ad_match_double_on", v => AdPlacements.Get(AdPlacement.MatchDouble).enabled = v);
         Switch("netball_ad_training_on", v => AdPlacements.Get(AdPlacement.FreeTrainingSession).enabled = v);
         Switch("netball_ad_reroll_on", v => AdPlacements.Get(AdPlacement.FreeDiceReroll).enabled = v);
@@ -43,6 +46,7 @@ public static class RemoteSettings {
         Now("netball_results_ad_after", AdPlacements.InterstitialAfterMatches, 3, 100, v => AfterMatches = v);
         Now("netball_results_ad_gap_seconds", 300, 120, 86400, v => AdPlacements.Get(AdPlacement.BetweenMatches).cooldownSeconds = v);
         Now("netball_results_ad_per_day", 6, 1, 12, v => AdPlacements.Get(AdPlacement.BetweenMatches).perDay = v);
+        Now("netball_loading_ad_gap_seconds", AdPlacements.LoadingGapSeconds, 0, 3600, v => LoadingGap = v);
 
         // ----- What ads pay -----
         AtStart("netball_ad_coins_reward", EconomyTuning.AdCoins, 50, 5000, v => EconomyTuning.AdCoins = v);
