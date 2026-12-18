@@ -34,6 +34,7 @@ public class NetballHandIK : MonoBehaviour {
 
     NetballPlayer owner;
     Animator animator;
+    NetballFootIK feet;   // the footwork moves the body, and the hands with it
     float weight;
 
     // Where the ball was at the end of last frame, and the right hand's IK goal then. OnAnimatorIK runs before the ball is
@@ -61,6 +62,14 @@ public class NetballHandIK : MonoBehaviour {
     public void Setup(NetballPlayer player) {
         owner = player;
         animator = GetComponent<Animator>();
+        feet = GetComponent<NetballFootIK>();
+        if (feet == null) return;
+        feet.Planted = () => {
+            var ball = player.Match != null ? player.Match.Ball : null;
+            if (ball == null || ball.Holder != player || ball.CurrentState != NetballBall.State.Held) return false;
+            return player.InStep || !player.Moving && player.Velocity.sqrMagnitude < 0.25f;
+        };
+        feet.Free = () => player.Leaping || player.IsBlocking || player.Moving && !player.InStep;
     }
 
     // Opens a hand by amount: each finger joint turns towards carrying on in the line of the bone before it (the model's rest
@@ -102,6 +111,7 @@ public class NetballHandIK : MonoBehaviour {
 
     void OnAnimatorIK(int layerIndex) {
         if (owner == null || animator == null) return;
+        if (feet != null) feet.Solve();
         BallHand();
         ArmsPose();
     }
@@ -111,6 +121,7 @@ public class NetballHandIK : MonoBehaviour {
         weight = Mathf.MoveTowards(weight, OnBall() ? 1f : 0f, blendSpeed * Time.deltaTime);
 
         Vector3 rightGoal = animator.GetIKPosition(AvatarIKGoal.RightHand);
+        if (feet != null) rightGoal = feet.Carry(rightGoal);
         Vector3 ball = haveLast ? lastBall + (rightGoal - lastRightGoal) : owner.HandPoint();
         lastRightGoal = rightGoal;
 

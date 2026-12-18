@@ -78,8 +78,11 @@ public class MatchSettings {
     public GameSettings game = new GameSettings();   // the game settings this match is played with
     public int seed = 1;                  // the match's random seed, so a match can be replayed or synced later
 
+    // How good the bots are on EASY, NORMAL and HARD. Firebase Remote Config can change it (see RemoteSettings)
+    public static readonly float[] BotSkill = { 0.2f, 0.5f, 0.85f };
+
     public float Difficulty {
-        get { return difficultyLevel <= 0 ? 0.2f : difficultyLevel == 1 ? 0.5f : 0.85f; }
+        get { return BotSkill[Mathf.Clamp(difficultyLevel, 0, BotSkill.Length - 1)]; }
     }
 
     public float QuarterSeconds {

@@ -119,6 +119,8 @@ public class NetballMatch : MonoBehaviour {
 
     // One-off call-outs for the HUD (text, colour)
     public event Action<string, Color> Flash;
+    // A free pass was given away: who by, and the rule's call-out. Only where the match is refereed (offline, or the host)
+    public event Action<NetballPlayer, string> FreePassGiven;
     // Sound effects: whistles, goals, violations, full time, and the ball's passes, shots and catches
     public event Action<NetballSfx> Sfx;
     // An AI player has chosen to shoot: the shooter, and the goal. The camera shows the shot while it is set up
@@ -959,8 +961,10 @@ public class NetballMatch : MonoBehaviour {
             return;
         }
 
-        // Footwork: a player in possession can pivot on the spot they stopped at, but not step on from it
-        if (holder != null && Rule(MatchRule.Footwork) && ball.AnchorLocked && NetballRules.Flat(holder.Position, ball.HoldAnchor) > PivotRadius) {
+        // Footwork: a player in possession gets one turn or step. Once their foot is down again they may not move until the ball
+        // has gone, and they may never step on from the spot they stopped at
+        if (holder != null && Rule(MatchRule.Footwork) && ball.AnchorLocked && !ball.ThrowPending
+            && (holder.OneStep.Again || NetballRules.Flat(holder.Position, ball.HoldAnchor) > PivotRadius)) {
             FreePass(holder, ball.HoldAnchor, "STEPPED WITH THE BALL");
             return;
         }
@@ -1064,6 +1068,7 @@ public class NetballMatch : MonoBehaviour {
         spot = NetballRules.ClampToCourt(spot);
         NetballPlayer taker = NearestAllowed(other, spot);
 
+        FreePassGiven?.Invoke(infringer, why);
         RaiseSfx(NetballSfx.Violation);
         Announce(why + " - FREE PASS TO " + TeamName(other), new Color(1f, 0.35f, 0.35f));
         StartRestart(taker, spot, RestartKind.FreePass, TeamName(other) + "'S BALL - FREE PASS", FreePassCountdown);

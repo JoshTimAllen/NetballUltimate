@@ -18,7 +18,7 @@ public static class EconomySimulation {
         public string name;
         public int matchesPerPlayDay;
         public int playDaysPerWeek;
-        public double adRate;          // chance of watching the ad after each match (the daily limit still applies)
+        public double adRate;          // chance of watching the ad after each match
         public string packEachSeason;  // a store product bought at the start of each season, or null
         public bool buysExtras;        // buys extra training sessions when it has coins to spare
     }
@@ -182,8 +182,8 @@ public static class EconomySimulation {
                 for (int m = 0; m < archetype.matchesPerPlayDay; m++) {
                     MatchPayout payout = economy.SettleMatch(RandomMatch(rng), now);
                     line.matches++;
-                    line.earned += payout.credited;
-                    if (rng.NextDouble() < archetype.adRate && economy.CanDoubleLastMatch(now)) {
+                    line.earned += payout.total;
+                    if (rng.NextDouble() < archetype.adRate && economy.CanDoubleLastMatch) {
                         int ad = economy.DoubleLastMatch(now);
                         line.earned += ad;
                         line.adCoins += ad;

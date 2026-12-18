@@ -131,6 +131,7 @@ public class LoadingScreen : MonoBehaviour {
         }
         visible = false;
         gameObject.SetActive(false);
+        GameAnalytics.Log("loading_done", ("scene", scene), ("seconds", Time.realtimeSinceStartup - started));
         Debug.Log("[Loading] " + scene + " loaded in " + (Time.realtimeSinceStartup - started).ToString("F2") + " s");
     }
 

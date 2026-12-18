@@ -202,27 +202,37 @@ public class MainMenu : MonoBehaviour {
         var economy = session.Economy;
         var ads = AdService.Instance;
         System.DateTime now = System.DateTime.Now;
-        ShowAdButton(dailyGiftButton, ads != null && economy.CanDailyGift(now) && ads.CanShow(AdPlacement.DailyBonus),
-            "FREE GIFT  +" + EconomyTuning.AdGiftCoins.ToString("N0") + " COINS  (AD)");
+        ShowAdButton(dailyGiftButton, ads != null && ads.CanShow(AdPlacement.DailyBonus),
+            AdPlacement.DailyBonus, "FREE GIFT  +" + EconomyTuning.AdGiftCoins.ToString("N0") + " COINS  (AD)");
         ShowAdButton(adSessionButton, ads != null && economy.CanAdSession(now) && ads.CanShow(AdPlacement.FreeTrainingSession),
-            "FREE SESSION  (WATCH AD)");
-        ShowAdButton(adRerollButton, ads != null && economy.CanAdReroll(now) && ads.CanShow(AdPlacement.FreeDiceReroll),
-            "FREE REROLL  (WATCH AD)");
+            AdPlacement.FreeTrainingSession, "FREE SESSION  (WATCH AD)");
+        ShowAdButton(adRerollButton, ads != null && economy.CanAdReroll() && ads.CanShow(AdPlacement.FreeDiceReroll),
+            AdPlacement.FreeDiceReroll, "FREE REROLL  (WATCH AD)");
         if (privacyButton != null) privacyButton.gameObject.SetActive(AdConsent.PrivacyOptionsRequired);
         RefreshCoinAds();
     }
 
-    static void ShowAdButton(Button button, bool show, string label) {
+    // An offer is reported the first time its button is really on screen, once per visit to the menu
+    readonly System.Collections.Generic.HashSet<AdPlacement> offered = new System.Collections.Generic.HashSet<AdPlacement>();
+
+    void ReportOffer(AdPlacement placement) {
+        if (offered.Add(placement)) GameAnalytics.Log("ad_offer", ("placement", placement.ToString()));
+    }
+
+    void ShowAdButton(Button button, bool show, AdPlacement placement, string label) {
         if (button == null) return;
         if (button.gameObject.activeSelf != show) button.gameObject.SetActive(show);
+        if (show && button.gameObject.activeInHierarchy) ReportOffer(placement);
         if (show) SetLabel(button, label);
     }
 
     void WatchDailyGift() {
         AdService.Ensure().Show(AdPlacement.DailyBonus, result => {
             if (result != AdResult.Completed) return;
+            int coinsBefore = session.Economy.State.coins, gemsBefore = session.Economy.State.gems;
             int coins = session.Economy.DailyGift(System.DateTime.Now);
             EconomySave.Save(session.Economy);
+            GameAnalytics.Money("ad_gift", coinsBefore, gemsBefore);
             if (coins > 0) {
                 Debug.Log("[Ads] Daily gift +" + coins);
                 coinAdsMessage = "+" + coins.ToString("N0") + " COINS ADDED";
@@ -233,8 +243,8 @@ public class MainMenu : MonoBehaviour {
 
     // =========================================================
     //  COIN ADS
-    //  The + beside the coins opens a panel with two rewarded ads: the daily gift and coins for an ad (a few a day). Each
-    //  button works only while its ad is loaded and allowed; the note under it says what is left. Designed in
+    //  The + beside the coins opens a panel with two rewarded ads: the free gift and coins for an ad, as many
+    //  times as the player likes. Each button works only while its ad is loaded. Designed in
     //  Design/UI/CoinAds.html (the + in CoinPlus.html).
     // =========================================================
 
@@ -260,38 +270,45 @@ public class MainMenu : MonoBehaviour {
     void OpenCoinAds() {
         if (coinAdsPanel == null) return;
         coinAdsMessage = "";
+        if (!coinAdsPanel.gameObject.activeSelf) screenUnderCoinAds = GameAnalytics.Screen;
         coinAdsPanel.gameObject.SetActive(true);
+        GameAnalytics.ShowScreen("menu_coin_ads");
         coinAdsPanel.SetAsLastSibling();
         RefreshCoinAds();
     }
 
+    string screenUnderCoinAds = "menu_main";
+
     void CloseCoinAds() {
-        if (coinAdsPanel != null) coinAdsPanel.gameObject.SetActive(false);
+        if (coinAdsPanel == null) return;
+        if (coinAdsPanel.gameObject.activeSelf) GameAnalytics.ShowScreen(screenUnderCoinAds);
+        coinAdsPanel.gameObject.SetActive(false);
     }
 
     void RefreshCoinAds() {
         if (coinAdsPanel == null || !coinAdsPanel.gameObject.activeSelf || session == null || session.Economy == null) return;
-        var economy = session.Economy;
         var ads = AdService.Instance;
-        System.DateTime now = System.DateTime.Now;
 
-        bool giftDue = economy.CanDailyGift(now);
-        bool giftReady = giftDue && ads != null && ads.CanShow(AdPlacement.DailyBonus);
+        // An ad switched off from Firebase reads as not available, not as loading
+        bool giftOff = !RemoteSettings.AdsOn || !AdPlacements.Get(AdPlacement.DailyBonus).enabled;
+        bool watchOff = !RemoteSettings.AdsOn || !AdPlacements.Get(AdPlacement.CoinsForAd).enabled;
+        bool giftReady = !giftOff && ads != null && ads.CanShow(AdPlacement.DailyBonus);
         SetText(coinAdsGiftAmount, "+" + EconomyTuning.AdGiftCoins.ToString("N0"));
-        SetText(coinAdsGiftNote, giftDue ? "ONCE A DAY" : "TAKEN - BACK TOMORROW");
-        SetCoinAdButton(coinAdsGiftButton, giftReady, giftDue ? (giftReady ? "WATCH AD" : "LOADING") : "DONE");
+        SetText(coinAdsGiftNote, giftOff ? "NOT AVAILABLE NOW" : "ANY TIME");
+        SetCoinAdButton(coinAdsGiftButton, giftReady, giftOff ? "OFF" : giftReady ? "WATCH AD" : "LOADING");
 
-        int left = economy.CoinAdsLeftToday(now);
-        bool watchReady = left > 0 && ads != null && ads.CanShow(AdPlacement.CoinsForAd);
+        if (giftReady) ReportOffer(AdPlacement.DailyBonus);
+        bool watchReady = !watchOff && ads != null && ads.CanShow(AdPlacement.CoinsForAd);
         SetText(coinAdsWatchAmount, "+" + EconomyTuning.AdCoins.ToString("N0"));
-        SetText(coinAdsWatchNote, left + " OF " + EconomyTuning.AdCoinsPerDay + " LEFT TODAY");
-        SetCoinAdButton(coinAdsWatchButton, watchReady, left > 0 ? (watchReady ? "WATCH AD" : "LOADING") : "DONE");
+        if (watchReady) ReportOffer(AdPlacement.CoinsForAd);
+        SetText(coinAdsWatchNote, watchOff ? "NOT AVAILABLE NOW" : "ANY TIME");
+        SetCoinAdButton(coinAdsWatchButton, watchReady, watchOff ? "OFF" : watchReady ? "WATCH AD" : "LOADING");
 
         string status = coinAdsMessage;
         if (status.Length == 0) {
-            status = (giftDue && !giftReady) || (left > 0 && !watchReady)
+            status = (!giftOff && !giftReady) || (!watchOff && !watchReady)
                 ? "ADS ARE LOADING.\nCHECK YOUR CONNECTION IF THIS STAYS."
-                : "AD COINS ARE ON TOP OF\nTHE DAILY MATCH LIMIT";
+                : "WATCH AS MANY\nAS YOU LIKE";
         }
         SetText(coinAdsStatus, status);
     }
@@ -305,8 +322,10 @@ public class MainMenu : MonoBehaviour {
     void WatchCoinAd() {
         AdService.Ensure().Show(AdPlacement.CoinsForAd, result => {
             if (result != AdResult.Completed) return;
+            int coinsBefore = session.Economy.State.coins, gemsBefore = session.Economy.State.gems;
             int coins = session.Economy.CoinAd(System.DateTime.Now);
             EconomySave.Save(session.Economy);
+            GameAnalytics.Money("ad_coins", coinsBefore, gemsBefore);
             if (coins > 0) coinAdsMessage = "+" + coins.ToString("N0") + " COINS ADDED";
             RefreshAdButtons();
         });
@@ -368,6 +387,8 @@ public class MainMenu : MonoBehaviour {
         PlayerPrefs.SetInt(KeyTeamConfirmed, 1);
         PlayerPrefs.Save();
         EconomySave.Save(session.Economy);
+        var identity = session.Economy.State.identity;
+        GameAnalytics.Log("team_confirmed", ("country", identity.IsCountry ? identity.country : "custom"), ("gender", session.Team.ToString()));
         confirmingTeam = false;
         confirmTeamButton.gameObject.SetActive(false);
         if (teamBackButton != null) teamBackButton.gameObject.SetActive(true);
@@ -1254,6 +1275,7 @@ public class MainMenu : MonoBehaviour {
         }
         int have = economy.State.coins;
         if (have < price) {
+            GameAnalytics.CantAfford("athlete", PayWith.Coins);
             createStatus.text = "NOT ENOUGH COINS";
             return;
         }
@@ -1264,6 +1286,7 @@ public class MainMenu : MonoBehaviour {
 
     void DoCreateAthlete() {
         var economy = session.Economy;
+        int coinsBefore = session.Economy.State.coins, gemsBefore = session.Economy.State.gems;
         Athlete created;
         string first = createFirstName != null ? createFirstName.text : "";
         string last = createLastName != null ? createLastName.text : "";
@@ -1279,6 +1302,9 @@ public class MainMenu : MonoBehaviour {
                 rosterView = (TeamGender)created.body;
                 session.TeamView = rosterView;
             }
+            GameAnalytics.Log("athlete_created", ("position", PositionNames[draftPosition]), ("athletes", economy.State.athletes.Count));
+            GameAnalytics.Money("athlete", coinsBefore, gemsBefore);
+            GameAnalytics.DescribePlayer();
             ShowRosterFromCreate();
             FocusAthlete(created.id);
             rosterStatus.text = created.name + " IS IN THE " + PositionNames[draftPosition] + " SLOT";
@@ -1315,8 +1341,13 @@ public class MainMenu : MonoBehaviour {
     void DoLock(BodyStat stat, PayWith pay) {
         var economy = session.Economy;
         bool locking = !economy.State.draftRoll.Locked(stat);
+        int coinsBefore = session.Economy.State.coins, gemsBefore = session.Economy.State.gems;
         LockResult result = economy.SetDraftLock(stat, locking, pay, diceRandom, System.DateTime.Now);
-        if (result == LockResult.NotEnough) createStatus.text = "NOT ENOUGH " + (pay == PayWith.Coins ? "COINS" : "GEMS");
+        GameAnalytics.Money("stat_lock", coinsBefore, gemsBefore);
+        if (result == LockResult.NotEnough) {
+            GameAnalytics.CantAfford("stat_lock", pay);
+            createStatus.text = "NOT ENOUGH " + (pay == PayWith.Coins ? "COINS" : "GEMS");
+        }
         else if (result == LockResult.Locked || result == LockResult.Unlocked) {
             EconomySave.Save(economy);
             createStatus.text = (stat == BodyStat.Height ? "HEIGHT " : "REACH ") + (locking ? "LOCKED" : "UNLOCKED");
@@ -1336,12 +1367,17 @@ public class MainMenu : MonoBehaviour {
     }
 
     void DoReroll() {
+        int coinsBefore = session.Economy.State.coins, gemsBefore = session.Economy.State.gems;
         RollResult result = session.Economy.RerollDraft(diceRandom, System.DateTime.Now);
         if (result == RollResult.Rolled) {
             EconomySave.Save(session.Economy);
+            GameAnalytics.Money("reroll", coinsBefore, gemsBefore);
             createStatus.text = "REROLLED. ONLY UNLOCKED STATS CHANGE";
         }
-        else if (result == RollResult.NotEnough) createStatus.text = "NOT ENOUGH COINS";
+        else if (result == RollResult.NotEnough) {
+            GameAnalytics.CantAfford("reroll", PayWith.Coins);
+            createStatus.text = "NOT ENOUGH COINS";
+        }
         else if (result == RollResult.AllLocked) createStatus.text = "UNLOCK A STAT TO REROLL";
         RefreshCreate();
     }
@@ -1366,16 +1402,20 @@ public class MainMenu : MonoBehaviour {
     void DoLevel(TrainableStat stat, PayWith pay) {
         Athlete a = SelectedAthlete();
         if (a == null) return;
+        int coinsBefore = session.Economy.State.coins, gemsBefore = session.Economy.State.gems;
         TrainingResult result = session.Economy.BuyTrainingLevel(a.id, stat, pay, System.DateTime.Now);
         switch (result) {
             case TrainingResult.Bought:
                 EconomySave.Save(session.Economy);
+                GameAnalytics.Money("training_level", coinsBefore, gemsBefore);
+                GameAnalytics.Log("stat_level_up", ("stat", stat.ToString()), ("level", session.Economy.LevelOf(a, stat)));
                 rosterStatus.text = Training.Names[(int)stat] + " IS NOW LEVEL " + session.Economy.LevelOf(a, stat);
                 break;
             case TrainingResult.NotReady:
                 rosterStatus.text = "NEEDS MORE TRAINING POINTS FIRST";
                 break;
             case TrainingResult.NotEnough:
+                GameAnalytics.CantAfford("training_level", pay);
                 rosterStatus.text = pay == PayWith.Coins ? "NOT ENOUGH COINS" : "NOT ENOUGH GEMS";
                 break;
             case TrainingResult.MaxLevel:
@@ -1400,13 +1440,18 @@ public class MainMenu : MonoBehaviour {
     }
 
     void DoExtra(PayWith pay) {
+        int coinsBefore = session.Economy.State.coins, gemsBefore = session.Economy.State.gems;
         ExtraSessionResult result = session.Economy.BuyExtraSession(pay, System.DateTime.Now);
         if (result == ExtraSessionResult.Bought) {
             EconomySave.Save(session.Economy);
+            GameAnalytics.Money("extra_session", coinsBefore, gemsBefore);
             rosterStatus.text = "AN EXTRA TRAINING SESSION IS READY";
         }
         else if (result == ExtraSessionResult.MaxExtras) rosterStatus.text = "NO MORE EXTRA SESSIONS TODAY";
-        else rosterStatus.text = pay == PayWith.Coins ? "NOT ENOUGH COINS" : "NOT ENOUGH GEMS";
+        else {
+            GameAnalytics.CantAfford("extra_session", pay);
+            rosterStatus.text = pay == PayWith.Coins ? "NOT ENOUGH COINS" : "NOT ENOUGH GEMS";
+        }
         RefreshRoster();
     }
 
@@ -1428,6 +1473,7 @@ public class MainMenu : MonoBehaviour {
             return;
         }
         if (session.Economy.SessionsLeft(System.DateTime.Now) <= 0) {
+            GameAnalytics.Log("out_of_sessions");
             rosterStatus.text = "NO TRAINING SESSIONS LEFT TODAY";
             return;
         }
@@ -1438,7 +1484,8 @@ public class MainMenu : MonoBehaviour {
 
     // The game's score (0 to 1) becomes training points. A cancelled game (score below 0) uses no session.
     void FinishTraining(int athleteId, TrainableStat stat, float score) {
-        GameAnalytics.Log(score < 0f ? "training_exit" : "training_complete", ("stat", stat.ToString()), ("score", Mathf.Max(0f, score)));
+        GameAnalytics.Log(score < 0f ? "training_exit" : "training_complete", ("stat", stat.ToString()), ("score", Mathf.Max(0f, score)),
+            ("drill", session.TrainingDrill), ("moved_again", session.TrainingMovedAgain));
         if (score < 0f) {
             rosterStatus.text = "TRAINING CANCELLED";
             RefreshRoster();
@@ -1704,6 +1751,7 @@ public class MainMenu : MonoBehaviour {
         int cost = gems ? EconomyService.GemPriceOfItem(item) : item.coins;
         int have = gems ? state.gems : state.coins;
         if (have < cost) {
+            GameAnalytics.CantAfford(item.name, pay);
             shopStatus.text = gems ? "NOT ENOUGH GEMS" : "NOT ENOUGH COINS";
             return;
         }
@@ -1718,9 +1766,11 @@ public class MainMenu : MonoBehaviour {
 
     void BuyShopItem(ItemDef item, PayWith pay) {
         var economy = session.Economy;
+        int coinsBefore = session.Economy.State.coins, gemsBefore = session.Economy.State.gems;
         switch (economy.BuyCosmetic(item.id, pay, System.DateTime.Now)) {
             case CosmeticResult.Bought:
                 EconomySave.Save(economy);
+                GameAnalytics.Money(item.name, coinsBefore, gemsBefore);
                 GameAnalytics.Log("shop_buy", ("item_id", item.id), ("item_name", item.name), ("paid_with", pay.ToString()));
                 shopStatus.text = "BOUGHT " + item.name + ". IT IS IN YOUR INVENTORY";
                 break;
@@ -2406,9 +2456,11 @@ public class MainMenu : MonoBehaviour {
         ItemInstance inst;
         ItemDef def = SelectedItemDef(out inst);
         if (def == null) return;
+        int coinsBefore = session.Economy.State.coins, gemsBefore = session.Economy.State.gems;
         int coins;
         if (economy.SellItem(inst.uid, System.DateTime.Now, out coins) == ItemResult.Done) {
             EconomySave.Save(economy);
+            GameAnalytics.Money("sell_item", coinsBefore, gemsBefore);
             invStatus.text = "SOLD " + def.name + " FOR " + coins.ToString("N0") + " COINS";
         }
         else invStatus.text = "TAKE IT OFF FIRST";
@@ -2441,13 +2493,17 @@ public class MainMenu : MonoBehaviour {
         ItemDef def = null;
         if (inst != null) ItemCatalog.TryFind(inst.itemId, out def);
         if (def == null) return;
+        int coinsBefore = session.Economy.State.coins, gemsBefore = session.Economy.State.gems;
         switch (economy.UpgradeItem(uid, pay, System.DateTime.Now)) {
             case ItemResult.Done:
                 EconomySave.Save(economy);
+                GameAnalytics.Money("item_upgrade", coinsBefore, gemsBefore);
                 invStatus.text = def.name + " IS NOW LEVEL " + inst.level;
                 break;
             case ItemResult.MaxLevel: invStatus.text = def.name + " IS AT MAX LEVEL"; break;
-            case ItemResult.NotEnough: invStatus.text = pay == PayWith.Coins ? "NOT ENOUGH COINS" : "NOT ENOUGH GEMS"; break;
+            case ItemResult.NotEnough:
+                GameAnalytics.CantAfford("item_upgrade", pay);
+                invStatus.text = pay == PayWith.Coins ? "NOT ENOUGH COINS" : "NOT ENOUGH GEMS"; break;
         }
         RefreshInventory();
     }
@@ -2824,7 +2880,8 @@ public class MainMenu : MonoBehaviour {
     //  HOST runs the match on this device, with the other player joining at the address shown. JOIN takes the host's address.
     // =========================================================
 
-    // Play: the mode chooser. Offline, LAN, direct and online each open their own screen
+    // Play: the mode chooser. Offline, LAN and direct each open their own screen.
+    // The ONLINE button is switched off in the scene until online is built
     void BindPlay(Transform parent) {
         Wire(parent, "OFFLINE Button", ShowOffline);
         Wire(parent, "LAN Button", ShowLan);

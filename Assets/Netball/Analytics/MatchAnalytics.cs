@@ -16,12 +16,16 @@ public class MatchAnalytics : MonoBehaviour {
     TeamSide side;
     float played;
     int ours, theirs;
+    int steppedCalls, heldCalls;     // free passes the person's team gave away
+    int frames, slowFrames;
+    float frameTime;
 
     public void Setup(NetballMatch match, MatchSettings settings, bool human, TeamSide side) {
         this.match = match;
         this.settings = settings;
         this.human = human;
         this.side = side;
+        match.FreePassGiven += OnFreePass;
         Mode = ModeOf(GameSession.Ensure());
         Current = this;
         Begin();
@@ -35,10 +39,19 @@ public class MatchAnalytics : MonoBehaviour {
         return human ? "offline" : "watch";
     }
 
+    void OnFreePass(NetballPlayer by, string why) {
+        if (!human || by.side != side) return;
+        if (why.StartsWith("STEPPED")) steppedCalls++;
+        else if (why.StartsWith("HELD")) heldCalls++;
+    }
+
     void Begin() {
         running = true;
         played = 0f;
         ours = theirs = 0;
+        steppedCalls = heldCalls = 0;
+        frames = slowFrames = 0;
+        frameTime = 0f;
         Quarter = 1;
         ExitBy = "other";
         GameAnalytics.ShowScreen("match_" + Mode);
@@ -54,6 +67,13 @@ public class MatchAnalytics : MonoBehaviour {
             return;
         }
         played += Time.deltaTime;
+        // How smoothly it runs on this phone. A frame over a second is the app coming back from the background
+        float frame = Time.unscaledDeltaTime;
+        if (frame < 1f && !LoadingScreen.Showing) {
+            frames++;
+            frameTime += frame;
+            if (frame > 0.05f) slowFrames++;
+        }
         // Kept here, so they are still known when the scene goes
         Quarter = match.Quarter;
         ours = side == TeamSide.Red ? match.RedScore : match.GreenScore;
@@ -63,6 +83,7 @@ public class MatchAnalytics : MonoBehaviour {
         GameAnalytics.Log("match_complete", ("mode", Mode), ("difficulty", settings.difficultyLevel),
             ("result", !human ? "none" : ours > theirs ? "win" : ours < theirs ? "loss" : "draw"),
             ("goals_for", ours), ("goals_against", theirs), ("played_seconds", Mathf.RoundToInt(played)));
+        Stats("full_time");
         GameAnalytics.ShowScreen("results_" + Mode);
     }
 
@@ -72,10 +93,26 @@ public class MatchAnalytics : MonoBehaviour {
         running = false;
         GameAnalytics.Log("match_exit", ("mode", Mode), ("exit_by", ExitBy), ("quarter", Quarter),
             ("margin", ours - theirs), ("difficulty", settings.difficultyLevel), ("played_seconds", Mathf.RoundToInt(played)));
+        Stats("left");
+    }
+
+    // How the match played and ran. The ball counts both teams together; CATCH presses are the person's,
+    // and the two free pass counts their team's. An online guest's
+    // match is skipped, as the host reports it
+    void Stats(string ended) {
+        var ball = match != null ? match.Ball : null;
+        if (ball == null || Mode == "online_guest") return;
+        GameAnalytics.Log("match_stats", ("mode", Mode), ("ended", ended), ("difficulty", settings.difficultyLevel),
+            ("passes", ball.passes), ("interceptions", ball.interceptions), ("shots", ball.shots), ("shots_scored", ball.shotsScored),
+            ("out_of_court", ball.outs), ("catch_presses", ball.catchPresses), ("catch_wins", ball.assistedCatches),
+            ("footwork_calls", steppedCalls), ("held_calls", heldCalls),
+            ("average_fps", frameTime > 0f ? Mathf.RoundToInt(frames / frameTime) : 0),
+            ("slow_percent", frames > 0 ? Mathf.RoundToInt(100f * slowFrames / frames) : 0));
     }
 
     void OnDestroy() {
         Left();
+        if (match != null) match.FreePassGiven -= OnFreePass;
         if (Current == this) Current = null;
     }
 }

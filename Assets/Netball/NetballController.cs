@@ -178,6 +178,7 @@ public class NetballController : MonoBehaviour {
         flightCommitId = -1;
         stickCommitUntil = 0f;
         stickWaitRelease = false;
+        carriedStick = input.Move;
     }
 
     // An opponent has the ball in their goal circle, near the athlete in control: the CATCH button becomes BLOCK, a jump
@@ -221,6 +222,7 @@ public class NetballController : MonoBehaviour {
             if (lastHolder != null && lastHolder.side == humanSide) {
                 inputBlankUntil = Time.time + InputBlankSeconds;
                 blankedAthlete = lastHolder;
+                carriedStick = input.Move;
                 // The tutorial has the 3 second rule off, but it still tells the player the rule so they learn it. Nothing is penalised
                 if (GameSession.Ensure().Tutorial && !match.InDrill) match.Notice("PASS WITHIN 3 SECONDS");
             }
@@ -270,11 +272,12 @@ public class NetballController : MonoBehaviour {
         UpdateReceiverRun();
 
         if (stickWaitRelease && input.Move.sqrMagnitude <= 0.01f) stickWaitRelease = false;
+        bool carried = CarriedStick() && current != null && current == ball.Holder;
         if (current != null) {
-            Vector3 direction = match.IsPlaying && !stickWaitRelease && !pickReturning && !shotFocus && !(blank && current == blankedAthlete)
+            Vector3 direction = match.IsPlaying && !carried && !stickWaitRelease && !pickReturning && !shotFocus && !(blank && current == blankedAthlete)
                 ? MoveDirection(input.Move) : Vector3.zero;
             match.SetMoveInput(current.id, direction);
-            UpdateStepNotice(direction);
+            UpdateStepNotice(direction, carried);
         }
 
         // In the blank moment the catcher's passes and shots are dropped, not stored up for later
@@ -296,15 +299,27 @@ public class NetballController : MonoBehaviour {
         UpdatePassLine();
     }
 
+    // A stick still held from the run to the ball isn't asking for the one movement with it (FootworkStep), so it doesn't use
+    // it up: it counts again once it has been let go or pushed another way
+    Vector2 carriedStick;
+    const float CarriedTurn = 40f;
+    bool CarriedStick() {
+        if (carriedStick.sqrMagnitude < 0.01f || !match.Rule(MatchRule.Footwork)) return false;
+        if (input.Move.sqrMagnitude > 0.01f && Vector2.Angle(input.Move, carriedStick) < CarriedTurn) return true;
+        carriedStick = Vector2.zero;
+        return false;
+    }
+
     // The stick moves the ball holder one step at most (NetballPlayer.StepLimit). Pushing on against the edge of it means the
     // player is trying to run with the ball, so the notice says why they've stopped. Only after a moment of pushing, so a step
     // out on purpose isn't nagged
     public const string StepNotice = "ONE STEP WITH THE BALL - TAP A TEAMMATE";
     const float StepPushSeconds = 0.4f;
     const float StepNoticeSeconds = 4f;
-    void UpdateStepNotice(Vector3 direction) {
+    void UpdateStepNotice(Vector3 direction, bool carried) {
         var holder = ball.Holder;
-        bool pushing = holder != null && holder == current && holder.side == humanSide && holder.PushingStepEdge(direction);
+        bool pushing = holder != null && holder == current && holder.side == humanSide
+            && (holder.PushingStepEdge(direction) || carried && input.Move.sqrMagnitude > 0.1f);
         if (!pushing) {
             stepPushFor = 0f;
             return;

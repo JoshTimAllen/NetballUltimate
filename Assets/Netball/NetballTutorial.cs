@@ -25,7 +25,7 @@ public class NetballTutorial : MonoBehaviour {
     // Cards: Match, Positions, NoRunning, PassRules, ShootRules, Defend, PlayOn, FullTime. The rest are drills
     public enum Step {
         None, Welcome, Team, Lineup, NewAthlete, Create, Train, Play,
-        Match, Move, Positions, NoRunning, Pick, MovePick, NearPick, PassPick, PassRules, PassSpot, PassPractice,
+        Match, Move, Positions, NoRunning, Pick, MovePick, NearPick, PassPick, Footwork, PassRules, PassSpot, PassPractice,
         ShootRules, Shoot, Defend, Catch, Block, PlayOn, FullTime
     }
     // The order they are played in (and numbered by). Play isn't in it: that card only offers the match again to a player
@@ -33,7 +33,7 @@ public class NetballTutorial : MonoBehaviour {
     // order there
     static readonly Step[] Order = {
         Step.Welcome, Step.Match, Step.Move, Step.Positions, Step.NoRunning, Step.Pick, Step.MovePick, Step.NearPick,
-        Step.PassPick, Step.PassRules, Step.PassSpot, Step.PassPractice, Step.ShootRules, Step.Shoot, Step.Defend,
+        Step.PassPick, Step.Footwork, Step.PassRules, Step.PassSpot, Step.PassPractice, Step.ShootRules, Step.Shoot, Step.Defend,
         Step.Catch, Step.Block, Step.PlayOn, Step.FullTime, Step.Team, Step.Lineup, Step.NewAthlete, Step.Create, Step.Train
     };
 
@@ -46,6 +46,7 @@ public class NetballTutorial : MonoBehaviour {
             case Step.MovePick:
             case Step.NearPick:
             case Step.PassPick:
+            case Step.Footwork:
             case Step.PassSpot:
             case Step.PassPractice:
             case Step.Catch:
@@ -92,6 +93,8 @@ public class NetballTutorial : MonoBehaviour {
     float restageAt;             // when the next go is set up (0: this one is still on)
     float stagedAt;
     string beatHint;             // what the hint bar says until then
+    bool movedAgain;             // the umpire called footwork in this go
+    bool turned;                 // Footwork: the one turn has been made, and the foot is down
     int reps;                    // successes so far in this step
     float progressAt;            // when this step started or last had a success: NextFallback counts from here
     NetballPlayer seenHolder;    // the ball holder last frame, to spot a pass of ours being caught
@@ -221,12 +224,15 @@ public class NetballTutorial : MonoBehaviour {
     //  STEPS
     // =========================================================
 
+    static float reportedAt;
     static Step reported = Step.None;   // a step that is shown again isn't reported again
 
     void Go(Step next) {
         if (next != Step.None && next != reported) {
             reported = next;
-            GameAnalytics.Log("tutorial_step", ("step", next.ToString()), ("step_number", (int)next));
+            GameAnalytics.Log("tutorial_step", ("step", next.ToString()), ("step_number", (int)next),
+                ("previous_seconds", step == Step.None ? 0 : Mathf.RoundToInt(Time.unscaledTime - reportedAt)));
+            reportedAt = Time.unscaledTime;
         }
         step = next;
         stepStarted = Time.unscaledTime;
@@ -274,10 +280,10 @@ public class NetballTutorial : MonoBehaviour {
                     + "Each position has its own areas of the court, and stops at their edge.", "NEXT");
                 break;
             case Step.NoRunning:
-                // The rule new players miss most: with no pick, the stick moves the ball holder, who only gets one step
-                // (NetballPlayer.StepLimit)
-                ShowCard("NO RUNNING", "With the ball you get one step, then you can only turn.\n"
-                    + "So you pick a teammate and move them instead.", "NEXT");
+                // The rule new players miss most: with no pick, the stick moves the ball holder, who only gets one movement
+                // (FootworkStep). The Footwork drill has them do it
+                ShowCard("NO RUNNING", "With the ball you get one turn or step. When you stop, your foot is down: "
+                    + "move again and it's a free pass.\nSo pick a teammate and move them instead.", "NEXT");
                 break;
             case Step.PassRules:
                 ShowCard("PASSING RULES", "Pass or shoot within 3 seconds, or the other team gets a free pass. "
@@ -317,6 +323,7 @@ public class NetballTutorial : MonoBehaviour {
         restageAt = 0f;
         stagedAt = Time.time;
         beatHint = null;
+        movedAgain = turned = false;
         bool second = reps % 2 == 1;
         Vector3? at = null;
         match.ClockHeld = true;
@@ -339,6 +346,11 @@ public class NetballTutorial : MonoBehaviour {
                 break;
             case Step.PassPick:
                 if (second) match.StageDrill(false, Us(PlayerRole.C, 0f, 0f), Us(PlayerRole.WA, 4.5f, 2.5f), Us(PlayerRole.WD, -4.5f, 2f));
+                else match.StageDrill(false, Us(PlayerRole.C, 0f, 0f), Us(PlayerRole.WA, 4.5f, 2.5f));
+                break;
+            case Step.Footwork:
+                // The teammate is behind them, once on each side, so there is a turn to make
+                if (second) match.StageDrill(false, Us(PlayerRole.C, 0f, 0f), Us(PlayerRole.WD, -4.5f, -2.5f));
                 else match.StageDrill(false, Us(PlayerRole.C, 0f, 0f), Us(PlayerRole.WA, 4.5f, 2.5f));
                 break;
             case Step.PassSpot:
@@ -436,6 +448,11 @@ public class NetballTutorial : MonoBehaviour {
         var holder = ball.Holder;
         bool theirs = holder != null && holder.side != controller.humanSide;
         bool lost = match.DrillStopped || ball.CurrentState == NetballBall.State.Loose;
+        if (match.DrillStopped && movedAgain) {
+            Again("You moved again: free pass to them");
+            return;
+        }
+        if (step == Step.Footwork && holder != null && holder.OneStep.FootDown) turned = true;
 
         switch (step) {
             case Step.Move:
@@ -451,6 +468,14 @@ public class NetballTutorial : MonoBehaviour {
                 if (controller.SpotPicks > spotPicksAtStart) { Done(); return; }
                 // Picked by a tap on the player: that works too, but this drill is the other way
                 if (controller.TargetAthlete != null) { Again("That works too! Now tap the court"); return; }
+                break;
+            case Step.Footwork:
+                if (OurPassCaught()) {
+                    if (turned) Done();
+                    else Again("Turn with the stick first, then pass");
+                    return;
+                }
+                if (lost) { Again("Missed. Try again"); return; }
                 break;
             case Step.PassPick:
             case Step.PassPractice:
@@ -529,6 +554,22 @@ public class NetballTutorial : MonoBehaviour {
                 if (!ready) text = "There it goes!";
                 else if (picked == null) pointPlayer = Wanted();
                 else PointAt(ActionButton("PASS"));
+                break;
+            case Step.Footwork:
+                if (!ready) text = "There it goes!";
+                else if (picked != null && turned) {
+                    text = "Now tap PASS";
+                    PointAt(ActionButton("PASS"));
+                }
+                else if (turned) {
+                    text = "Foot down: don't move. Tap " + who;
+                    pointPlayer = Wanted();
+                }
+                else if (holder.OneStep.Moving) text = "Let go: your foot comes down";
+                else {
+                    text = "Push the stick once to turn to " + who;
+                    PointAt(Find(root.parent, "Variable Joystick"));
+                }
                 break;
             case Step.PassSpot:
                 text = controller.HasThrowSpot ? "Now tap PASS" : "Tap the ring to aim there";
@@ -745,10 +786,13 @@ public class NetballTutorial : MonoBehaviour {
 
     // Every call-out comes through here. One that is a rule the player hasn't had explained yet gets its card, a moment later
     void OnFlash(string message, Color colour) {
-        if (match.InDrill) return;   // the drills explain themselves
+        if (match.InDrill) {   // the drills explain themselves
+            if (message != null && message.StartsWith("STEPPED WITH THE BALL")) movedAgain = true;
+            return;
+        }
         if (tipKey != null || tipShown || string.IsNullOrEmpty(message)) return;
         if (!RuleCard(message, out string key, out string title, out string body)) return;
-        if (PlayerPrefs.GetInt(TipSeenKey + key, 0) == 1) return;
+        if (!RemoteSettings.RuleCardsOn || PlayerPrefs.GetInt(TipSeenKey + key, 0) == 1) return;
         tipKey = key;
         tipTitle = title;
         tipBody = body;
@@ -761,6 +805,7 @@ public class NetballTutorial : MonoBehaviour {
             tipKey = null;
             return;
         }
+        GameAnalytics.Log("rule_card", ("rule", tipKey));
         PlayerPrefs.SetInt(TipSeenKey + tipKey, 1);
         PlayerPrefs.Save();
         HideAll();
@@ -782,7 +827,8 @@ public class NetballTutorial : MonoBehaviour {
         }
         else if (message.StartsWith("STEPPED WITH THE BALL") || message == NetballController.StepNotice) {
             key = "footwork"; title = "NO RUNNING";
-            body = "With the ball you get one step, then you can only turn.\nTap a teammate first: the stick then moves them instead.";
+            body = "With the ball you get one turn or step. When you stop, your foot is down: move again and it's a free pass.\n"
+                + "Tap a teammate: the stick then moves them instead.";
         }
         else if (message.StartsWith("A PASS CAN'T CROSS BOTH TRANSVERSE LINES")) {
             key = "third"; title = "OVER A THIRD";

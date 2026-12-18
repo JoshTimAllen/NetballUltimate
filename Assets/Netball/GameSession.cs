@@ -39,6 +39,8 @@ public class GameSession : MonoBehaviour {
     public int TrainingAthleteId { get; private set; }
     public TrainableStat TrainingStat { get; private set; }
     public float? TrainingResult { get; set; }
+    public string TrainingDrill { get; private set; }
+    public int TrainingMovedAgain { get; private set; }
 
     // Practice: a court the player sets up themselves (PracticeTool), with no clock and no pay
     public bool Practice { get; private set; }
@@ -245,8 +247,11 @@ public class GameSession : MonoBehaviour {
     }
 
     // The Training scene is done: back to the menu with the drill's score
-    public void FinishTraining(float score) {
+    // drill and movedAgain (reps lost to the footwork rule) are for the reports
+    public void FinishTraining(float score, string drill, int movedAgain) {
         TrainingResult = score;
+        TrainingDrill = drill;
+        TrainingMovedAgain = movedAgain;
         Resume();
         LoadingScreen.Load(MenuScene, false);
     }

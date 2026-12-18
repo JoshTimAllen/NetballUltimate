@@ -73,6 +73,7 @@ public class NetballGame : MonoBehaviour {
             session.OnlineMatch = net;
             net.PauseChanged += session.ApplyPause;
             net.JoinHost(session.JoinAddress, session.JoinPort);
+            GameAnalytics.ShowScreen("lobby_guest");
             LoadingScreen.SceneReady();
             return;
         }
@@ -106,7 +107,11 @@ public class NetballGame : MonoBehaviour {
             lobby.Setup(net, true, address);
             net.PauseChanged += session.ApplyPause;
             if (net.StartListening(NetballNet.DefaultPort, session.Advertise)) session.OnlineMatch = net;
-            else lobby.Notice("COULD NOT HOST - TRY AGAIN");
+            else {
+                GameAnalytics.Log("online_lost", ("when", "host_failed"));
+                lobby.Notice("COULD NOT HOST - TRY AGAIN");
+            }
+            GameAnalytics.ShowScreen("lobby_host");
             LoadingScreen.SceneReady();
             return;
         }
@@ -215,6 +220,7 @@ public class NetballGame : MonoBehaviour {
     // The host went away, or the connection dropped. Say so, then go back to the menu.
     void OnDisconnected(string reason) {
         MatchAnalytics.ExitBy = "disconnected";
+        GameAnalytics.Log("online_lost", ("when", match != null ? "match" : "lobby"));
         if (match != null) match.ShowRemoteNotice(reason.ToUpper(), new Color(1f, 0.35f, 0.35f));
         else if (lobby != null) lobby.Notice(reason.ToUpper());
         Invoke(nameof(LeaveMatch), 2.5f);
@@ -222,6 +228,7 @@ public class NetballGame : MonoBehaviour {
 
     // The host already has two players, so this device can't join
     void OnMatchFull() {
+        GameAnalytics.Log("online_lost", ("when", "full"));
         lobby.Notice("THAT MATCH IS FULL");
         Invoke(nameof(LeaveMatch), 2.5f);
     }
@@ -273,15 +280,15 @@ public class NetballGame : MonoBehaviour {
             button.onClick.AddListener(WatchAdForCoins);
         }
         var session = GameSession.Ensure();
-        System.DateTime now = System.DateTime.Now;
         bool show = paid && !session.Practice && match != null && match.CurrentPhase == NetballMatch.Phase.FullTime
-            && session.Economy.CanDoubleLastMatch(now) && AdService.Instance != null && AdService.Instance.CanShow(AdPlacement.MatchDouble);
-        if (button.gameObject.activeSelf != show) button.gameObject.SetActive(show);
+            && session.Economy.CanDoubleLastMatch && AdService.Instance != null && AdService.Instance.CanShow(AdPlacement.MatchDouble);
+        if (button.gameObject.activeSelf != show) {
+            button.gameObject.SetActive(show);
+            if (show) GameAnalytics.Log("ad_offer", ("placement", AdPlacement.MatchDouble.ToString()));
+        }
         if (show) {
-            // What the ad will really pay: the bonus, cut to what is left under today's cap
-            int bonus = Mathf.Min(Mathf.RoundToInt(session.Economy.PendingAdCoins * EconomyTuning.AdMultiplier), session.Economy.CoinsLeftToday(now));
             var label = button.GetComponentInChildren<UnityEngine.UI.Text>();
-            if (label != null) label.text = "WATCH AD  +" + bonus.ToString("N0") + " COINS";
+            if (label != null) label.text = "WATCH AD  +" + session.Economy.DoubleCoins.ToString("N0") + " COINS";
         }
     }
 
@@ -289,8 +296,10 @@ public class NetballGame : MonoBehaviour {
         AdService.Ensure().Show(AdPlacement.MatchDouble, result => {
             if (result != AdResult.Completed) return;
             var economy = GameSession.Ensure().Economy;
+            int coinsBefore = economy.State.coins, gemsBefore = economy.State.gems;
             int bonus = economy.DoubleLastMatch(System.DateTime.Now);
             EconomySave.Save(economy);
+            GameAnalytics.Money("ad_match_double", coinsBefore, gemsBefore);
             if (bonus > 0 && hud != null) hud.ShowPayout(payoutLine + "   +" + bonus.ToString("N0") + " FROM AD");
             adRefreshAt = 0f;
         });
@@ -311,14 +320,14 @@ public class NetballGame : MonoBehaviour {
             friendMatch = session.Role != NetRole.Offline,
         };
         System.DateTime now = System.DateTime.Now;
+        int coinsBefore = economy.State.coins, gemsBefore = economy.State.gems;
         MatchPayout payout = economy.SettleMatch(report, now);
         EconomySave.Save(economy);
+        GameAnalytics.Money("match", coinsBefore, gemsBefore);
+        GameAnalytics.MatchCounted(economy.State.matches);
 
-        DayRecord day = economy.Today(now);
-        string line = "+" + payout.credited.ToString("N0") + " COINS";
-        if (payout.capped) line += "   DAILY LIMIT REACHED";
+        string line = "+" + payout.total.ToString("N0") + " COINS";
         if (report.friendMatch) line += "   FRIEND MATCH: HALF PAY";
-        line += "   (" + (day.coinsFromMatches + day.coinsFromAds).ToString("N0") + " / " + EconomyTuning.DailyCoinCap.ToString("N0") + " TODAY)";
         payoutLine = line;
         hud.ShowPayout(line);
     }

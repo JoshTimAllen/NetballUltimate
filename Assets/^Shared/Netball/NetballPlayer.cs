@@ -584,7 +584,8 @@ public class NetballPlayer : MonoBehaviour {
         if (animator == null) return;
 
         float speed = new Vector3(Velocity.x, 0f, Velocity.z).magnitude;
-        Moving = speed > (Moving ? 0.45f : 0.8f);
+        // The one step with the ball isn't running: the holding pose stays, and NetballFootIK steps the free foot
+        Moving = !InStep && speed > (Moving ? 0.45f : 0.8f);
         UpdateMarking();
         string want;
         bool gesturing = Match.Now < gestureUntil;
@@ -748,6 +749,7 @@ public class NetballPlayer : MonoBehaviour {
             Quaternion look = Quaternion.LookRotation(facing, Vector3.up);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, look, turnSpeed * dt);
         }
+        TrackFootwork(dt);
     }
 
 
@@ -868,13 +870,27 @@ public class NetballPlayer : MonoBehaviour {
         Velocity = v;
     }
 
-    // Footwork (rule 13): the player with the ball may take one step from the spot they stopped on and pivot, but no more.
-    // Moving them stops at the edge of that step, so a stick can't walk the holder off the spot and give away a free pass by
-    // accident. The edge is a little inside NetballMatch.PivotRadius, so a guest's athlete, a touch off on the host, is still
-    // inside it there. The footwork call itself (NetballMatch) is unchanged, for anything else that takes the holder past it
+    // Footwork (rule 13): the player with the ball gets one movement from the spot they stopped on, a turn or a step or both
+    // together. When it stops their foot is down, and turning or stepping again is a free pass to the other side
+    // (FootworkStep; NetballMatch makes the call). The step itself stops at an edge, so holding the stick can't walk them off
+    // the spot. The edge is a little inside NetballMatch.PivotRadius, so a guest's athlete, a touch off on the host, is still
+    // inside it there
     public const float StepLimit = NetballMatch.PivotRadius - 0.1f;
     const float StepSpeed = 3f;      // a step with the ball, not a run
     const float StepEase = 0.25f;    // metres before the edge over which the step slows to a stop
+
+    // Has landed with the ball, with one foot grounded until it is thrown
+    public bool InStep { get { return FootworkCentre(out _); } }
+
+    public readonly FootworkStep OneStep = new FootworkStep();
+
+    // Passing and shooting turn the body too: that is the throw, not another movement
+    void TrackFootwork(float dt) {
+        if (!InStep) OneStep.Reset();
+        else if (!Match.Ball.ThrowPending) {
+            OneStep.Track(Position, transform.forward, Velocity.magnitude, hasInput ? inputDirection : Vector3.zero, dt);
+        }
+    }
 
     bool FootworkCentre(out Vector3 centre) {
         centre = Vector3.zero;

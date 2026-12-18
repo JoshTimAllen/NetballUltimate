@@ -18,6 +18,7 @@ public class AdService : MonoBehaviour {
     const string KeyCountPrefix = "ads_count_";
     const string KeyLastPrefix = "ads_last_";
     const string KeyLastInterstitialMatch = "ads_last_interstitial_match";
+    const string KeyDrillsSince = "ads_drills_since_interstitial";
 
     public static AdService Instance { get; private set; }
 
@@ -81,7 +82,7 @@ public class AdService : MonoBehaviour {
     // Starts fetching an ad for this placement from its own unit, so it is ready when the button is pressed
     public void Load(AdPlacement placement) {
         var info = AdPlacements.Get(placement);
-        if (info == null || !info.enabled || !info.HasUnit || !Initialized || loading.Contains(placement) || IsReady(placement)) return;
+        if (info == null || !RemoteSettings.AdsOn || !info.enabled || !info.HasUnit || !Initialized || loading.Contains(placement) || IsReady(placement)) return;
         string unit = info.AdUnit;
         if (info.format == AdFormat.Rewarded) {
             Drop(placement);
@@ -98,6 +99,9 @@ public class AdService : MonoBehaviour {
     void Loaded(AdPlacement placement, LoadAdError error, Action keep, bool empty) {
         loading.Remove(placement);
         if (error != null || empty) {
+            if (failureReported.Add(placement)) {
+                GameAnalytics.Log("ad_load_failed", ("placement", placement.ToString()), ("code", error != null ? error.GetCode() : -1));
+            }
             float wait = retryAfter.TryGetValue(placement, out float w) ? w : 5f;
             Debug.Log("[Ads] " + placement + " didn't load: " + error + ". Retrying in " + wait + " s");
             retryAfter[placement] = Mathf.Min(wait * 2f, 120f);
@@ -120,6 +124,22 @@ public class AdService : MonoBehaviour {
         if (interstitialAds.TryGetValue(placement, out InterstitialAd i)) { if (i != null) i.Destroy(); interstitialAds.Remove(placement); }
     }
 
+    // Fetches an ad for every placement that has none, such as one Remote Config has just switched on
+    public void LoadMissing() {
+        foreach (var info in AdPlacements.All) {
+            if (info.enabled) Load(info.placement);
+        }
+    }
+
+    // What AdMob says an ad earned, for each placement
+    static void Paid(AdPlacement placement, AdValue paid) {
+        GameAnalytics.Log("ad_earned", ("placement", placement.ToString()), ("amount", paid.Value / 1000000.0),
+            ("ad_currency", paid.CurrencyCode), ("precision", paid.Precision.ToString()));
+    }
+
+    // A failed load is reported once a run for each placement: loads retry for as long as the game is open
+    readonly System.Collections.Generic.HashSet<AdPlacement> failureReported = new System.Collections.Generic.HashSet<AdPlacement>();
+
     // Whether this placement's ad is fetched and ready to play now
     public bool IsReady(AdPlacement placement) {
         if (!Initialized) return false;
@@ -137,27 +157,28 @@ public class AdService : MonoBehaviour {
     // Why this placement can't show an ad now, or null when it can. Analytics reports the reason
     public string Blocked(AdPlacement placement) {
         var info = AdPlacements.Get(placement);
-        if (info == null || !info.enabled || !info.HasUnit) return "off";
+        if (info == null || !RemoteSettings.AdsOn || !info.enabled || !info.HasUnit) return "off";
         if (!Initialized) return "not_started";
         if (info.format == AdFormat.Interstitial) {
             string notDue = InterstitialNotDue();
             if (notDue != null) return notDue;
         }
         if (info.perDay > 0 && CountToday(placement) >= info.perDay) return "daily_limit";
-        if (info.format == AdFormat.Rewarded && RewardedToday() >= AdPlacements.RewardedPerDay) return "daily_limit";
         if (info.cooldownSeconds > 0 && SecondsSinceLast(placement) < info.cooldownSeconds) return "cooldown";
         return IsReady(placement) ? null : "no_ad";
     }
 
-    // The forced ad: never in a new player's first matches, at most every few matches (AdTuning), and never for a player who paid
+    // The forced ad: never in a new player's first matches, at most every few matches (RemoteSettings), and never for a player who paid
     static string InterstitialNotDue() {
         var session = GameSession.Instance;
         if (session == null) return "not_started";
         var economy = session.Economy;
         if (economy.HasPaid) return "paid";
         int matches = economy.State.matches;
-        if (matches < AdTuning.AfterMatches) return "new_player";
-        return matches - PlayerPrefs.GetInt(KeyLastInterstitialMatch, 0) >= AdTuning.EveryMatches ? null : "too_soon";
+        if (matches < RemoteSettings.AfterMatches) return "new_player";
+        // A finished training drill counts as a match here
+        int since = matches - PlayerPrefs.GetInt(KeyLastInterstitialMatch, 0) + PlayerPrefs.GetInt(KeyDrillsSince, 0);
+        return since >= RemoteSettings.EveryMatches ? null : "too_soon";
     }
 
     // Plays the ad and reports how it ended. Give the reward only on Completed
@@ -181,6 +202,7 @@ public class AdService : MonoBehaviour {
             ad.Destroy();
             Finish(placement, result, done);
         };
+        ad.OnAdPaid += paid => Paid(placement, paid);
         ad.OnAdFullScreenContentClosed += () => end(earned ? AdResult.Completed : AdResult.Skipped);
         ad.OnAdFullScreenContentFailed += error => {
             Debug.Log("[Ads] Rewarded failed to show: " + error);
@@ -202,9 +224,11 @@ public class AdService : MonoBehaviour {
             ad.Destroy();
             if (result == AdResult.Completed && GameSession.Instance != null) {
                 PlayerPrefs.SetInt(KeyLastInterstitialMatch, GameSession.Instance.Economy.State.matches);
+                PlayerPrefs.SetInt(KeyDrillsSince, 0);
             }
             Finish(placement, result, done);
         };
+        ad.OnAdPaid += paid => Paid(placement, paid);
         ad.OnAdFullScreenContentClosed += () => end(AdResult.Completed);
         ad.OnAdFullScreenContentFailed += error => {
             Debug.Log("[Ads] Interstitial failed to show: " + error);
@@ -236,6 +260,16 @@ public class AdService : MonoBehaviour {
         Show(AdPlacement.BetweenMatches, _ => then?.Invoke());
     }
 
+    // Leaving training's result card: the same interstitial, with the same pacing. Only from the result card, never from LEAVE
+    // part way: Google Play bans an ad between a button and what it does, and allows one after a score screen
+    public static void AfterTraining(Action then) {
+        PlayerPrefs.SetInt(KeyDrillsSince, PlayerPrefs.GetInt(KeyDrillsSince, 0) + 1);
+        string blocked = Instance == null ? "not_started" : Instance.Blocked(AdPlacement.BetweenMatches);
+        GameAnalytics.Log("results_exit", ("choice", "training"), ("ad", blocked ?? "shown"));
+        if (Instance == null) then?.Invoke();
+        else Instance.BetweenMatches(then);
+    }
+
     // Lets the player change their privacy choices again (Settings > PRIVACY button). Required by GDPR and Google's UMP
     public void OpenPrivacyOptions() {
         AdConsent.ShowPrivacyOptions();
@@ -264,14 +298,6 @@ public class AdService : MonoBehaviour {
     public static int CountToday(AdPlacement placement) {
         ResetIfNewDay();
         return PlayerPrefs.GetInt(KeyCountPrefix + placement, 0);
-    }
-
-    static int RewardedToday() {
-        int total = 0;
-        foreach (var info in AdPlacements.All) {
-            if (info.format == AdFormat.Rewarded) total += CountToday(info.placement);
-        }
-        return total;
     }
 
     static double SecondsSinceLast(AdPlacement placement) {

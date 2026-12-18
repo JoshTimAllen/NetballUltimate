@@ -118,37 +118,28 @@ public class EconomyService {
     public MatchPayout SettleMatch(MatchReport report, DateTime now) {
         EnsureSeason(now);
         DayRecord today = Today(now);
-        MatchPayout payout = MatchRewards.Calculate(report, today.minutesPlayed, State.matches);
-
-        payout.credited = Math.Min(payout.total, DailyRoom(today));
-        payout.capped = payout.credited < payout.total;
+        MatchPayout payout = MatchRewards.Calculate(report, State.matches);
 
         today.minutesPlayed += report.minutes;
         today.matches++;
-        today.coinsFromMatches += payout.credited;
+        today.coinsFromMatches += payout.total;
         State.matches++;
-        State.coins = Add(State.coins, payout.credited);
-        PendingAdCoins = payout.credited;
+        State.coins = Add(State.coins, payout.total);
+        PendingAdCoins = payout.total;
         return payout;
     }
 
-    // Whether the last match can be doubled now: an ad is left today, and the daily cap has room
-    public bool CanDoubleLastMatch(DateTime now) {
-        return PendingAdCoins > 0 && AdsLeftToday(now) > 0 && DailyRoom(Today(now)) > 0;
-    }
+    // Whether the last match can be doubled now: once for each match
+    public bool CanDoubleLastMatch { get { return PendingAdCoins > 0; } }
 
-    public int AdsLeftToday(DateTime now) {
-        return Math.Max(0, EconomyTuning.AdsPerDay - Today(now).adsWatched);
-    }
+    // What the ad after the last match pays
+    public int DoubleCoins { get { return (int)Math.Round(PendingAdCoins * EconomyTuning.AdMultiplier); } }
 
     // Call once the rewarded ad has finished. Returns the coins added (0 if none was due).
     public int DoubleLastMatch(DateTime now) {
-        if (!CanDoubleLastMatch(now)) {
-            PendingAdCoins = 0;
-            return 0;
-        }
+        if (!CanDoubleLastMatch) return 0;
         DayRecord today = Today(now);
-        int bonus = Math.Min((int)Math.Round(PendingAdCoins * EconomyTuning.AdMultiplier), DailyRoom(today));
+        int bonus = DoubleCoins;
         PendingAdCoins = 0;
         today.adsWatched++;
         today.coinsFromAds += bonus;
@@ -161,7 +152,7 @@ public class EconomyService {
 
     // Training: one more session, once the day's free and bought sessions are all used
     public bool CanAdSession(DateTime now) {
-        return Today(now).adSessions < EconomyTuning.AdSessionsPerDay && SessionsLeft(now) <= 0;
+        return SessionsLeft(now) <= 0;
     }
 
     public bool AdSession(DateTime now) {
@@ -171,13 +162,13 @@ public class EconomyService {
     }
 
     // New athlete: a free reroll of the waiting roll, locked stats kept
-    public bool CanAdReroll(DateTime now) {
+    public bool CanAdReroll() {
         DraftRoll roll = State.draftRoll;
-        return Today(now).adRerolls < EconomyTuning.AdRerollsPerDay && roll.rolled && !(roll.lockHeight && roll.lockReach);
+        return roll.rolled && !(roll.lockHeight && roll.lockReach);
     }
 
     public bool AdReroll(Random rng, DateTime now) {
-        if (!CanAdReroll(now)) return false;
+        if (!CanAdReroll()) return false;
         DraftRoll roll = EnsureDraftRoll(rng);
         Today(now).adRerolls++;
         if (!roll.lockHeight) roll.heightRoll = Dice.Roll(rng, out roll.heightTier);
@@ -186,18 +177,8 @@ public class EconomyService {
         return true;
     }
 
-    // Coin ads panel: a coin gift once a day for an ad. It has its own allowance, outside the daily cap
-    public bool CanDailyGift(DateTime now) {
-        return Today(now).adGifts < EconomyTuning.AdGiftsPerDay;
-    }
-
-    // Coin ads panel: coins for an ad, any time, up to EconomyTuning.AdCoinsPerDay a day, outside the daily cap
-    public int CoinAdsLeftToday(DateTime now) {
-        return Math.Max(0, EconomyTuning.AdCoinsPerDay - Today(now).coinAds);
-    }
-
+    // Coin ads panel: coins for an ad, any time
     public int CoinAd(DateTime now) {
-        if (CoinAdsLeftToday(now) <= 0) return 0;
         DayRecord today = Today(now);
         today.coinAds++;
         today.coinsFromRewards += EconomyTuning.AdCoins;
@@ -205,14 +186,8 @@ public class EconomyService {
         return EconomyTuning.AdCoins;
     }
 
-    // Coins that can still be earned today, under the daily cap. The ad buttons show their reward cut to this, so they
-    // never promise more than they pay
-    public int CoinsLeftToday(DateTime now) {
-        return DailyRoom(Today(now));
-    }
-
+    // Coin ads panel: the free gift for an ad, any time
     public int DailyGift(DateTime now) {
-        if (!CanDailyGift(now)) return 0;
         DayRecord today = Today(now);
         int coins = EconomyTuning.AdGiftCoins;
         today.adGifts++;
@@ -224,11 +199,6 @@ public class EconomyService {
     // Anyone who has bought anything with real money never sees a forced ad
     public bool HasPaid {
         get { return State.grants.Count > 0 || State.starterPackGranted; }
-    }
-
-    // Coins still allowed today, from matches and ads together
-    static int DailyRoom(DayRecord today) {
-        return Math.Max(0, EconomyTuning.DailyCoinCap - today.coinsFromMatches - today.coinsFromAds);
     }
 
     // =========================================================

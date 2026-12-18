@@ -5,7 +5,7 @@
 // its own eCPM floor.
 //
 // Rewarded ads sit where a player has just earned something or just run out of something, and the player chooses them.
-// The one interstitial sits at the break between offline matches, with guards (AdService.CanShow and InterstitialEvery).
+// The one interstitial sits after a score: offline matches and finished training, with guards (AdService.CanShow and InterstitialEvery).
 
 public enum AdFormat { Rewarded, Interstitial, Banner }
 
@@ -13,9 +13,9 @@ public enum AdPlacement {
     MatchDouble,           // results card: +100% of the match's coins (EconomyService.DoubleLastMatch)
     FreeTrainingSession,   // roster, once the day's sessions are used up: one more session (EconomyService.AdSession)
     FreeDiceReroll,        // new athlete: one free reroll of the waiting roll (EconomyService.AdReroll)
-    DailyBonus,            // coin ads panel: the daily coin gift (EconomyService.DailyGift)
+    DailyBonus,            // coin ads panel: the free coin gift (EconomyService.DailyGift)
     ShopDiscount,          // not used: a discount is worth little while coins go on dice first. OFF
-    BetweenMatches,        // interstitial after REMATCH or MAIN MENU on the results card, offline only
+    BetweenMatches,        // interstitial leaving the results card (offline matches) or training's result card
     MenuBanner,            // banner: not used, the menus are full-screen art. OFF
     CoinsForAd,            // coin ads panel (the + by the coins): coins for an ad, a few times a day (EconomyService.CoinAd)
 }
@@ -80,7 +80,7 @@ public class AdPlacementInfo {
     public AdPlacement placement;
     public AdFormat format;
     public bool enabled;
-    public int perDay;             // 0 = no limit of its own
+    public int perDay;             // 0 = no limit, as for every rewarded ad
     public int cooldownSeconds;    // gap before this placement can show again
     public string where;           // the screen and object it belongs on
     public string reward;          // what the player gets, shown on the button
@@ -93,38 +93,36 @@ public class AdPlacementInfo {
 }
 
 public static class AdPlacements {
-    // The built-in pacing. Firebase Remote Config can change it (AdTuning)
+    // The built-in pacing. Firebase Remote Config can change it (RemoteSettings)
     // Interstitials never show before this many completed matches, so a new player's first session is ad-free
     public const int InterstitialAfterMatches = 5;
     // ...and then after every this-many completed matches at most
     public const int InterstitialEvery = 2;
-    // Rewarded ads count towards this across every placement in a day
-    public const int RewardedPerDay = 30;
 
     public static readonly AdPlacementInfo[] All = {
         new AdPlacementInfo {
             placement = AdPlacement.MatchDouble, format = AdFormat.Rewarded, enabled = true,
-            perDay = EconomyTuning.AdsPerDay, cooldownSeconds = 0,
+            perDay = 0, cooldownSeconds = 0,
             where = "Play scene > Netball HUD > Results Card > WATCH AD Button",
             reward = "+100% COINS",
         },
         new AdPlacementInfo {
             placement = AdPlacement.FreeTrainingSession, format = AdFormat.Rewarded, enabled = true,
-            perDay = EconomyTuning.AdSessionsPerDay, cooldownSeconds = 0,
+            perDay = 0, cooldownSeconds = 0,
             where = "MainMenu scene > Roster panel > Ad Session Button (beside the extra session buttons)",
             reward = "1 FREE SESSION",
         },
         new AdPlacementInfo {
             placement = AdPlacement.FreeDiceReroll, format = AdFormat.Rewarded, enabled = true,
-            perDay = EconomyTuning.AdRerollsPerDay, cooldownSeconds = 0,
+            perDay = 0, cooldownSeconds = 0,
             where = "MainMenu scene > Create panel > Ad Reroll Button (beside REROLL)",
             reward = "FREE REROLL",
         },
         new AdPlacementInfo {
             placement = AdPlacement.DailyBonus, format = AdFormat.Rewarded, enabled = true,
-            perDay = EconomyTuning.AdGiftsPerDay, cooldownSeconds = 0,
+            perDay = 0, cooldownSeconds = 0,
             where = "MainMenu scene > Menu > Coin Ads > Coin Ads Gift Button",
-            reward = "DAILY GIFT",
+            reward = "FREE GIFT",
         },
         new AdPlacementInfo {
             placement = AdPlacement.ShopDiscount, format = AdFormat.Rewarded, enabled = false,
@@ -135,7 +133,7 @@ public static class AdPlacements {
         new AdPlacementInfo {
             placement = AdPlacement.BetweenMatches, format = AdFormat.Interstitial, enabled = true,
             perDay = 6, cooldownSeconds = 300,
-            where = "Play scene > Results Card, after REMATCH or MAIN MENU is pressed, offline only",
+            where = "Play scene > Results Card, after REMATCH or MAIN MENU is pressed, offline only; Training scene > result card",
             reward = "",
         },
         new AdPlacementInfo {
@@ -146,7 +144,7 @@ public static class AdPlacements {
         },
         new AdPlacementInfo {
             placement = AdPlacement.CoinsForAd, format = AdFormat.Rewarded, enabled = true,
-            perDay = EconomyTuning.AdCoinsPerDay, cooldownSeconds = 0,
+            perDay = 0, cooldownSeconds = 0,
             where = "MainMenu scene > Menu > Coin Ads > Coin Ads Watch Button (opened by the + beside the coins)",
             reward = "+500 COINS",
         },

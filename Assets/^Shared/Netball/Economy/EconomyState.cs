@@ -9,7 +9,7 @@ public enum TeamGender { Male, Female, Mixed }
 [Serializable]
 public class DayRecord {
     public int day;                 // day number, from EconomyService.DayNumber
-    public int minutesPlayed;       // minutes of completed matches, for the playtime tiers
+    public int minutesPlayed;       // minutes of completed matches
     public int matches;
     public int coinsFromMatches;
     public int coinsFromAds;
@@ -18,9 +18,9 @@ public class DayRecord {
     public int extraSessionsBought; // extra sessions bought today
     public int adSessions;          // sessions earned by watching an ad today
     public int adRerolls;           // free rerolls taken for an ad today
-    public int adGifts;             // daily gifts taken for an ad today
+    public int adGifts;             // free gifts taken for an ad today
     public int coinAds;             // ads watched for coins in the coin ads panel today
-    public int coinsFromRewards;    // coins from the daily gift and coin ads: outside the daily cap
+    public int coinsFromRewards;    // coins from the free gift and coin ads
     public int coinsSpent;          // everything coins bought: levels, athletes, dice, locks, extra sessions
     public int gemsSpent;
     public int gemsBought;

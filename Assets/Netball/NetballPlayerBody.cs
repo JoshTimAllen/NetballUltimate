@@ -90,6 +90,10 @@ public class NetballPlayerBody : MonoBehaviour {
             animator = model.GetComponentInChildren<Animator>();
             bodyAnimator = animator;
             bodyScale = player.Height / 1.78f;
+            var feet = animator.gameObject.AddComponent<NetballFootIK>();   // before the hands, which move with the body
+            feet.Under.Add(marker.transform);
+            feet.Under.Add(ring.transform);
+            if (targetRing != null) feet.Under.Add(targetRing.transform);
             animator.gameObject.AddComponent<NetballHandIK>().Setup(player);
             Destroy(transform.Find("Body").gameObject);
             Destroy(transform.Find("Head").gameObject);

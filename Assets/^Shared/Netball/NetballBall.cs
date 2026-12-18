@@ -408,6 +408,7 @@ public class NetballBall : MonoBehaviour {
         holdElapsed = 0f;
         anchorLocked = false;
         HoldAnchor = player.Position;
+        player.OneStep.Reset();
         LastTouchSide = player.side;
         Receiver = null;
         thrower = null;

@@ -5,7 +5,7 @@ using Firebase.Analytics;
 using Firebase.RemoteConfig;
 using UnityEngine;
 
-// Starts Firebase once the privacy questions are settled (AdConsent.Run), then fetches the ad settings (AdTuning).
+// Starts Firebase once the privacy questions are settled (AdConsent.Run), then fetches the settings the console can change (RemoteSettings).
 // A player who refuses consent, or whose answer isn't known yet, sends nothing and keeps the built-in settings.
 // The game plays the same when Firebase can't start.
 public static class FirebaseService {
@@ -50,13 +50,12 @@ public static class FirebaseService {
             return;
         }
         GameAnalytics.Open();
-        GameAnalytics.Property("build_type", Debug.isDebugBuild ? "dev" : "release");
-        GameAnalytics.Property("results_ad_group", AdTuning.Group);
+        GameAnalytics.DescribePlayer();
     }
 
     static async System.Threading.Tasks.Task LoadConfig() {
         var config = FirebaseRemoteConfig.DefaultInstance;
-        await config.SetDefaultsAsync(AdTuning.Defaults());
+        await config.SetDefaultsAsync(RemoteSettings.Defaults());
         ApplyConfig(config);      // the last values fetched, in case this start is offline
         try {
             await config.FetchAsync(Debug.isDebugBuild ? TimeSpan.Zero : TimeSpan.FromHours(1));
@@ -64,14 +63,14 @@ public static class FirebaseService {
             ApplyConfig(config);
         }
         catch (Exception e) {
-            Debug.Log("[Firebase] Ad settings weren't fetched: " + e.Message);
+            Debug.Log("[Firebase] Settings weren't fetched: " + e.Message);
         }
     }
 
     static void ApplyConfig(FirebaseRemoteConfig config) {
-        AdTuning.Apply(key => config.GetValue(key).StringValue);
-        GameAnalytics.Property("results_ad_group", AdTuning.Group);
-        Debug.Log("[Firebase] Results ad: " + AdTuning.Group);
+        RemoteSettings.Apply(key => config.GetValue(key).StringValue);
+        GameAnalytics.DescribePlayer();
+        Debug.Log("[Firebase] Settings applied. Results ad: " + RemoteSettings.AdGroup);
     }
 
     // iOS raises a native error without its config file, so look first. The other platforms report it as an exception

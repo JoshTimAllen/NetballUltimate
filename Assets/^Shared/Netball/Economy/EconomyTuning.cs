@@ -6,6 +6,8 @@ using System;
 // Income is planned around time on court. Coins per minute are the steady part of pay; wins, draws and goals only add a
 // little, so a change in how many goals the match gives out doesn't move the economy much.
 public static class EconomyTuning {
+    // Numbers that are static rather than const can be changed by Firebase Remote Config (see RemoteSettings)
+
     // ----- Starting balance: a new save begins with this many coins, enough for a first few levels and a second athlete -----
     public const int StartingCoins = 6000;
 
@@ -15,45 +17,26 @@ public static class EconomyTuning {
 
     // ----- Coins from matches (a human seat; AI-only matches pay nothing) -----
     public const int CoinsPerMinute = 25;                 // at NORMAL difficulty
+    public static float MatchCoinsMultiplier = 1f;        // everything a match pays, times this
     public const int WinBonus = 60;
     public const int DrawBonus = 25;
-    public const int GoalBonus = 5;                       // per goal your team scores...
-    public const int GoalBonusCap = 10;                   // ...counting at most this many in one match
+    public const int GoalBonus = 5;                       // per goal your team scores
     public static readonly float[] DifficultyMultiplier = { 0.8f, 1f, 1.25f };   // EASY, NORMAL, HARD
     public const float FriendMatchMultiplier = 0.5f;      // LAN and direct matches pay half, so two friends can't farm each other
     public const int NewPlayerMatches = 5;                // the first few completed matches pay a little more
     public const float NewPlayerMultiplier = 1.5f;
 
-    // ----- Diminishing returns on time played today -----
-    // Minute 0-29 of play each day pays 100%, minute 30-59 pays 60%, 60-119 pays 30%, and anything after pays 10%.
-    // The result and goal bonuses use the rate at the start of the match.
-    public static readonly int[] PlaytimeTierEnds = { 30, 60, 120 };
-    public static readonly float[] PlaytimeTierMultiplier = { 1f, 0.6f, 0.3f, 0.1f };
-
-    // ----- Daily cap: coins from matches and ads together, per local day -----
-    public const int DailyCoinCap = 3000;
-
-    // ----- Rewarded ads: optional, offered after a match -----
-    public const int AdsPerDay = 3;
-    public const float AdMultiplier = 1.0f;               // an ad adds this share of the match's coins again (1.0 = +100%)
-    public const int AdSessionsPerDay = 2;                // training: extra sessions for an ad, once the day's sessions are used
-    public const int AdRerollsPerDay = 2;                 // new athlete: free rerolls of the waiting roll for an ad
-    public const int AdGiftsPerDay = 1;                   // coin ads panel: a daily coin gift for an ad
-    public const int AdGiftCoins = 2000;                  // the gift (about 80 minutes of normal play). Outside the daily cap
-
-    // ----- Coin ads: the + by the coins opens a panel where an ad pays coins, any time, up to a few a day -----
-    // These two have their own allowance and don't count towards DailyCoinCap, so watching ads never cuts what matches pay.
-    // 500 coins is about twenty minutes of normal play. The cap is high enough that most players never meet it; it is there
-    // so one player can't farm the whole training ladder in a day, and because AdMob pays less for many views from one user.
-    public const int AdCoins = 500;                       // coins for each ad watched in the coin ads panel
-    public const int AdCoinsPerDay = 20;
+    // ----- Rewarded ads: optional, and as many as the player likes (Josh, Dec 2026: no daily limits on ads or on coins earned) -----
+    public static float AdMultiplier = 1.0f;               // after a match: an ad adds this share of its coins again (1.0 = +100%)
+    public static int AdGiftCoins = 2000;                  // coin ads panel: the free gift (about 80 minutes of normal play)
+    public static int AdCoins = 500;                       // coin ads panel (the + by the coins): coins for each ad watched
 
     // ----- Athletes: the roster -----
     public const int LineupSize = 7;                      // one per position on court
-    public const int AthleteCreateCost = 4000;            // coins for each athlete after the first (the first is free)
+    public static int AthleteCreateCost = 4000;            // coins for each athlete after the first (the first is free)
 
     // ----- Dice: height and reach, rolled on the new athlete screen and fixed once the athlete is made -----
-    public const int DiceRollCost = 1000;                 // coins for a reroll of the waiting roll (the first roll is free)
+    public static int DiceRollCost = 1000;                 // coins for a reroll of the waiting roll (the first roll is free)
     public const int DiceLockCost = 800;                  // coins to lock one stat of the waiting roll, so a reroll leaves it alone
     public const float DiceBand = 0.04f;                  // metres either side of the position's ideal, for height and reach
     // Chance of each tier, Poor to Elite. A tier is the share of the band the roll lands in (see Dice)
@@ -71,8 +54,8 @@ public static class EconomyTuning {
     public const int TrainingPointsMax = 60;
 
     // ----- Training sessions: shared across the roster each day -----
-    public const int FreeSessionsPerDay = 6;
-    public const int ExtraSessionBaseCoins = 300;         // the first extra session of the day
+    public static int FreeSessionsPerDay = 6;
+    public static int ExtraSessionBaseCoins = 300;         // the first extra session of the day
     public const float ExtraSessionRise = 0.25f;          // each extra in the same day costs this much more
     public const int MaxExtraSessionsPerDay = 6;
 

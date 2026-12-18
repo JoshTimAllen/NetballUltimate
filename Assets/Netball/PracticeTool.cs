@@ -17,7 +17,7 @@ public class PracticeTool : MonoBehaviour {
     const float DragPickShare = 0.08f;   // a player is picked up this near the finger, as a share of the screen height
     const float DragStartShare = 0.015f; // a finger that moves less than this is a tap
     const float PlayerSpace = 0.9f;      // dragged players stay this far apart
-    static readonly float[] Levels = { 0.2f, 0.5f, 0.85f };   // as MatchSettings.Difficulty
+    static readonly float[] Levels = MatchSettings.BotSkill;
     static readonly string[] LevelNames = { "EASY", "NORMAL", "HARD" };
     static readonly float[] Speeds = { 1f, 0.5f, 0.25f };
     static readonly string[] SpeedNames = { "NORMAL", "HALF", "QUARTER" };

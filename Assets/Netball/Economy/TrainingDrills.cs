@@ -9,8 +9,9 @@ public enum DrillKind { Shooting, Footwork, DriveAndLead, HighBall, Triangle, Re
 public static class Drills {
     public const float RingRadius = 0.2f;          // a shot that lands this close to the ring's centre goes in
     public const float HoldLimit = 3f;             // the three-second rule
-    public const float FootworkSlack = 0.25f;      // metres the landing foot may shift before it's a footwork fault
+    public const float QuickPass = 1.4f;           // a pass away this soon after the catch scores full marks
     public const float JumpWindow = 0.35f;         // seconds either side of the ball's peak that still give a catch
+    public const float JumpPerfect = 0.08f;        // and this close to it is a perfect take
 
     public static DrillKind For(TrainableStat stat) {
         switch (stat) {
@@ -58,52 +59,60 @@ public static class Drills {
 
     public static string HowTo(DrillKind kind) {
         switch (kind) {
-            case DrillKind.Shooting: return "SHOOT WHEN THE MARKER IS IN THE MIDDLE. 2 SHOTS FROM EACH SPOT.";
-            case DrillKind.Footwork: return "CATCH, KEEP YOUR LANDING FOOT, AND PASS TO THE LIT CONE WITHIN 3 SECONDS.";
-            case DrillKind.DriveAndLead: return "SPRINT TO THE LIT CONE AND TAKE THE PASS BEFORE IT LANDS.";
-            case DrillKind.Triangle: return "WHEN WA HAS THE BALL, DRIVE TO THE LIT CONE. CATCH, THEN PASS TO GS WITHIN 3 SECONDS.";
-            case DrillKind.ReadThePass: return "WATCH THE BALL. MOVE AS IT LEAVES THE FEEDER'S HANDS, THEN INTERCEPT IN ITS PATH.";
-            default: return "PRESS CATCH TO JUMP AT THE TOP OF THE BALL'S FLIGHT.";
+            case DrillKind.Shooting: return "PUSH THE STICK LEFT OR RIGHT TO LINE UP THE SHOT. THE AIM SWAYS: PRESS SHOOT WHEN IT POINTS AT THE RING.";
+            case DrillKind.Footwork: return "MOVE TO THE RING TO CATCH. TURN ONCE TO THE TEAMMATE WITH THE ARROW, THEN PASS. MOVE AGAIN AND IT'S A FOUL.";
+            case DrillKind.DriveAndLead: return "SPRINT TO THE RING BEFORE THE BALL GETS THERE. THE SOONER YOU ARRIVE, THE BETTER THE SCORE.";
+            case DrillKind.Triangle: return "WHEN WA HAS THE BALL, SPRINT TO THE RING. CATCH, THEN PASS TO GS STRAIGHT AWAY.";
+            case DrillKind.ReadThePass: return "STAY STILL UNTIL THE PASS IS REALLY ON: THEY SOMETIMES FAKE IT. THEN CUT IT OFF AND PRESS CATCH.";
+            default: return "GET UNDER THE BALL, THEN PRESS CATCH AS THE RINGS MEET TO TAKE IT AT THE TOP OF YOUR JUMP.";
         }
     }
 
-    // Shooting: how far from the ring's centre the ball lands. meter is the release timing, -1 to 1 (0 is perfect). Longer
-    // shots spread more, and a more accurate athlete spreads less.
-    public static float ShotError(float meter, float distance, float accuracy) {
-        float spread = 0.15f + 0.12f * Math.Max(0f, distance);
-        return Math.Abs(meter) * spread / Math.Max(0.5f, accuracy);
+    // Shooting: how far the aim sways either side of where it is set, in metres. Longer shots sway more, and a more accurate
+    // athlete sways less. As in a match, there are no dice: the shot goes where the line points when SHOOT is pressed
+    public static float ShotSway(float distance, float accuracy) {
+        return (0.16f + 0.05f * Math.Max(0f, distance)) / Math.Max(0.5f, accuracy);
     }
 
     public static bool ShotScores(float error) {
-        return error <= RingRadius;
+        return Math.Abs(error) <= RingRadius;
     }
 
-    // Footwork: a clean rep keeps the landing foot, passes inside 3 seconds and finds the lit cone
-    public static float FootworkRep(float footMoved, float holdSeconds, bool onTarget) {
-        if (footMoved > FootworkSlack) return 0f;
-        bool inTime = holdSeconds <= HoldLimit;
-        if (inTime && onTarget) return 1f;
-        if (inTime || onTarget) return 0.5f;
-        return 0f;
+    // How good a pass after a catch is, by how long the ball was held: full marks when it's quick, 0.6 at the three-second
+    // limit, and 0.2 for a held ball
+    public static float PassRep(float holdSeconds) {
+        if (holdSeconds > HoldLimit) return 0.2f;
+        float late = Math.Max(0f, holdSeconds - QuickPass) / (HoldLimit - QuickPass);
+        return 1f - 0.4f * late;
     }
 
-    // Drive and lead: margin is the seconds between arriving at the cone and the ball landing there. Arriving half a second
-    // early scores 1. Arriving as it lands scores 0.5. Late is a dropped ball.
+    // Footwork: the pass on to the right teammate, by how quick it was. The wrong one is worth a little
+    public static float FootworkRep(float holdSeconds, bool onTarget) {
+        return onTarget ? PassRep(holdSeconds) : 0.2f;
+    }
+
+    // Drive and lead: margin is the seconds between arriving at the ring and the ball landing there. Arriving 0.4 seconds
+    // early scores 1. Arriving as it lands scores 0.6. Late is a dropped ball.
     public static float DriveRep(float margin) {
         if (margin < 0f) return 0f;
-        return Math.Min(1f, 0.5f + margin);
+        return Math.Min(1f, 0.6f + margin);
     }
 
-    // Triangle: half for the lead (as drive and lead), half for a clean pass on to the shooter (landing foot kept, inside
-    // 3 seconds). A dropped lead scores 0
-    public static float TriangleRep(float leadScore, float footMoved, float holdSeconds) {
+    // How long the ball gives the athlete to reach a spot: the run at an untrained athlete's top speed, plus a moment to see
+    // it and get going, which shrinks as the session goes on. A faster athlete arrives with more to spare
+    public static float DriveTime(float metres, float topSpeed, int rep, int reps) {
+        float through = reps > 1 ? Math.Min(1f, rep / (float)(reps - 1)) : 0f;
+        return metres / topSpeed + 1f - 0.45f * through;
+    }
+
+    // Triangle: half for the lead (as drive and lead), half for the pass on to the shooter. A dropped lead scores 0
+    public static float TriangleRep(float leadScore, float holdSeconds) {
         if (leadScore <= 0f) return 0f;
-        bool clean = footMoved <= FootworkSlack && holdSeconds <= HoldLimit;
-        return 0.5f * leadScore + (clean ? 0.5f : 0f);
+        return 0.5f * leadScore + 0.5f * PassRep(holdSeconds);
     }
 
-    // Read the pass: how far the ball was from the defender's hands when CATCH was pressed. In reach is an interception,
-    // a little further is a touch. Moving before the ball leaves the feeder's hands gets a lob over the top instead
+    // Read the pass: how near the ball came to the defender's hands after CATCH was pressed. In reach is an interception,
+    // a little further is a touch. Moving before the pass is on gets a lob over the top instead
     public const float TouchSlack = 0.5f;
     public static float InterceptRep(float handDistance, float reach) {
         if (handDistance <= reach) return 1f;
@@ -111,9 +120,10 @@ public static class Drills {
         return 0f;
     }
 
-    // High ball: how far the jump was from the ball's peak, in seconds
+    // High ball: how far the jump was from the ball's peak, in seconds. Any catch scores at least 0.3
     public static float HighBallRep(float timingError) {
-        return Math.Max(0f, 1f - Math.Abs(timingError) / JumpWindow);
+        float off = Math.Max(0f, Math.Abs(timingError) - JumpPerfect) / (JumpWindow - JumpPerfect);
+        return off > 1f ? 0f : 1f - 0.7f * off;
     }
 }
 
@@ -128,13 +138,23 @@ public class DrillRun {
         Reps = Drills.Reps(kind);
     }
 
+    // Good reps in a row: now, and the best of the session
+    public const float GoodRep = 0.6f;
+    public int Streak { get; private set; }
+    public int BestStreak { get; private set; }
+
     public int Done { get { return results.Count; } }
     public bool Finished { get { return results.Count >= Reps; } }
 
     public void Record(float repScore) {
         if (Finished) return;
         results.Add(Math.Max(0f, Math.Min(1f, repScore)));
+        Streak = repScore >= GoodRep ? Streak + 1 : 0;
+        BestStreak = Math.Max(BestStreak, Streak);
     }
+
+    // The average of the reps done so far, for the HUD
+    public float SoFar { get { return results.Count > 0 ? Score * Reps / results.Count : 0f; } }
 
     // The session score, 0 to 1. Reps not done count as 0.
     public float Score {

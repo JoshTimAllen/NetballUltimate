@@ -114,7 +114,7 @@
    "active": true,
    "prefab": null,
    "text": {
-    "content": "+1,500",
+    "content": "+2,000",
     "size": 32,
     "color": "rgb(255, 197, 52)",
     "align": "left",
@@ -139,7 +139,7 @@
    "active": true,
    "prefab": null,
    "text": {
-    "content": "ONCE A DAY",
+    "content": "ANY TIME",
     "size": 15,
     "color": "rgb(169, 230, 255)",
     "align": "left",
@@ -225,7 +225,7 @@
    "active": true,
    "prefab": null,
    "text": {
-    "content": "+250",
+    "content": "+500",
     "size": 32,
     "color": "rgb(255, 197, 52)",
     "align": "left",
@@ -250,7 +250,7 @@
    "active": true,
    "prefab": null,
    "text": {
-    "content": "6 OF 6 LEFT TODAY",
+    "content": "ANY TIME",
     "size": 15,
     "color": "rgb(169, 230, 255)",
     "align": "left",
@@ -318,7 +318,7 @@
    "active": true,
    "prefab": null,
    "text": {
-    "content": "AD COINS ARE ON TOP OF\nTHE DAILY MATCH LIMIT",
+    "content": "WATCH AS MANY\nAS YOU LIKE",
     "size": 15,
     "color": "rgb(169, 230, 255)",
     "align": "left",
