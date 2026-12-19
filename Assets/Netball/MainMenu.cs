@@ -176,14 +176,21 @@ public class MainMenu : MonoBehaviour {
         // The tutorial starts by itself the first time, and goes on where it was after a training game.
         // Until the team is confirmed, every load opens the team screen first and the tutorial waits for CONFIRM TEAM
         tutorial = gameObject.AddComponent<NetballTutorial>();
-        if (TeamConfirmed || !AskTeam()) StartTutorial();
+        bool teamReady = TeamConfirmed || !AskTeam();
 
-        // Ads start once the menu is on screen: privacy questions first, then the ad SDK. Once per run
-        if (!adsStarted) {
+        // The player's age comes before everything, once. Then the tutorial, and ads once the menu is on screen: the other
+        // privacy questions first, then the ad SDK. Once per run
+        privacy = gameObject.AddComponent<PrivacyScreens>();
+        privacy.Setup(GameObject.Find("Menu Canvas").transform, PlayClick);
+        privacy.AskAge(() => {
+            if (teamReady) StartTutorial();
+            if (adsStarted) return;
             adsStarted = true;
             Invoke(nameof(StartAds), 1f);
-        }
+        });
     }
+
+    PrivacyScreens privacy;
 
     void StartAds() {
         AdConsent.Run(() => {
@@ -408,6 +415,7 @@ public class MainMenu : MonoBehaviour {
         // The controls editor steps back to Settings, leaving the layout as it was saved
         // The team still to be confirmed: there's no going back from it
         bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+        if (privacy != null && privacy.Open) escape = false;
         if (escape && coinAdsPanel != null && coinAdsPanel.gameObject.activeSelf) CloseCoinAds();
         else if (escape && !OnMain && !confirmingTeam) {
             if (confirmPanel != null && confirmPanel.gameObject.activeSelf) CloseConfirm();

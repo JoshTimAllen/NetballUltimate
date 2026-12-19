@@ -5,14 +5,15 @@ using UnityEditor.Callbacks;
 using UnityEditor.iOS.Xcode;
 
 // What an iOS build needs for ads, written into the Xcode project after Unity builds it:
-// - NSUserTrackingUsageDescription: the text of the tracking prompt (AdTracking). Apple rejects a build without it.
+// - NSUserTrackingUsageDescription: the text of the tracking prompt (AdTracking). The app crashes on asking without it, and with it
+//   App Store Connect expects the App Privacy answers to say the app tracks (Docs/Ads.md).
 // - SKAdNetworkItems: the ad networks allowed to measure installs. Paste the full list from the chosen network's docs
 //   (Google's list has ~50 IDs); a missing ID means that network's ads earn less.
 // - AppTrackingTransparency and AdSupport frameworks, weak-linked.
 // The ad network's app ID (e.g. GADApplicationIdentifier) is added by its SDK's own settings, not here.
 public static class AdBuildSettings {
     const string TrackingText =
-        "This lets the free ads you choose to watch be more relevant to you. It keeps Netball Ultimate free.";
+        "Google uses this to show you ads closer to your interests. The game plays the same if you say no.";
 
     static readonly string[] SkAdNetworkIds = {
         "cstr6suwn9.skadnetwork",   // Google

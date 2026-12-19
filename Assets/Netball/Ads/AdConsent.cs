@@ -14,12 +14,11 @@ using UnityEngine;
 //   4. AdService.Initialize.
 //
 // Step 2 is Google's User Messaging Platform (with the Mobile Ads plugin). The screens for step 1 and step 3's pre-prompt
-// are still to be built as Canvas objects in the MainMenu scene ("Age Check" and "Tracking Explainer"). Until the age is
-// known, ads are non-personalised and the tracking prompt isn't asked.
+// are in the MainMenu scene and run by PrivacyScreens. MainMenu asks step 1 before it calls Run. If the age isn't known, ads
+// are non-personalised and the tracking prompt isn't asked.
 public static class AdConsent {
     const string KeyBirthYear = "privacy_birth_year";
     const string KeyDoNotSell = "privacy_do_not_sell";
-    const string KeyExplainerSeen = "privacy_tracking_explainer_seen";
 
     public const int ChildAge = 13;          // COPPA
     public const int AgeOfConsent = 16;      // GDPR's default; some EU countries use 13-15
@@ -36,7 +35,8 @@ public static class AdConsent {
     public static State Current {
         get {
             int year = PlayerPrefs.GetInt(KeyBirthYear, 0);
-            int age = year > 0 ? DateTime.Now.Year - year : 0;
+            // Only the year is known, so this is the youngest the player can be: their birthday may still be to come this year
+            int age = year > 0 ? DateTime.Now.Year - year - 1 : 0;
             var s = new State {
                 AgeKnown = year > 0,
                 ChildDirected = year > 0 && age < ChildAge,
@@ -67,7 +67,6 @@ public static class AdConsent {
     // Runs steps 1-3 and then calls done. Call from the main menu, once it's on screen (not on the very first frame:
     // Apple rejects apps that ask for tracking before the player has seen the app)
     public static void Run(Action done) {
-        // TODO UI: when the age isn't known, show the "Age Check" panel; its CONTINUE button calls SetBirthYear and Run(done)
         // On Android, Google's consent callbacks arrive on the Android UI thread, not Unity's main thread. Running Unity
         // code there (PlayerPrefs, new GameObjects, MobileAds) blocked that thread and caused ANRs in 1.1.0, so each
         // callback is posted back to the thread Run was called on (Unity's main thread) before doing anything
@@ -106,6 +105,13 @@ public static class AdConsent {
             if (Application.isEditor) return true;
             var state = Current;
             if (state.ChildDirected || state.UnderAgeOfConsent) return false;
+            return StorageAllowed;
+        }
+    }
+
+    // Whether the player's consent answer allows storing and reading things on their device, or none was needed
+    static bool StorageAllowed {
+        get {
             try {
                 var status = ConsentInformation.ConsentStatus;
                 if (status == ConsentStatus.NotRequired) return true;
@@ -139,23 +145,18 @@ public static class AdConsent {
         });
     }
 
+    // Apple shows its prompt once, so it is kept for when it can matter: never to a player under the age of consent, who only
+    // gets non-personalised ads, or to one who has just refused the consent form. When our explanation can't be shown (the
+    // player has left the menu), it waits for the next start
     static void AskTracking(Action done) {
-        if (!Current.AgeKnown || Current.ChildDirected || !AdTracking.CanAsk) {
+        var state = Current;
+        var screens = PrivacyScreens.Instance;
+        if (!state.AgeKnown || state.UnderAgeOfConsent || state.DoNotSell || !AdTracking.CanAsk || !StorageAllowed || screens == null
+            || !screens.ExplainTracking(() => AdTracking.Request(answer => {
+                GameAnalytics.Log("tracking_answer", ("answer", answer.ToString()));
+                done?.Invoke();
+            }))) {
             done?.Invoke();
-            return;
         }
-        if (PlayerPrefs.GetInt(KeyExplainerSeen, 0) == 0) {
-            // TODO UI: show the "Tracking Explainer" panel ("Allow tracking so the free ads you choose to watch are ones
-            // you'd like. It keeps Netball Ultimate free."). Its CONTINUE button calls ExplainerDone(done).
-            ExplainerDone(done);
-            return;
-        }
-        AdTracking.Request(_ => done?.Invoke());
-    }
-
-    public static void ExplainerDone(Action done) {
-        PlayerPrefs.SetInt(KeyExplainerSeen, 1);
-        PlayerPrefs.Save();
-        AdTracking.Request(_ => done?.Invoke());
     }
 }
